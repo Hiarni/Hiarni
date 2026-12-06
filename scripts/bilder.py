@@ -289,17 +289,19 @@ def b64file(path, mime):
 def mini_defrag(x0, y0, cols=28):
     rows, cell, pitch = 3, 11, 14
     rnd = random.Random(5)
-    kinds = ["free"] * 26 + ["file"] * 30 + ["frag"] * 24 + ["big"] * 16 + ["sys"] * 4
-    col = {"free": "#272c4d", "file": "#3b82f6", "frag": "#ef4444", "big": "#2dd4bf", "sys": "#e2e8f0", "opt": "#34d399"}
+    # Farben wie die Kästchen-Karte im Defragger (Palette.cs, dunkles Design, ab 2.0.0: optimiert gelbgrün)
+    kinds = ["free"] * 26 + ["file"] * 28 + ["frag"] * 24 + ["big"] * 16 + ["dir"] * 3 + ["boot"] * 2 + ["sys"] * 2
+    col = {"free": "#3a3d45", "file": "#4c8df0", "frag": "#f24e5e", "big": "#2dc2b4", "dir": "#f5b83d", "boot": "#a78bfa",
+           "sys": "#7a8092", "opt": "#8adb5a"}
     init = [rnd.choice(kinds) for _ in range(cols * rows)]
-    final = sorted(["opt" if k == "frag" else k for k in init], key=["sys", "file", "big", "opt", "free"].index)
+    final = sorted(["opt" if k == "frag" else k for k in init], key=["boot", "dir", "sys", "file", "opt", "big", "free"].index)
     T, n, out = 9.0, cols * rows, []
     for k in range(n):
         r, c = divmod(k, cols)
         ts = .8 + k / n * 5.5
         ci, cf = col[init[k]], col[final[k]]
         out.append(f'<rect x="{x0 + c * pitch}" y="{y0 + r * pitch}" width="{cell}" height="{cell}" rx="2" fill="{ci}">'
-                   f'<animate attributeName="fill" values="{ci};{ci};#fde68a;{cf};{cf};{ci}" '
+                   f'<animate attributeName="fill" values="{ci};{ci};#eef1f8;{cf};{cf};{ci}" '
                    f'keyTimes="0;{ts / T:.4f};{(ts + .1) / T:.4f};{(ts + .3) / T:.4f};{8.2 / T:.4f};1" dur="{T}s" repeatCount="indefinite"/></rect>')
     return "".join(out)
 
