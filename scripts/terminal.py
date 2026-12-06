@@ -101,8 +101,8 @@ def short_list(others, room=62):
 
 # ---------- Terminal mit Tipp-Effekt ----------
 def terminal(others, out):
-    W, H = 1000, 452
-    wx, wy, ww, wh = 28, 26, W - 56, H - 52
+    W, H = 1000, 400  # nur das Fenster, ohne Bühne drumherum
+    wx, wy, ww, wh = 0, 0, W, H
     lx, lh, fs = wx + 26, 25, 15.5
     rnd = random.Random(4)
     PROMPT = [("hiarni", LILA), ("@", MUT), ("austria", TEAL), (":~$ ", MUT)]
@@ -158,17 +158,13 @@ def terminal(others, out):
     sy = wy + wh - 26
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Hiarni – Terminal">
   <defs>{defs_bg("bg", W, H)}
-    <clipPath id="c"><rect width="{W}" height="{H}" rx="22"/></clipPath>
-    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur in="SourceAlpha" stdDeviation="16"/><feOffset dy="10"/>
-      <feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="c"><rect width="{W}" height="{H}" rx="14"/></clipPath>
   </defs>
   <g clip-path="url(#c)">
-    <rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#bgp)"/><rect width="{W}" height="{H}" fill="url(#bgt)"/>
-    {stars(W, H, 40, 11)}
+    <rect width="{W}" height="{H}" fill="#0a0d24"/><rect width="{W}" height="{H}" fill="url(#bgp)" opacity=".45"/><rect width="{W}" height="{H}" fill="url(#bgt)" opacity=".45"/>
+    {chrome(wx, wy, ww, "~/hiarni — pwsh — 120×30")}
   </g>
-  <g filter="url(#sh)"><rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="14" fill="#0a0d24" fill-opacity=".86"/></g>
   <rect x="{wx + .5}" y="{wy + .5}" width="{ww - 1}" height="{wh - 1}" rx="14" fill="none" stroke="#fff" stroke-opacity=".1"/>
-  {chrome(wx, wy, ww, "~/hiarni — pwsh — 120×30")}
   <g font-family="{MONO}" font-size="{fs}" xml:space="preserve" style="white-space:pre">
     {chr(10).join("    " + l for l in lines).strip()}
   </g>
