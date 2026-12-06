@@ -345,6 +345,92 @@ def converter(data, out):
     open(out, "w", encoding="utf-8").write(svg)
 
 
+# ---------- Breite Banner (Karten + Screenshot wie die Vorschaubilder der Repos) ----------
+BANNER = {
+    "Gimbo-Defragger": ("defragger", "Gimbo Defragger", "Defragmentiert und pflegt Laufwerke", "Defrags and maintains your drives",
+                        ["HDD-Optimierung, Boot und MFT, SSD-TRIM", "SMART-Werte, Zeitplan und Berichte"]),
+    "Gimbo-Converter": ("converter", "Gimbo Converter", "Macht Mediatheken deutlich kleiner", "Shrinks movie and TV libraries",
+                        ["HEVC oder AV1, mehrere PCs arbeiten mit", "Findet Doppelte, benennt Serien um"]),
+}
+
+
+def b64file(path, mime):
+    import base64
+    return f"data:{mime};base64," + base64.b64encode(open(path, "rb").read()).decode()
+
+
+def mini_defrag(x0, y0):
+    cols, rows, cell, pitch = 28, 3, 11, 14
+    rnd = random.Random(5)
+    kinds = ["free"] * 26 + ["file"] * 30 + ["frag"] * 24 + ["big"] * 16 + ["sys"] * 4
+    col = {"free": "#272c4d", "file": "#3b82f6", "frag": "#ef4444", "big": "#2dd4bf", "sys": "#e2e8f0", "opt": "#34d399"}
+    init = [rnd.choice(kinds) for _ in range(cols * rows)]
+    final = sorted(["opt" if k == "frag" else k for k in init], key=["sys", "file", "big", "opt", "free"].index)
+    T, n, out = 9.0, cols * rows, []
+    for k in range(n):
+        r, c = divmod(k, cols)
+        ts = .8 + k / n * 5.5
+        ci, cf = col[init[k]], col[final[k]]
+        out.append(f'<rect x="{x0 + c * pitch}" y="{y0 + r * pitch}" width="{cell}" height="{cell}" rx="2" fill="{ci}">'
+                   f'<animate attributeName="fill" values="{ci};{ci};#fde68a;{cf};{cf};{ci}" '
+                   f'keyTimes="0;{ts / T:.4f};{(ts + .1) / T:.4f};{(ts + .3) / T:.4f};{8.2 / T:.4f};1" dur="{T}s" repeatCount="indefinite"/></rect>')
+    return "".join(out)
+
+
+def mini_convert(x0, y0, w):
+    T, s, e, hold = 9.0, .8 / 9, 6.0 / 9, 8.2 / 9
+    return f'''<text x="{x0}" y="{y0 + 12}" font-family="{MONO}" font-size="14" fill="{FG}">Film (2019).mkv</text>
+  <text x="{x0 + w}" y="{y0 + 12}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{MUT}">14,8 GB<animate attributeName="opacity" values="1;0;0;1" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>
+  <text x="{x0 + w}" y="{y0 + 12}" text-anchor="end" font-family="{MONO}" font-size="13" font-weight="700" fill="{TEAL}" opacity="0">✓ AV1 · 3,6 GB · gespart 11,2 GB<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>
+  <rect x="{x0}" y="{y0 + 22}" width="{w}" height="6" rx="3" fill="#23284a"/>
+  <rect x="{x0}" y="{y0 + 22}" width="0" height="6" rx="3" fill="url(#bar)"><animate attributeName="width" values="0;0;{w};{w};0" keyTimes="0;{s:.4f};{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite"/></rect>'''
+
+
+def banner(data, repo, shots, out):
+    key, name, de, en, feats = BANNER[repo]
+    W, H = 1000, 420
+    shot, icon = os.path.join(shots, key + ".jpg"), os.path.join(shots, key + "-icon.png")
+    sw, sh = 640, 400  # Screenshot-Fenster rechts, läuft rechts und unten aus dem Bild
+    wx, wy = 520, 58
+    chips = chips_for(data, repo)
+    cx, chip_svg = 40, []
+    for lab, col in chips:
+        w = text_w(lab, 15, True) + 22
+        chip_svg.append(f'<rect x="{cx:.0f}" y="166" width="{w:.0f}" height="26" rx="13" fill="{col}" fill-opacity=".14" stroke="{col}" stroke-opacity=".5"/>'
+                        f'<text x="{cx + w / 2:.0f}" y="184" text-anchor="middle" font-size="15" font-weight="600" fill="{col}">{esc(lab)}</text>')
+        cx += w + 8
+    feat = "".join(f'<text x="40" y="{288 + i * 24}"><tspan fill="{TEAL}">›</tspan> {esc(f)}</text>' for i, f in enumerate(feats))
+    anim = mini_defrag(40, 338) if key == "defragger" else mini_convert(40, 338, 392)
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{STACK}" role="img" aria-label="{esc(name)}">
+  <defs>{defs_bg("bg")}
+    <clipPath id="c"><rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18"/></clipPath>
+    <clipPath id="w"><rect x="{wx}" y="{wy}" width="{sw}" height="{sh}" rx="14"/></clipPath>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dy="10"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".6"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#7c4dff"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#bgp)"/><rect width="{W}" height="{H}" fill="url(#bgt)"/>
+    {stars(W, H, 22, sum(map(ord, repo)))}
+    <g filter="url(#s)"><rect x="{wx}" y="{wy}" width="{sw}" height="{sh}" rx="14" fill="#161a38"/></g>
+    <g clip-path="url(#w)">
+      <image href="{b64file(shot, 'image/jpeg')}" x="{wx}" y="{wy + 34}" width="{sw}" preserveAspectRatio="xMinYMin meet"/>
+      {chrome(wx, wy, sw, "~/" + repo, 0)}
+    </g>
+    <rect x="{wx + .5}" y="{wy + .5}" width="{sw - 1}" height="{sh}" rx="14" fill="none" stroke="#fff" stroke-opacity=".16"/>
+  </g>
+  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+  <image href="{b64file(icon, 'image/png')}" x="40" y="38" width="64" height="64"/>
+  <text x="38" y="148" font-size="40" font-weight="700" fill="#fff">{esc(name)}</text>
+  {"".join(chip_svg)}
+  <text x="40" y="226" font-size="21" fill="{FG}">{esc(de)}</text>
+  <text x="40" y="252" font-size="17" fill="#94a3b8">{esc(en)}</text>
+  <g font-family="{MONO}" font-size="15" fill="#cbd5e1">{feat}</g>
+  {anim}
+</svg>'''
+    open(out, "w", encoding="utf-8").write(svg)
+
+
 def spenden(out):
     """Kleiner Knopf "Unterstützen · Support" im Stil der Karten (verlinkt im README auf PayPal)."""
     W, H = 300, 46
@@ -371,6 +457,10 @@ def build(target, cache=None):
     defragger(data, os.path.join(target, "defragger.svg"))
     converter(data, os.path.join(target, "converter.svg"))
     spenden(os.path.join(target, "spenden.svg"))
+    shots = os.path.join(target, "shots")
+    if os.path.isdir(shots):
+        for repo in BANNER:
+            banner(data, repo, shots, os.path.join(target, BANNER[repo][0] + "-banner.svg"))
     return data
 
 
