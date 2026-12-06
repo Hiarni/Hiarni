@@ -14,7 +14,7 @@ API = "https://api.github.com/"
 FG, MUT, MUT2, WHITE = "#e2e8f0", "#7c84a8", "#565d82", "#ffffff"
 LILA, TEAL, AMBER, SKY = "#b69cff", "#5eead4", "#fcd34d", "#7dd3fc"
 
-FEATURED = ["Gimbo-Defragger", "Gimbo-Converter"]
+FEATURED = ["Gimbo-Defragger", "Gimbo-Converter", "Windows-Stats", "Gimbo-Launcher"]  # Karten "Im Fokus"
 SKIP = {"Hiarni", "winget-pkgs", ".github"}  # Profil-Repo, Spezial-Repo und reine Beitrags-Forks
 
 
@@ -178,8 +178,10 @@ def script_wide(data):
             [("  ohne Werbung · ohne Konto · ohne Datensammeln · quelloffen und kostenlos", MUT)],
         ]),
         ("ls ~/projekte --fokus", [
-            [("  Gimbo-Defragger/   ", SKY, 700), ("Laufwerke defragmentieren und pflegen   ", FG), ("C# · WPF", MUT)],
-            [("  Gimbo-Converter/   ", SKY, 700), ("Mediatheken deutlich kleiner machen     ", FG), ("C# · FFmpeg", MUT)],
+            [("  Gimbo-Defragger/   ", SKY, 700), ("Laufwerke defragmentieren und pflegen     ", FG), ("C# · WPF", MUT)],
+            [("  Gimbo-Converter/   ", SKY, 700), ("Mediatheken deutlich kleiner machen       ", FG), ("C# · FFmpeg", MUT)],
+            [("  Windows-Stats/     ", SKY, 700), ("Systemanzeige direkt in der Taskleiste    ", FG), ("Rust · Win32", MUT)],
+            [("  Gimbo-Launcher/    ", SKY, 700), ("Ruhige Startseite für Fire TV             ", FG), ("Kotlin · Compose", MUT)],
             [(f"  + {len(rest)} weitere   ", MUT), (short_list(rest, 62), MUT2)],
         ]),
         ("cat neu.md", [[("  ## zuletzt veröffentlicht · latest releases", AMBER)]] + news),
@@ -199,6 +201,8 @@ def script_phone(data):
         ("ls ~/projekte --fokus", [
             [("  Gimbo-Defragger/  ", SKY, 700), ("C# · WPF", MUT)],
             [("  Gimbo-Converter/  ", SKY, 700), ("C# · FFmpeg", MUT)],
+            [("  Windows-Stats/    ", SKY, 700), ("Rust", MUT)],
+            [("  Gimbo-Launcher/   ", SKY, 700), ("Kotlin", MUT)],
             [(f"  + {len(rest)} weitere", MUT)],
         ]),
         ("cat neu.md", news),
@@ -264,17 +268,29 @@ def terminal(script, out, W, fs, lh, title, status_left):
 
 
 # ---------- Karten für Defragger und Converter (nebeneinander, mit Screenshot wie die Vorschaubilder der Repos) ----------
-CW, CH = 600, 500
+CW, CH = 600, 572
+# Je App: Kurzname (Dateien in assets/shots), Name, Text DE/EN, zwei Punkte, Plattform, kleine Animation unten.
+# Reihenfolge = Reihenfolge der Karten (2 × 2, fürs Handy untereinander).
 KARTEN = {
-    "Gimbo-Defragger": ("defragger", "Gimbo Defragger", "Defragmentiert und pflegt Laufwerke", "Defrags and maintains your drives",
-                        ["HDD-Optimierung, Boot und MFT, SSD-TRIM", "SMART-Werte, Zeitplan und Berichte"]),
-    "Gimbo-Converter": ("converter", "Gimbo Converter", "Macht Mediatheken deutlich kleiner", "Shrinks movie and TV libraries",
-                        ["HEVC oder AV1, mehrere PCs arbeiten mit", "Findet Doppelte, benennt Serien um"]),
+    "Gimbo-Defragger": dict(key="defragger", name="Gimbo Defragger", de="Defragmentiert und pflegt Laufwerke",
+                            en="Defrags and maintains your drives", plat="Windows", anim="defrag",
+                            feats=["HDD-Optimierung, Boot und MFT, SSD-TRIM", "SMART-Werte, Zeitplan und Berichte"]),
+    "Gimbo-Converter": dict(key="converter", name="Gimbo Converter", de="Macht Mediatheken deutlich kleiner",
+                            en="Shrinks movie and TV libraries", plat="Windows", anim="convert",
+                            feats=["HEVC oder AV1, mehrere PCs arbeiten mit", "Findet Doppelte, benennt Serien um"]),
+    "Windows-Stats": dict(key="windows-stats", name="Windows Stats", de="Schlanke Systemanzeige in der Taskleiste",
+                          en="Lean system monitor right in the taskbar", plat="Windows", anim="stats",
+                          feats=["CPU, GPU, RAM, Netz und Akku auf einen Blick", "Detailfenster, Datenverkehr, SMART"]),
+    "Gimbo-Launcher": dict(key="launcher", name="Gimbo Launcher", de="Ruhige Startseite für Fire TV",
+                           en="A calm home screen for Fire TV", plat="Fire TV", anim="launcher",
+                           feats=["Uhr, Wetter und deine Apps als Kacheln", "Weiterschauen: Jellyfin, Plex, Emby, Kodi"]),
 }
+PLATTFORM = {"Windows": "#38bdf8", "Fire TV": "#fbbf24", "Android": "#4ade80"}
 
 
 def chips_for(data, repo):
-    c = [("Windows", "#38bdf8")]
+    plat = KARTEN[repo]["plat"] if repo in KARTEN else "Windows"
+    c = [(plat, PLATTFORM.get(plat, SKY))]
     r = data["releases"].get(repo)
     if r:
         c.append((r["tag"] if r["tag"].startswith("v") else "v" + r["tag"], LILA))
@@ -286,8 +302,8 @@ def b64file(path, mime):
     return f"data:{mime};base64," + base64.b64encode(open(path, "rb").read()).decode()
 
 
-def mini_defrag(x0, y0, cols=28):
-    rows, cell, pitch = 3, 11, 14
+def mini_defrag(x0, y0, cols=28, p=""):
+    rows, cell, pitch = 3, 12, 15
     rnd = random.Random(5)
     # Farben wie die Kästchen-Karte im Defragger (Palette.cs, dunkles Design, ab 2.0.0: optimiert gelbgrün)
     kinds = ["free"] * 26 + ["file"] * 28 + ["frag"] * 24 + ["big"] * 16 + ["dir"] * 3 + ["boot"] * 2 + ["sys"] * 2
@@ -306,34 +322,85 @@ def mini_defrag(x0, y0, cols=28):
     return "".join(out)
 
 
-def mini_convert(x0, y0, w, bar="bar"):
+def mini_convert(x0, y0, w, p=""):
     T, s, e, hold = 9.0, .8 / 9, 6.0 / 9, 8.2 / 9
-    return f'''<text x="{x0}" y="{y0 + 12}" font-family="{MONO}" font-size="14" fill="{FG}">Film (2019).mkv</text>
-  <text x="{x0 + w}" y="{y0 + 12}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{MUT}">H.264 4K · 14,8 GB<animate attributeName="opacity" values="1;0;0;1" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>
-  <text x="{x0 + w}" y="{y0 + 12}" text-anchor="end" font-family="{MONO}" font-size="13" font-weight="700" fill="{TEAL}" opacity="0">✓ AV1 · 3,6 GB · gespart 11,2 GB<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>
-  <rect x="{x0}" y="{y0 + 22}" width="{w}" height="6" rx="3" fill="#23284a"/>
-  <rect x="{x0}" y="{y0 + 22}" width="0" height="6" rx="3" fill="url(#{bar})"><animate attributeName="width" values="0;0;{w};{w};0" keyTimes="0;{s:.4f};{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite"/></rect>
-  <text x="{x0}" y="{y0 + 48}" font-family="{MONO}" font-size="12.5" fill="{MUT2}">NVIDIA · AMD · Intel · CPU</text>'''
+    return f'''<text x="{x0}" y="{y0 + 14}" font-family="{MONO}" font-size="16" fill="{FG}">Film (2019).mkv</text>
+  <text x="{x0 + w}" y="{y0 + 14}" text-anchor="end" font-family="{MONO}" font-size="15" fill="{MUT}">H.264 4K · 14,8 GB<animate attributeName="opacity" values="1;0;0;1" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>
+  <text x="{x0 + w}" y="{y0 + 14}" text-anchor="end" font-family="{MONO}" font-size="15" font-weight="700" fill="{TEAL}" opacity="0">✓ AV1 · 3,6 GB · −11,2 GB<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>
+  <rect x="{x0}" y="{y0 + 24}" width="{w}" height="7" rx="3.5" fill="#23284a"/>
+  <rect x="{x0}" y="{y0 + 24}" width="0" height="7" rx="3.5" fill="url(#{p}bar)"><animate attributeName="width" values="0;0;{w};{w};0" keyTimes="0;{s:.4f};{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite"/></rect>
+  <text x="{x0}" y="{y0 + 52}" font-family="{MONO}" font-size="14" fill="{MUT}">NVIDIA · AMD · Intel · CPU</text>'''
+
+
+def mini_stats(x0, y0, w, p=""):
+    """Die Leiste in der Taskleiste: Werte und 16 Kernbalken, die sich bewegen (wie strip.png)."""
+    rnd = random.Random(7)
+    h, bh = 50, 30  # Leiste, Balkenhöhe
+    bx, by = x0 + 92, y0 + 10
+    bars = []
+    for i in range(16):
+        vals = [rnd.uniform(.15, 1) for _ in range(5)]
+        vals.append(vals[0])
+        hs = ";".join(f"{v * bh:.1f}" for v in vals)
+        ys = ";".join(f"{by + bh - v * bh:.1f}" for v in vals)
+        bars.append(f'<rect x="{bx + i * 7}" y="{by + bh - vals[0] * bh:.1f}" width="5" height="{vals[0] * bh:.1f}" rx="1" fill="#a855f7">'
+                    f'<animate attributeName="height" values="{hs}" dur="4s" repeatCount="indefinite"/>'
+                    f'<animate attributeName="y" values="{ys}" dur="4s" repeatCount="indefinite"/></rect>')
+
+    def val(x, lab, v, col=FG):
+        return (f'<text x="{x}" y="{y0 + 21}" text-anchor="middle" font-size="12" fill="{MUT}">{lab}</text>'
+                f'<text x="{x}" y="{y0 + 41}" text-anchor="middle" font-size="17" font-weight="700" fill="{col}">{v}</text>')
+    return (f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="10" fill="#1c1c22" stroke="#fff" stroke-opacity=".1"/>'
+            + val(x0 + 44, "CPU", "58 %")
+            + f'<rect x="{bx - 4}" y="{by - 2}" width="{16 * 7 + 6}" height="{bh + 4}" rx="3" fill="none" stroke="#fff" stroke-opacity=".18"/>'
+            + "".join(bars)
+            + val(x0 + 262, "GPU", "42°", "#fb923c") + val(x0 + 346, "RAM", "27 %")
+            + f'<text x="{x0 + w - 16}" y="{y0 + 22}" text-anchor="end" font-size="14" fill="{FG}"><tspan fill="#38bdf8">↓</tspan> 20,8 MB/s</text>'
+            + f'<text x="{x0 + w - 16}" y="{y0 + 41}" text-anchor="end" font-size="14" fill="{FG}"><tspan fill="#f87171">↑</tspan> 843 KB/s</text>')
+
+
+def mini_launcher(x0, y0, w, p=""):
+    """Kacheln wie auf der Startseite, der Fokus-Rahmen wandert wie mit der Fernbedienung; rechts die Uhr."""
+    cols = [("#3b6fd8", "▶"), ("#b4382f", "▶"), ("#2f8a52", "♪"), ("#7c4dff", "◉"), ("#d97706", "★")]
+    tw, gap, th = 68, 10, 46
+    out = []
+    for i, (c, g) in enumerate(cols):
+        x = x0 + i * (tw + gap)
+        out.append(f'<rect x="{x}" y="{y0}" width="{tw}" height="{th}" rx="9" fill="{c}" fill-opacity=".85"/>'
+                   f'<text x="{x + tw / 2}" y="{y0 + th / 2 + 7}" text-anchor="middle" font-size="20" fill="#fff" fill-opacity=".9">{g}</text>')
+    xs = ";".join(str(x0 - 3 + i * (tw + gap)) for i in [0, 1, 2, 3, 4, 3, 2, 1])
+    out.append(f'<rect x="{x0 - 3}" y="{y0 - 3}" width="{tw + 6}" height="{th + 6}" rx="11" fill="none" stroke="#fff" stroke-width="3">'
+               f'<animate attributeName="x" values="{xs}" dur="8s" repeatCount="indefinite" calcMode="discrete"/></rect>')
+    cx = x0 + w
+    out.append(f'<text x="{cx}" y="{y0 + 30}" text-anchor="end" font-size="34" font-weight="700" fill="#fff">10<tspan fill="{MUT}">:'
+               f'<animate attributeName="fill-opacity" values="1;1;.2;.2" keyTimes="0;.5;.5;1" dur="2s" repeatCount="indefinite"/></tspan>'
+               f'<tspan font-weight="300">30</tspan></text>'
+               f'<text x="{cx}" y="{y0 + 50}" text-anchor="end" font-size="14" fill="{MUT}">☀ 12° · Samstag</text>')
+    return "".join(out)
+
+
+ANIM = {"defrag": lambda x, y, w, p: mini_defrag(x + 2, y + 4, 37, p), "convert": mini_convert,
+        "stats": mini_stats, "launcher": mini_launcher}
 
 
 def karte(data, repo, shots, p):
-    """Eine Karte (600 breit, Höhe CH) als SVG-Gruppe: oben Screenshot im Fenster (blendet nach unten aus), darunter
-    Icon mit Name und Abzeichen, Text und kleine Animation. p = Präfix für die ids, weil zwei Karten in einem Bild stehen."""
-    key, name, de, en, feats = KARTEN[repo]
-    shot, icon = os.path.join(shots, key + ".jpg"), os.path.join(shots, key + "-icon.png")
-    wx, wy, sw, sh = 22, 22, CW - 44, 200  # Fenster mit Screenshot
-    cx, chip_svg = 94, []
+    """Eine Karte (600 breit, Höhe CH) als SVG-Gruppe: oben ein vergrößerter Ausschnitt der App im Fenster (blendet nach
+    unten aus), darunter Icon mit Name und Abzeichen, Text und kleine Animation. p = Präfix für die ids."""
+    k = KARTEN[repo]
+    shot, icon = os.path.join(shots, k["key"] + ".jpg"), os.path.join(shots, k["key"] + "-icon.png")
+    wx, wy, sw, sh = 20, 20, CW - 40, 236  # Fenster mit Screenshot (Ausschnitt passt genau in 560 × 202)
+    cx, chip_svg = 100, []
     for lab, col in chips_for(data, repo):
-        w = text_w(lab, 13.5, True) + 20
-        chip_svg.append(f'<rect x="{cx:.0f}" y="277" width="{w:.0f}" height="24" rx="12" fill="{col}" fill-opacity=".14" stroke="{col}" stroke-opacity=".5"/>'
-                        f'<text x="{cx + w / 2:.0f}" y="293.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="{col}">{esc(lab)}</text>')
-        cx += w + 7
-    feat = "".join(f'<text x="26" y="{398 + i * 23}"><tspan fill="{TEAL}">›</tspan> {esc(f)}</text>' for i, f in enumerate(feats))
-    anim = mini_defrag(26, 442, 39) if key == "defragger" else mini_convert(26, 438, CW - 52, p + "bar")
+        w = text_w(lab, 15, True) + 22
+        chip_svg.append(f'<rect x="{cx:.0f}" y="311" width="{w:.0f}" height="27" rx="13.5" fill="{col}" fill-opacity=".14" stroke="{col}" stroke-opacity=".55"/>'
+                        f'<text x="{cx + w / 2:.0f}" y="329.5" text-anchor="middle" font-size="15" font-weight="600" fill="{col}">{esc(lab)}</text>')
+        cx += w + 8
+    feat = "".join(f'<text x="24" y="{446 + i * 26}"><tspan fill="{TEAL}">›</tspan> {esc(f)}</text>' for i, f in enumerate(k["feats"]))
+    anim = ANIM[k["anim"]](24, 496, CW - 48, p)
     defs = f"""{defs_bg(p + "bg")}
     <clipPath id="{p}c"><rect x="1" y="1" width="{CW - 2}" height="{CH - 2}" rx="18"/></clipPath>
     <clipPath id="{p}w"><rect x="{wx}" y="{wy}" width="{sw}" height="{sh}" rx="12"/></clipPath>
-    <linearGradient id="{p}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12163a" stop-opacity="0"/><stop offset="1" stop-color="#12163a" stop-opacity=".97"/></linearGradient>
+    <linearGradient id="{p}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12163a" stop-opacity="0"/><stop offset="1" stop-color="#12163a" stop-opacity=".95"/></linearGradient>
     <filter id="{p}s" x="-10%" y="-10%" width="120%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="10"/><feOffset dy="8"/>
       <feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <linearGradient id="{p}bar" x1="0" x2="1"><stop offset="0" stop-color="#7c4dff"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>"""
@@ -342,40 +409,80 @@ def karte(data, repo, shots, p):
     {stars(CW, CH, 12, sum(map(ord, repo)) + 3)}
     <g filter="url(#{p}s)"><rect x="{wx}" y="{wy}" width="{sw}" height="{sh}" rx="12" fill="#161a38"/></g>
     <g clip-path="url(#{p}w)">
-      <image href="{b64file(shot, 'image/jpeg')}" x="{wx}" y="{wy + 34 - (64 if key == 'converter' else 0)}" width="{sw}" preserveAspectRatio="xMinYMin meet"/>
-      <rect x="{wx}" y="{wy + sh - 80}" width="{sw}" height="80" fill="url(#{p}f)"/>
+      <image href="{b64file(shot, 'image/jpeg')}" x="{wx}" y="{wy + 34}" width="{sw}" height="{sh - 34}" preserveAspectRatio="xMidYMin slice"/>
+      <rect x="{wx}" y="{wy + sh - 56}" width="{sw}" height="56" fill="url(#{p}f)"/>
       {chrome(wx, wy, sw, "~/" + repo, 0)}
     </g>
     <rect x="{wx + .5}" y="{wy + .5}" width="{sw - 1}" height="{sh - 1}" rx="12" fill="none" stroke="#fff" stroke-opacity=".14"/>
   </g>
   <rect x="1" y="1" width="{CW - 2}" height="{CH - 2}" rx="18" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
-  <image href="{b64file(icon, 'image/png')}" x="24" y="242" width="58" height="58"/>
-  <text x="94" y="267" font-size="28" font-weight="700" fill="#fff">{esc(name)}</text>
+  <image href="{b64file(icon, 'image/png')}" x="22" y="272" width="66" height="66"/>
+  <text x="100" y="299" font-size="31" font-weight="700" fill="#fff">{esc(k["name"])}</text>
   {"".join(chip_svg)}
-  <text x="26" y="340" font-size="19" fill="{FG}">{esc(de)}</text>
-  <text x="26" y="364" font-size="15.5" fill="#94a3b8">{esc(en)}</text>
-  <g font-family="{MONO}" font-size="14.5" fill="#cbd5e1">{feat}</g>
+  <text x="24" y="382" font-size="22" fill="{FG}">{esc(k["de"])}</text>
+  <text x="24" y="408" font-size="17" fill="#9aa8bf">{esc(k["en"])}</text>
+  <g font-family="{MONO}" font-size="16" fill="#d5dceb">{feat}</g>
   {anim}"""
     return defs, body
 
 
 def fokus(data, shots, out, handy=False):
-    """Beide Karten in einem Bild: breit nebeneinander (1000 breit wie das Terminal, schließt links und rechts bündig ab),
+    """Alle Karten in einem Bild: breit 2 × 2 (1000 breit wie das Terminal, schließt links und rechts bündig ab),
     fürs Handy untereinander."""
-    parts = [karte(data, repo, shots, f"k{i}") for i, repo in enumerate(KARTEN)]
+    repos = [r for r in KARTEN if os.path.exists(os.path.join(shots, KARTEN[r]["key"] + ".jpg"))]
+    parts = [karte(data, repo, shots, f"k{i}") for i, repo in enumerate(repos)]
+    gap = 20
     if handy:
-        gap = 18
-        W, H = CW, 2 * CH + gap
-        place = [f'transform="translate(0 {i * (CH + gap)})"' for i in range(2)]
+        W = CW
+        H = len(parts) * CH + (len(parts) - 1) * gap
+        place = [f'transform="translate(0 {i * (CH + gap)})"' for i in range(len(parts))]
     else:
-        W, gap = 1000, 20
+        W = 1000
         sc = (W - gap) / 2 / CW
-        H = round(CH * sc, 1)
-        place = [f'transform="translate({i * (W + gap) / 2:.1f} 0) scale({sc:.5f})"' for i in range(2)]
-    names = " · ".join(KARTEN[r][1] + " – " + KARTEN[r][2] for r in KARTEN)
+        rows = (len(parts) + 1) // 2
+        H = round(rows * CH * sc + (rows - 1) * gap, 1)
+        place = [f'transform="translate({(i % 2) * (W + gap) / 2:.1f} {(i // 2) * (CH * sc + gap):.1f}) scale({sc:.5f})"'
+                 for i in range(len(parts))]
+    names = " · ".join(KARTEN[r]["name"] + " – " + KARTEN[r]["de"] for r in repos)
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{STACK}" role="img" aria-label="{esc(names)}">
   <defs>{"".join(d for d, _ in parts)}</defs>
   {"".join(f'<g {pl}>{b}</g>' for pl, (_, b) in zip(place, parts))}
+</svg>"""
+    open(out, "w", encoding="utf-8").write(svg)
+
+
+def entdecken(data, out):
+    """Knopf "Alle Projekte · All projects" im Stil des Unterstützen-Knopfs: zwei Augen schauen sich um und blinzeln
+    (selbst gezeichnet, keine Emoji, sieht überall gleich aus), dazu die Zahl der öffentlichen Repos (zählt neue mit)."""
+    n = len(data["repos"])
+    chip = f"{n} Repos"
+    cw = text_w(chip, 13, True) + 20
+    t1, t2 = "Alle Projekte", "· All projects"
+    xm = 62 + text_w(t1, 16, True) + 8
+    W, H = round(xm + text_w(t2, 15) + 18 + cw + 12), 46
+    cx = W - 12 - cw
+    # Pupillen: geradeaus, links, rechts, kurz nach oben rechts (wie ein Blick über die Seite), dann wieder geradeaus
+    px = "0;0;-3.2;-3.2;3.2;3.2;2.4;0;0"
+    py = "0;0;0;0;0;0;-2;0;0"
+    kt = "0;.12;.2;.38;.46;.62;.7;.8;1"
+    def auge(x):
+        return (f'<g transform="translate({x} 23)"><g>'
+                f'<animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 .1;1 1;1 1" keyTimes="0;.86;.89;.92;1" dur="6s" repeatCount="indefinite"/>'
+                f'<ellipse rx="8.2" ry="9.6" fill="#f8fafc"/>'
+                f'<circle r="4.3" fill="#0c0f27"><animate attributeName="cx" values="{px}" keyTimes="{kt}" dur="6s" repeatCount="indefinite"/>'
+                f'<animate attributeName="cy" values="{py}" keyTimes="{kt}" dur="6s" repeatCount="indefinite"/></circle>'
+                f'<circle r="1.4" cx="1.3" cy="-1.6" fill="#fff"><animate attributeName="cx" values="{";".join(f"{float(v) + 1.3:.1f}" for v in px.split(";"))}" keyTimes="{kt}" dur="6s" repeatCount="indefinite"/>'
+                f'<animate attributeName="cy" values="{";".join(f"{float(v) - 1.6:.1f}" for v in py.split(";"))}" keyTimes="{kt}" dur="6s" repeatCount="indefinite"/></circle>'
+                f'</g></g>')
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{STACK}" role="img" aria-label="Alle Projekte · All projects · {chip}">
+  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#14b8a6" stop-opacity=".24"/><stop offset="1" stop-color="#7c4dff" stop-opacity=".26"/></linearGradient></defs>
+  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{H / 2 - 1}" fill="#12163a"/>
+  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{H / 2 - 1}" fill="url(#g)" stroke="{TEAL}" stroke-opacity=".5" stroke-width="1.5"/>
+  {auge(25)}{auge(43)}
+  <text x="62" y="29" font-size="16" font-weight="600" fill="{FG}">{t1}</text>
+  <text x="{xm:.0f}" y="29" font-size="15" fill="{MUT}">{t2}</text>
+  <rect x="{cx:.0f}" y="11" width="{cw:.0f}" height="24" rx="12" fill="{LILA}" fill-opacity=".14" stroke="{LILA}" stroke-opacity=".5"/>
+  <text x="{cx + cw / 2:.0f}" y="27.5" text-anchor="middle" font-size="13" font-weight="700" fill="{LILA}">{chip}</text>
 </svg>"""
     open(out, "w", encoding="utf-8").write(svg)
 
@@ -404,6 +511,7 @@ def build(target, cache=None):
     terminal(script_phone(data), os.path.join(target, "terminal-handy.svg"), 540, 17.5, 27,
              "~/hiarni", "Österreich")
     spenden(os.path.join(target, "spenden.svg"))
+    entdecken(data, os.path.join(target, "entdecken.svg"))
     shots = os.path.join(target, "shots")  # Screenshots und Icons für die Karten
     fokus(data, shots, os.path.join(target, "fokus.svg"))
     fokus(data, shots, os.path.join(target, "fokus-handy.svg"), handy=True)
