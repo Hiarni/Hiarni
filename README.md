@@ -1,16 +1,21 @@
-## Hi there 👋
+<img src="assets/terminal.svg" width="100%" alt="Hiarni · baut kleine Apps, die einfach funktionieren · ohne Werbung, ohne Konto, ohne Datensammeln">
 
-<!--
-**Hiarni/Hiarni** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+### `>_` Im Fokus <sub>· Featured</sub>
 
-Here are some ideas to get you started:
+<p align="center">
+  <a href="https://github.com/Hiarni/Gimbo-Defragger"><img src="assets/defragger.svg" width="49%" alt="Gimbo Defragger – Defragmentiert und pflegt Laufwerke"></a>
+  <a href="https://github.com/Hiarni/Gimbo-Converter"><img src="assets/converter.svg" width="49%" alt="Gimbo Converter – Macht Mediatheken deutlich kleiner"></a>
+</p>
+<p align="center"><sub><a href="https://github.com/Hiarni/Gimbo-Defragger/releases/latest">⬇ Defragger</a> &nbsp;·&nbsp; <a href="https://github.com/Hiarni/Gimbo-Converter/releases/latest">⬇ Converter</a> &nbsp;·&nbsp; Windows 10/11 · kostenlos · free</sub></p>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<p align="center"><sub><code>ls ~/weitere</code> &nbsp; <a href="https://github.com/Hiarni/WiFi-Disabler">WiFi Disabler</a> · <a href="https://github.com/Hiarni/Gimbo-Gallery">Gallery</a> · <a href="https://github.com/Hiarni/Gimbo-Calendar">Calendar</a> · <a href="https://github.com/Hiarni/Gimbo-Launcher">Launcher</a> · <a href="https://github.com/Hiarni/FACommands">FACommands</a></sub></p>
+
+### `>_` Beitragsgrafik <sub>· Contributions</sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hiarni/Hiarni/output/snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hiarni/Hiarni/output/snake-light.svg">
+  <img src="https://raw.githubusercontent.com/Hiarni/Hiarni/output/snake-dark.svg" width="100%" alt="Eine Schlange frisst die Beitragsgrafik">
+</picture>
+
+<p align="center"><sub>Jede App zweisprachig <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e9-1f1ea.svg" width="14" alt="DE"> <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ec-1f1e7.svg" width="14" alt="GB"> · Releases und Changelog direkt hier auf GitHub</sub></p>
