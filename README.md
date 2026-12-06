@@ -29,4 +29,4 @@ alle kostenlos, ohne Werbung und ohne Konto · <i>all free, no ads, no account</
 
 <p align="center"><a href="https://paypal.me/Hiarnix"><img src="assets/spenden.svg" height="56" alt="Unterstützen · Support (PayPal)"></a></p>
 
-<p align="center"><sub>Jede App zweisprachig <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e9-1f1ea.svg" width="14" alt="DE"> <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ec-1f1e7.svg" width="14" alt="GB"> · Releases und Changelog direkt hier auf GitHub</sub></p>
+<p align="center"><sub>Jede App zweisprachig <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e9-1f1ea.svg" width="14" alt="DE"> <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ec-1f1e7.svg" width="14" alt="GB"><br>Releases und Changelog direkt hier auf GitHub</sub></p>
