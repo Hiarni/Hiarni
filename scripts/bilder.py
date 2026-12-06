@@ -5,6 +5,9 @@
 # Aufruf: python bilder.py [ZIELORDNER]   (Standard: assets)
 import json, os, random, sys, urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gimbo_mann  # Der Gimbo-Mann (Bild unten im Profil, Gruß im Terminal)
+
 STACK = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Noto Sans', Helvetica, Arial, sans-serif"
 MONO = "'JetBrains Mono','Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace"
 U = "https://github.com/Hiarni/"
@@ -165,6 +168,21 @@ def stack_lines(data, room):
 
 
 # ---------- Terminal mit Tipp-Effekt ----------
+def hallo(handy=False):
+    """Letzter Befehl im Terminal: der Gimbo-Mann meldet sich, nachts schläft er."""
+    if gimbo_mann.laune()[2] == "schlaf":
+        if handy:
+            return ("gimbo --hallo", [[("  [-_-] zzz ", LILA, 700), ("Pssst, i schlaf …", FG)],
+                                       [("            gleich da drunter.", MUT)]])
+        return ("gimbo --hallo", [[("  [-_-] zzz  ", LILA, 700), ("Pssst … da Gimbo-Mann schlaft grad, gleich da drunter.", FG)],
+                                   [("             Shh … the Gimbo Man is asleep, right below.", MUT)]])
+    if handy:
+        return ("gimbo --hallo", [[("  [°_°]/ ", LILA, 700), ("Servus! I bin gleich", FG)],
+                                   [("         da drunter.", FG)]])
+    return ("gimbo --hallo", [[("  [°_°]/  ", LILA, 700), ("Servus! I bin da Gimbo-Mann, gleich da drunter.", FG)],
+                               [("          Hi! I'm the Gimbo Man, right below.", MUT)]])
+
+
 PROMPT = [("hiarni", LILA), ("@", MUT), ("austria", TEAL), (":~$ ", MUT)]
 
 
@@ -186,6 +204,7 @@ def script_wide(data):
         ]),
         ("cat neu.md", [[("  ## zuletzt veröffentlicht · latest releases", AMBER)]] + news),
         ("cat stack.txt", stack_lines(data, 92)),
+        hallo(),
     ]
 
 
@@ -206,6 +225,7 @@ def script_phone(data):
             [(f"  + {len(rest)} weitere", MUT)],
         ]),
         ("cat neu.md", news),
+        hallo(handy=True),
     ]
 
 
@@ -489,7 +509,7 @@ def entdecken(data, out):
 
 def spenden(out):
     """Kleiner Knopf "Unterstützen · Support" im Stil der Karten (verlinkt im README auf PayPal)."""
-    W, H, TOP = 300, 46, 18  # TOP: Luft nach oben, damit der Abstand zur Beitragsgrafik so groß ist wie darunter
+    W, H, TOP = 300, 46, 0  # steht neben "Alle Projekte", gleiche Höhe (TOP: Luft nach oben, falls er allein steht)
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {-TOP} {W} {H + TOP}" width="{W}" height="{H + TOP}" font-family="{STACK}" role="img" aria-label="Unterstützen · Support">
   <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7c4dff" stop-opacity=".28"/><stop offset="1" stop-color="#14b8a6" stop-opacity=".22"/></linearGradient></defs>
   <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{H / 2 - 1}" fill="#12163a"/>
@@ -515,6 +535,8 @@ def build(target, cache=None):
     shots = os.path.join(target, "shots")  # Screenshots und Icons für die Karten
     fokus(data, shots, os.path.join(target, "fokus.svg"))
     fokus(data, shots, os.path.join(target, "fokus-handy.svg"), handy=True)
+    gimbo_mann.bild(os.path.join(target, "gimbo.svg"))
+    gimbo_mann.bild(os.path.join(target, "gimbo-handy.svg"), handy=True)
     return data
 
 

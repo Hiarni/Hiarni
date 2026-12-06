@@ -3,6 +3,11 @@
   <img src="assets/terminal.svg" width="100%" alt="Hiarni, Entwickler aus Österreich: kostenlose Open-Source-Apps für Windows, Android und Fire TV, ohne Werbung, Konto und Datensammeln · free open-source apps">
 </picture>
 
+<picture>
+  <source media="(max-width: 700px)" srcset="assets/gimbo-handy.svg">
+  <img src="assets/gimbo.svg" width="100%" alt="Der Gimbo-Mann, ein kleiner Pixel-Roboter, grüßt je nach Uhrzeit in Österreich mit wechselnden Sprüchen · The Gimbo Man says hello">
+</picture>
+
 ### `>_` Im Fokus <sub>· Featured</sub>
 
 <picture>
@@ -17,7 +22,7 @@ alle kostenlos, ohne Werbung und ohne Konto · <i>all free, no ads, no account</
 
 <p align="center"><sub><code>ls ~/weitere</code> &nbsp; <a href="https://github.com/Hiarni/WiFi-Disabler">WiFi Disabler</a> · <a href="https://github.com/Hiarni/Gimbo-Gallery">Gallery</a> · <a href="https://github.com/Hiarni/Gimbo-Calendar">Calendar</a> · <a href="https://github.com/Hiarni/FACommands">FACommands</a></sub></p>
 
-<p align="center"><a href="https://github.com/Hiarni?tab=repositories"><img src="assets/entdecken.svg" height="46" alt="Alle Projekte von Hiarni ansehen · All projects and repositories"></a></p>
+<p align="center"><a href="https://github.com/Hiarni?tab=repositories"><img src="assets/entdecken.svg" height="46" alt="Alle Projekte von Hiarni ansehen · All projects and repositories"></a>&nbsp;&nbsp;<a href="https://paypal.me/Hiarnix"><img src="assets/spenden.svg" height="46" alt="Hiarni unterstützen · Support (PayPal)"></a></p>
 
 ### `>_` Beitragsgrafik <sub>· Contributions</sub>
 
@@ -26,7 +31,5 @@ alle kostenlos, ohne Werbung und ohne Konto · <i>all free, no ads, no account</
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hiarni/Hiarni/output/snake-light.svg">
   <img src="https://raw.githubusercontent.com/Hiarni/Hiarni/output/snake-dark.svg" width="100%" alt="Beitragsgrafik von Hiarni auf GitHub, eine Schlange frisst die Beiträge · GitHub contribution graph">
 </picture>
-
-<p align="center"><a href="https://paypal.me/Hiarnix"><img src="assets/spenden.svg" height="56" alt="Unterstützen · Support (PayPal)"></a></p>
 
 <p align="center"><sub>Jede App zweisprachig <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e9-1f1ea.svg" width="14" alt="DE"> <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ec-1f1e7.svg" width="14" alt="GB"><br>Releases und Changelog direkt hier auf GitHub</sub></p>
