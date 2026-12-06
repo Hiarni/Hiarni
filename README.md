@@ -1,24 +1,30 @@
 <picture>
   <source media="(max-width: 700px)" srcset="assets/terminal-handy.svg">
-  <img src="assets/terminal.svg" width="100%" alt="Hiarni · baut kleine Apps, die einfach funktionieren · ohne Werbung, ohne Konto, ohne Datensammeln">
+  <img src="assets/terminal.svg" width="100%" alt="Hiarni, Entwickler aus Österreich: kostenlose Open-Source-Apps für Windows, Android und Fire TV, ohne Werbung, Konto und Datensammeln · free open-source apps">
 </picture>
 
 ### `>_` Im Fokus <sub>· Featured</sub>
 
 <picture>
   <source media="(max-width: 700px)" srcset="assets/fokus-handy.svg">
-  <img src="assets/fokus.svg" width="100%" alt="Gimbo Defragger – Defragmentiert und pflegt Laufwerke · Gimbo Converter – Macht Mediatheken deutlich kleiner">
+  <img src="assets/fokus.svg" width="100%" alt="Gimbo Defragger – Defragmentiert und pflegt Laufwerke · Gimbo Converter – Macht Mediatheken deutlich kleiner · Windows Stats – Systemanzeige in der Taskleiste · Gimbo Launcher – Ruhige Startseite für Fire TV">
 </picture>
-<p align="center"><sub><a href="https://github.com/Hiarni/Gimbo-Defragger">Gimbo Defragger</a> <a href="https://github.com/Hiarni/Gimbo-Defragger/releases/latest">⬇ Download</a> &nbsp;·&nbsp; <a href="https://github.com/Hiarni/Gimbo-Converter">Gimbo Converter</a> <a href="https://github.com/Hiarni/Gimbo-Converter/releases/latest">⬇ Download</a> &nbsp;·&nbsp; Windows 10/11 · kostenlos · free</sub></p>
+<p align="center"><sub><a href="https://github.com/Hiarni/Gimbo-Defragger"><b>Gimbo Defragger</b></a> · Defragmentierer für Windows: HDD-Optimierung, SSD-TRIM, SMART · <i>free disk defragmenter</i> · <a href="https://github.com/Hiarni/Gimbo-Defragger/releases/latest">⬇ Download</a><br>
+<a href="https://github.com/Hiarni/Gimbo-Converter"><b>Gimbo Converter</b></a> · verkleinert Film- und Serienbibliotheken mit HEVC und AV1 · <i>video converter for Plex &amp; Jellyfin</i> · <a href="https://github.com/Hiarni/Gimbo-Converter/releases/latest">⬇ Download</a><br>
+<a href="https://github.com/Hiarni/Windows-Stats"><b>Windows Stats</b></a> · CPU, GPU, RAM und Netzwerk in der Windows-Taskleiste · <i>taskbar system monitor</i> · <a href="https://github.com/Hiarni/Windows-Stats/releases/latest">⬇ Download</a><br>
+<a href="https://github.com/Hiarni/Gimbo-Launcher"><b>Gimbo Launcher</b></a> · Startseite für Amazon Fire TV mit Uhr, Wetter und Kacheln · <i>Fire TV launcher</i> · <a href="https://github.com/Hiarni/Gimbo-Launcher/releases/latest">⬇ Download</a><br>
+alle kostenlos, ohne Werbung und ohne Konto · <i>all free, no ads, no account</i></sub></p>
 
-<p align="center"><sub><code>ls ~/weitere</code> &nbsp; <a href="https://github.com/Hiarni/Windows-Stats">Windows Stats</a> · <a href="https://github.com/Hiarni/WiFi-Disabler">WiFi Disabler</a> · <a href="https://github.com/Hiarni/Gimbo-Gallery">Gallery</a> · <a href="https://github.com/Hiarni/Gimbo-Calendar">Calendar</a> · <a href="https://github.com/Hiarni/Gimbo-Launcher">Launcher</a> · <a href="https://github.com/Hiarni/FACommands">FACommands</a></sub></p>
+<p align="center"><sub><code>ls ~/weitere</code> &nbsp; <a href="https://github.com/Hiarni/WiFi-Disabler">WiFi Disabler</a> · <a href="https://github.com/Hiarni/Gimbo-Gallery">Gallery</a> · <a href="https://github.com/Hiarni/Gimbo-Calendar">Calendar</a> · <a href="https://github.com/Hiarni/FACommands">FACommands</a></sub></p>
+
+<p align="center"><a href="https://github.com/Hiarni?tab=repositories"><img src="assets/entdecken.svg" height="46" alt="Alle Projekte von Hiarni ansehen · All projects and repositories"></a></p>
 
 ### `>_` Beitragsgrafik <sub>· Contributions</sub>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hiarni/Hiarni/output/snake-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hiarni/Hiarni/output/snake-light.svg">
-  <img src="https://raw.githubusercontent.com/Hiarni/Hiarni/output/snake-dark.svg" width="100%" alt="Eine Schlange frisst die Beitragsgrafik">
+  <img src="https://raw.githubusercontent.com/Hiarni/Hiarni/output/snake-dark.svg" width="100%" alt="Beitragsgrafik von Hiarni auf GitHub, eine Schlange frisst die Beiträge · GitHub contribution graph">
 </picture>
 
 <p align="center"><a href="https://paypal.me/Hiarnix"><img src="assets/spenden.svg" height="56" alt="Unterstützen · Support (PayPal)"></a></p>
