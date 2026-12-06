@@ -1,14 +1,16 @@
-# Profil Hiarni: baut täglich die Schlange (Zweig "output", Commits dort zählen nicht als Beiträge)
-# und das Terminal oben neu, damit "+ N weitere" neue öffentliche Repos mitzählt.
+# Profil Hiarni: baut stündlich Terminal und Karten neu (neue Releases, Versionen, "+ N weitere"; Commit nur bei
+# Änderung) und täglich die Schlange (Zweig "output", Commits dort zählen nicht als Beiträge).
 name: Profil
 on:
   schedule:
-    - cron: "23 4 * * *"
+    - cron: "23 4 * * *"   # täglich: Schlange und Bilder
+    - cron: "47 * * * *"   # stündlich: nur Bilder
   workflow_dispatch:
   push:
     branches: [main]
 jobs:
   schlange:
+    if: github.event_name != 'schedule' || github.event.schedule == '23 4 * * *'
     permissions:
       contents: write
     runs-on: ubuntu-latest
