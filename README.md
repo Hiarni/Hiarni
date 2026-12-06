@@ -5,11 +5,17 @@
 
 ### `>_` Im Fokus <sub>· Featured</sub>
 
-<p align="center">
-  <a href="https://github.com/Hiarni/Gimbo-Defragger"><img src="assets/defragger.svg" width="410" alt="Gimbo Defragger – Defragmentiert und pflegt Laufwerke"></a>
-  <a href="https://github.com/Hiarni/Gimbo-Converter"><img src="assets/converter.svg" width="410" alt="Gimbo Converter – Macht Mediatheken deutlich kleiner"></a>
-</p>
-<p align="center"><sub><a href="https://github.com/Hiarni/Gimbo-Defragger/releases/latest">⬇ Defragger</a> &nbsp;·&nbsp; <a href="https://github.com/Hiarni/Gimbo-Converter/releases/latest">⬇ Converter</a> &nbsp;·&nbsp; Windows 10/11 · kostenlos · free</sub></p>
+<picture>
+  <source media="(max-width: 700px)" srcset="assets/defragger.svg">
+  <img src="assets/defragger-banner.svg" width="100%" alt="Gimbo Defragger – Defragmentiert und pflegt Laufwerke">
+</picture>
+<p align="center"><sub><a href="https://github.com/Hiarni/Gimbo-Defragger/releases/latest">⬇ Download</a> &nbsp;·&nbsp; <a href="https://github.com/Hiarni/Gimbo-Defragger">Mehr ansehen · More</a> &nbsp;·&nbsp; Windows 10/11 · kostenlos · free</sub></p>
+
+<picture>
+  <source media="(max-width: 700px)" srcset="assets/converter.svg">
+  <img src="assets/converter-banner.svg" width="100%" alt="Gimbo Converter – Macht Mediatheken deutlich kleiner">
+</picture>
+<p align="center"><sub><a href="https://github.com/Hiarni/Gimbo-Converter/releases/latest">⬇ Download</a> &nbsp;·&nbsp; <a href="https://github.com/Hiarni/Gimbo-Converter">Mehr ansehen · More</a> &nbsp;·&nbsp; Windows 10/11 · kostenlos · free</sub></p>
 
 <p align="center"><sub><code>ls ~/weitere</code> &nbsp; <a href="https://github.com/Hiarni/WiFi-Disabler">WiFi Disabler</a> · <a href="https://github.com/Hiarni/Gimbo-Gallery">Gallery</a> · <a href="https://github.com/Hiarni/Gimbo-Calendar">Calendar</a> · <a href="https://github.com/Hiarni/Gimbo-Launcher">Launcher</a> · <a href="https://github.com/Hiarni/FACommands">FACommands</a></sub></p>
 
