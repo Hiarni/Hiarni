@@ -134,6 +134,36 @@ def short_list(rest, room):
     return out
 
 
+# Stack: Hauptsprache jedes eigenen Repos (GitHub erkennt sie selbst), häufigste zuerst, dazu feste Werkzeuge.
+# Eine neue Sprache (wie Rust mit Windows Stats) kommt beim nächsten täglichen Lauf von selbst dazu.
+STACK_NAMEN = {"C#": "C# · .NET · WPF", "Kotlin": "Kotlin · Jetpack Compose"}
+STACK_EXTRA = ["FFmpeg", "GitHub Actions"]
+
+
+def stack(data):
+    count = {}
+    for r in data["repos"]:
+        if r.get("language") and not r.get("fork"):
+            count[r["language"]] = count.get(r["language"], 0) + 1
+    langs = sorted(count, key=lambda k: (-count[k], k))
+    return [STACK_NAMEN.get(l, l) for l in langs] + STACK_EXTRA
+
+
+def stack_lines(data, room):
+    """Stack als Terminal-Zeilen; bricht um, wenn es zu breit wird."""
+    lines, cur, n = [], [], 2
+    for item in stack(data):
+        sep = "  ·  " if cur else ""
+        if cur and n + len(sep) + len(item) > room:
+            lines.append(cur)
+            cur, n, sep = [], 2, ""
+        if sep:
+            cur.append((sep, MUT2))
+        cur.append((("  " if not cur else "") + item, FG))
+        n += len(sep) + len(item)
+    return lines + ([cur] if cur else [])
+
+
 # ---------- Terminal mit Tipp-Effekt ----------
 PROMPT = [("hiarni", LILA), ("@", MUT), ("austria", TEAL), (":~$ ", MUT)]
 
@@ -153,10 +183,7 @@ def script_wide(data):
             [(f"  + {len(rest)} weitere   ", MUT), (short_list(rest, 62), MUT2)],
         ]),
         ("cat neu.md", [[("  ## zuletzt veröffentlicht · latest releases", AMBER)]] + news),
-        ("cat stack.txt", [
-            [("  C# · .NET · WPF", FG), ("   ·   ", MUT2), ("Kotlin · Jetpack Compose", FG), ("   ·   ", MUT2), ("FFmpeg", FG),
-             ("   ·   ", MUT2), ("GitHub Actions", FG)],
-        ]),
+        ("cat stack.txt", stack_lines(data, 92)),
     ]
 
 
