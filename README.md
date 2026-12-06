@@ -1,10 +1,13 @@
-<img src="assets/terminal.svg" width="100%" alt="Hiarni · baut kleine Apps, die einfach funktionieren · ohne Werbung, ohne Konto, ohne Datensammeln">
+<picture>
+  <source media="(max-width: 700px)" srcset="assets/terminal-handy.svg">
+  <img src="assets/terminal.svg" width="100%" alt="Hiarni · baut kleine Apps, die einfach funktionieren · ohne Werbung, ohne Konto, ohne Datensammeln">
+</picture>
 
 ### `>_` Im Fokus <sub>· Featured</sub>
 
 <p align="center">
-  <a href="https://github.com/Hiarni/Gimbo-Defragger"><img src="assets/defragger.svg" width="49%" alt="Gimbo Defragger – Defragmentiert und pflegt Laufwerke"></a>
-  <a href="https://github.com/Hiarni/Gimbo-Converter"><img src="assets/converter.svg" width="49%" alt="Gimbo Converter – Macht Mediatheken deutlich kleiner"></a>
+  <a href="https://github.com/Hiarni/Gimbo-Defragger"><img src="assets/defragger.svg" width="410" alt="Gimbo Defragger – Defragmentiert und pflegt Laufwerke"></a>
+  <a href="https://github.com/Hiarni/Gimbo-Converter"><img src="assets/converter.svg" width="410" alt="Gimbo Converter – Macht Mediatheken deutlich kleiner"></a>
 </p>
 <p align="center"><sub><a href="https://github.com/Hiarni/Gimbo-Defragger/releases/latest">⬇ Defragger</a> &nbsp;·&nbsp; <a href="https://github.com/Hiarni/Gimbo-Converter/releases/latest">⬇ Converter</a> &nbsp;·&nbsp; Windows 10/11 · kostenlos · free</sub></p>
 
@@ -17,5 +20,7 @@
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Hiarni/Hiarni/output/snake-light.svg">
   <img src="https://raw.githubusercontent.com/Hiarni/Hiarni/output/snake-dark.svg" width="100%" alt="Eine Schlange frisst die Beitragsgrafik">
 </picture>
+
+<p align="center"><a href="https://paypal.me/Hiarnix"><img src="assets/spenden.svg" height="40" alt="Unterstützen · Support (PayPal)"></a></p>
 
 <p align="center"><sub>Jede App zweisprachig <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e9-1f1ea.svg" width="14" alt="DE"> <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ec-1f1e7.svg" width="14" alt="GB"> · Releases und Changelog direkt hier auf GitHub</sub></p>
