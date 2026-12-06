@@ -4,7 +4,7 @@ name: Profil
 on:
   schedule:
     - cron: "23 4 * * *"   # täglich: Schlange und Bilder
-    - cron: "47 * * * *"   # stündlich: nur Bilder
+    - cron: "3 * * * *"    # stündlich: nur Bilder (neue Releases, Laune vom Gimbo-Mann)
   workflow_dispatch:
   push:
     branches: [main]
@@ -44,5 +44,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets
           git diff --cached --quiet && exit 0
-          git commit -m "Bilder: Repos und Releases aktualisiert"
+          git commit -m "Bilder aktualisiert: Repos, Releases, Gimbo-Mann"
           git push
