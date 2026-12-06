@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 46" width="300" height="46" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Noto Sans', Helvetica, Arial, sans-serif" role="img" aria-label="Unterstützen · Support">
+  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7c4dff" stop-opacity=".28"/><stop offset="1" stop-color="#14b8a6" stop-opacity=".22"/></linearGradient></defs>
+  <rect x="1" y="1" width="298" height="44" rx="22.0" fill="#12163a"/>
+  <rect x="1" y="1" width="298" height="44" rx="22.0" fill="url(#g)" stroke="#b69cff" stroke-opacity=".55" stroke-width="1.5"/>
+  <g transform="translate(30 24)"><path d="M0 8 l-8.5-8.2 a5.2 5.2 0 0 1 8.5-6.3 a5.2 5.2 0 0 1 8.5 6.3 z" fill="#fb7185">
+    <animateTransform attributeName="transform" type="scale" values="1;1.14;1;1" keyTimes="0;.12;.24;1" dur="2.4s" repeatCount="indefinite"/></path></g>
+  <text x="50" y="29" font-size="16" font-weight="600" fill="#e2e8f0">Unterstützen</text>
+  <text x="151" y="29" font-size="15" fill="#7c84a8">· Support</text>
+  <text x="280" y="29" text-anchor="end" font-size="13" font-weight="700" fill="#7dd3fc">PayPal</text>
+</svg>
