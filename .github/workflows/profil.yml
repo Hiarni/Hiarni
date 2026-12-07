@@ -34,7 +34,7 @@ jobs:
       contents: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Terminal und Karten neu erzeugen
         run: python3 scripts/bilder.py assets
         env:
