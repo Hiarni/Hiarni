@@ -22,7 +22,9 @@ alle kostenlos, ohne Werbung und ohne Konto · <i>all free, no ads, no account</
 
 <p align="center"><sub><code>ls ~/weitere</code> &nbsp; <a href="https://github.com/Hiarni/WiFi-Disabler">WiFi Disabler</a> · <a href="https://github.com/Hiarni/Gimbo-Gallery">Gallery</a> · <a href="https://github.com/Hiarni/Gimbo-Calendar">Calendar</a> · <a href="https://github.com/Hiarni/FACommands">FACommands</a></sub></p>
 
-<p align="center"><a href="https://github.com/Hiarni?tab=repositories"><img src="assets/entdecken.svg" height="46" alt="Alle Projekte von Hiarni ansehen · All projects and repositories"></a>&nbsp;&nbsp;<a href="https://paypal.me/Hiarnix"><img src="assets/spenden.svg" height="46" alt="Hiarni unterstützen · Support (PayPal)"></a></p>
+<p align="center"><a href="https://github.com/Hiarni?tab=repositories"><img src="assets/entdecken.svg" height="46" alt="Alle Projekte von Hiarni ansehen · All projects and repositories"></a></p>
+
+<p align="center"><a href="https://paypal.me/Hiarnix"><img src="assets/spenden.svg" height="46" alt="Hiarni unterstützen · Support (PayPal)"></a></p>
 
 ### `>_` Beitragsgrafik <sub>· Contributions</sub>
 
