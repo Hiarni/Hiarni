@@ -17,7 +17,7 @@ API = "https://api.github.com/"
 FG, MUT, MUT2, WHITE = "#e2e8f0", "#7c84a8", "#565d82", "#ffffff"
 LILA, TEAL, AMBER, SKY = "#b69cff", "#5eead4", "#fcd34d", "#7dd3fc"
 
-FEATURED = ["Gimbo-Defragger", "Gimbo-Converter", "Windows-Stats", "Gimbo-Launcher"]  # Karten "Im Fokus"
+FEATURED = ["Gimbo-Defragger", "Gimbo-Converter", "Gimbo-Stats", "Gimbo-Launcher"]  # Karten "Im Fokus"
 SKIP = {"Hiarni", "winget-pkgs", ".github"}  # Profil-Repo, Spezial-Repo und reine Beitrags-Forks
 
 
@@ -74,6 +74,9 @@ def chrome(x, y, w, title, rx=14):
 
 
 # ---------- Daten von GitHub (nur lesen) ----------
+NEUER_NAME = {"Windows-Stats": "Gimbo-Stats"}  # alter Repo-Name → neuer App-Name
+
+
 def get(path):
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "hiarni-profile"}
     if os.environ.get("GITHUB_TOKEN"):
@@ -94,6 +97,11 @@ def load(cache=None):
                     rel[r["name"]] = {"tag": x["tag_name"], "date": (x.get("published_at") or x["created_at"])[:10],
                                       "pre": bool(x.get("prerelease"))}
                     break
+        for r in repos:  # umbenannte Apps schon unter neuem Namen zeigen (GitHub leitet alte Namen weiter, nicht neue)
+            if r["name"] in NEUER_NAME:
+                if r["name"] in rel:
+                    rel[NEUER_NAME[r["name"]]] = rel.pop(r["name"])
+                r["name"] = NEUER_NAME[r["name"]]
         data = {"repos": repos, "releases": rel}
         if cache:
             json.dump(data, open(cache, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -138,7 +146,7 @@ def short_list(rest, room):
 
 
 # Stack: Hauptsprache jedes eigenen Repos (GitHub erkennt sie selbst), häufigste zuerst, dazu feste Werkzeuge.
-# Eine neue Sprache (wie Rust mit Windows Stats) kommt beim nächsten täglichen Lauf von selbst dazu.
+# Eine neue Sprache (wie Rust mit Gimbo Stats) kommt beim nächsten täglichen Lauf von selbst dazu.
 STACK_NAMEN = {"C#": "C# · .NET · WPF", "Kotlin": "Kotlin · Jetpack Compose"}
 STACK_EXTRA = ["FFmpeg", "GitHub Actions"]
 
@@ -198,7 +206,7 @@ def script_wide(data):
         ("ls ~/projekte --fokus", [
             [("  Gimbo-Defragger/   ", SKY, 700), ("Laufwerke defragmentieren und pflegen     ", FG), ("C# · WPF", MUT)],
             [("  Gimbo-Converter/   ", SKY, 700), ("Mediatheken deutlich kleiner machen       ", FG), ("C# · FFmpeg", MUT)],
-            [("  Windows-Stats/     ", SKY, 700), ("Systemanzeige direkt in der Taskleiste    ", FG), ("Rust · Win32", MUT)],
+            [("  Gimbo-Stats/       ", SKY, 700), ("Systemanzeige direkt in der Taskleiste    ", FG), ("Rust · Win32", MUT)],
             [("  Gimbo-Launcher/    ", SKY, 700), ("Ruhige Startseite für Fire TV             ", FG), ("Kotlin · Compose", MUT)],
             [(f"  + {len(rest)} weitere   ", MUT), (short_list(rest, 62), MUT2)],
         ]),
@@ -220,7 +228,7 @@ def script_phone(data):
         ("ls ~/projekte --fokus", [
             [("  Gimbo-Defragger/  ", SKY, 700), ("C# · WPF", MUT)],
             [("  Gimbo-Converter/  ", SKY, 700), ("C# · FFmpeg", MUT)],
-            [("  Windows-Stats/    ", SKY, 700), ("Rust", MUT)],
+            [("  Gimbo-Stats/      ", SKY, 700), ("Rust", MUT)],
             [("  Gimbo-Launcher/   ", SKY, 700), ("Kotlin", MUT)],
             [(f"  + {len(rest)} weitere", MUT)],
         ]),
@@ -298,7 +306,7 @@ KARTEN = {
     "Gimbo-Converter": dict(key="converter", name="Gimbo Converter", de="Macht Mediatheken deutlich kleiner",
                             en="Shrinks movie and TV libraries", plat="Windows", anim="convert",
                             feats=["HEVC oder AV1, mehrere PCs arbeiten mit", "Findet Doppelte, benennt Serien um"]),
-    "Windows-Stats": dict(key="windows-stats", name="Windows Stats", de="Schlanke Systemanzeige in der Taskleiste",
+    "Gimbo-Stats": dict(key="gimbo-stats", name="Gimbo Stats", de="Schlanke Systemanzeige in der Taskleiste",
                           en="Lean system monitor right in the taskbar", plat="Windows", anim="stats",
                           feats=["CPU, GPU, RAM, Netz und Akku auf einen Blick", "Detailfenster, Datenverkehr, SMART"]),
     "Gimbo-Launcher": dict(key="launcher", name="Gimbo Launcher", de="Ruhige Startseite für Fire TV",
