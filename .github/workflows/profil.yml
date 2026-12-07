@@ -8,6 +8,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths-ignore:
+      - '.github/dependabot.yml'
 jobs:
   schlange:
     if: github.event_name != 'schedule' || github.event.schedule == '23 4 * * *'
