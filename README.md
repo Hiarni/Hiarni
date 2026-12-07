@@ -16,11 +16,11 @@
 </picture>
 <p align="center"><sub><a href="https://github.com/Hiarni/Gimbo-Defragger"><b>Gimbo Defragger</b></a> · Defragmentierer für Windows: HDD-Optimierung, SSD-TRIM, SMART · <i>free disk defragmenter</i> · <a href="https://github.com/Hiarni/Gimbo-Defragger/releases/latest">⬇ Download</a><br>
 <a href="https://github.com/Hiarni/Gimbo-Converter"><b>Gimbo Converter</b></a> · verkleinert Film- und Serienbibliotheken mit HEVC und AV1 · <i>video converter for Plex &amp; Jellyfin</i> · <a href="https://github.com/Hiarni/Gimbo-Converter/releases/latest">⬇ Download</a><br>
-<a href="https://github.com/Hiarni/Gimbo-Stats"><b>Gimbo Stats</b></a> · CPU, GPU, RAM und Netzwerk in der Windows-Taskleiste · <i>taskbar system monitor</i> · <a href="https://github.com/Hiarni/Gimbo-Stats/releases/latest">⬇ Download</a><br>
+<a href="https://github.com/Hiarni/Gimbo-Stats"><b>Gimbo Stats</b></a> · CPU, GPU, RAM und Netzwerk in der Windows-Taskleiste · <i>taskbar system monitor</i> · <a href="https://github.com/Hiarni/Gimbo-Stats/releases/latest">⬇ Download</a> · <code>winget install Hiarni.GimboStats</code><br>
 <a href="https://github.com/Hiarni/Gimbo-Launcher"><b>Gimbo Launcher</b></a> · Startseite für Amazon Fire TV mit Uhr, Wetter und Kacheln · <i>Fire TV launcher</i> · <a href="https://github.com/Hiarni/Gimbo-Launcher/releases/latest">⬇ Download</a> · <a href="https://hiarni.github.io/Gimbo-Launcher/">📺 Einrichtung</a><br>
 alle kostenlos, ohne Werbung und ohne Konto · <i>all free, no ads, no account</i></sub></p>
 
-<p align="center"><sub><code>ls ~/weitere</code> &nbsp; <a href="https://github.com/Hiarni/WiFi-Disabler">WiFi Disabler</a> · <a href="https://github.com/Hiarni/Gimbo-Gallery">Gallery</a> · <a href="https://github.com/Hiarni/Gimbo-Calendar">Calendar</a> · <a href="https://github.com/Hiarni/FACommands">FACommands</a></sub></p>
+<p align="center"><sub><code>ls ~/weitere</code> &nbsp; <a href="https://github.com/Hiarni/Gimbo-Backup">Backup</a> · <a href="https://github.com/Hiarni/WiFi-Disabler">WiFi Disabler</a> · <a href="https://github.com/Hiarni/Gimbo-Gallery">Gallery</a> · <a href="https://github.com/Hiarni/Gimbo-Calendar">Calendar</a> · <a href="https://github.com/Hiarni/FACommands">FACommands</a></sub></p>
 
 <p align="center"><a href="https://github.com/Hiarni?tab=repositories"><img src="assets/entdecken.svg" height="46" alt="Alle Projekte von Hiarni ansehen · All projects and repositories"></a></p>
 
