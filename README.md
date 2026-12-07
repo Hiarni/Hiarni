@@ -12,11 +12,11 @@
 
 <picture>
   <source media="(max-width: 700px)" srcset="assets/fokus-handy.svg">
-  <img src="assets/fokus.svg" width="100%" alt="Gimbo Defragger – Defragmentiert und pflegt Laufwerke · Gimbo Converter – Macht Mediatheken deutlich kleiner · Windows Stats – Systemanzeige in der Taskleiste · Gimbo Launcher – Ruhige Startseite für Fire TV">
+  <img src="assets/fokus.svg" width="100%" alt="Gimbo Defragger – Defragmentiert und pflegt Laufwerke · Gimbo Converter – Macht Mediatheken deutlich kleiner · Gimbo Stats – Systemanzeige in der Taskleiste · Gimbo Launcher – Ruhige Startseite für Fire TV">
 </picture>
 <p align="center"><sub><a href="https://github.com/Hiarni/Gimbo-Defragger"><b>Gimbo Defragger</b></a> · Defragmentierer für Windows: HDD-Optimierung, SSD-TRIM, SMART · <i>free disk defragmenter</i> · <a href="https://github.com/Hiarni/Gimbo-Defragger/releases/latest">⬇ Download</a><br>
 <a href="https://github.com/Hiarni/Gimbo-Converter"><b>Gimbo Converter</b></a> · verkleinert Film- und Serienbibliotheken mit HEVC und AV1 · <i>video converter for Plex &amp; Jellyfin</i> · <a href="https://github.com/Hiarni/Gimbo-Converter/releases/latest">⬇ Download</a><br>
-<a href="https://github.com/Hiarni/Windows-Stats"><b>Windows Stats</b></a> · CPU, GPU, RAM und Netzwerk in der Windows-Taskleiste · <i>taskbar system monitor</i> · <a href="https://github.com/Hiarni/Windows-Stats/releases/latest">⬇ Download</a><br>
+<a href="https://github.com/Hiarni/Gimbo-Stats"><b>Gimbo Stats</b></a> · CPU, GPU, RAM und Netzwerk in der Windows-Taskleiste · <i>taskbar system monitor</i> · <a href="https://github.com/Hiarni/Gimbo-Stats/releases/latest">⬇ Download</a><br>
 <a href="https://github.com/Hiarni/Gimbo-Launcher"><b>Gimbo Launcher</b></a> · Startseite für Amazon Fire TV mit Uhr, Wetter und Kacheln · <i>Fire TV launcher</i> · <a href="https://github.com/Hiarni/Gimbo-Launcher/releases/latest">⬇ Download</a> · <a href="https://hiarni.github.io/Gimbo-Launcher/">📺 Einrichtung</a><br>
 alle kostenlos, ohne Werbung und ohne Konto · <i>all free, no ads, no account</i></sub></p>
 
