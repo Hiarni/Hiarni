@@ -6,7 +6,8 @@ import datetime, random, sys
 
 MONO = "'JetBrains Mono','Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace"
 STACK = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Noto Sans', Helvetica, Arial, sans-serif"
-FG, MUT, TEAL, LILA = "#e2e8f0", "#7c84a8", "#5eead4", "#b69cff"
+FG, MUT, TEAL, LILA = "#e6edf3", "#9198a1", "#5eead4", "#a371f7"  # TEAL: Augen im Schlaf und Überschrift, wie im Terminal
+BG, BD = "#151b23", "#30363d"  # dezent wie GitHub, passend zu den Karten
 
 # Figur, 18 × 20 Pixel. K Umriss, L Körper, l Glanz, V Visier, W Auge, A Antennenlicht, B Abzeichen, R Bäckchen
 SPRITE = [
@@ -168,15 +169,15 @@ def bild(out, jetzt=None, handy=False):
                      f'<text x="{bx + 32}" y="{by + 86}" font-size="21" fill="{FG}">{esc(de)}</text>'
                      f'<text x="{bx + 32}" y="{by + 112}" font-size="15" fill="{MUT}" font-style="italic">{esc(en)}</text></g>')
     rnd2 = random.Random(3)
-    stars = "".join(f'<circle cx="{rnd2.uniform(10, W - 10):.0f}" cy="{rnd2.uniform(10, H - 10):.0f}" r="{rnd2.choice([.8, 1, 1.3])}" fill="#fff" opacity=".5">'
+    stars = "" and "".join(f'<circle cx="{rnd2.uniform(10, W - 10):.0f}" cy="{rnd2.uniform(10, H - 10):.0f}" r="{rnd2.choice([.8, 1, 1.3])}" fill="#fff" opacity=".5">'
                     f'<animate attributeName="opacity" values=".6;.15;.6" dur="{rnd2.uniform(2.5, 6):.1f}s" repeatCount="indefinite"/></circle>' for _ in range(22))
     mond = ""
     if art == "schlaf":
-        mond = (f'<circle cx="34" cy="40" r="15" fill="#fde68a"/><circle cx="41" cy="34" r="14" fill="#0f1230"/>')
+        mond = (f'<circle cx="34" cy="40" r="15" fill="#fde68a"/><circle cx="41" cy="34" r="14" fill="{BG}"/>')
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -{OBEN} {W} {H + OBEN}" width="{W}" height="{H + OBEN}" font-family="{STACK}" role="img" aria-label="Der Gimbo-Mann sagt: {esc(gruss_de)} · The Gimbo Man says: {esc(gruss_en)}">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c0f27"/><stop offset=".55" stop-color="#161a40"/><stop offset="1" stop-color="#22174a"/></linearGradient>
-    <radialGradient id="gl" cx=".1" cy=".9" r=".5"><stop offset="0" stop-color="#7c4dff" stop-opacity=".4"/><stop offset="1" stop-color="#7c4dff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bg"><stop offset="0" stop-color="{BG}"/></linearGradient>
+    <radialGradient id="gl" cx=".1" cy=".9" r=".5"><stop offset="0" stop-color="#a371f7" stop-opacity=".10"/><stop offset="1" stop-color="#a371f7" stop-opacity="0"/></radialGradient>
     <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
     <clipPath id="c"><rect width="{W}" height="{H}" rx="16"/></clipPath>
   </defs>
@@ -184,12 +185,12 @@ def bild(out, jetzt=None, handy=False):
     <rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#gl)"/>
     {stars}{mond}
   </g>
-  <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16" fill="none" stroke="#fff" stroke-opacity=".1"/>
+  <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16" fill="none" stroke="{BD}"/>
   <ellipse cx="{fig_x + 9 * PX}" cy="{fig_y + 20 * PX + 4}" rx="62" ry="8" fill="url(#sh)"/>
   {figur(fig_x, fig_y, art)}
-  <rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="18" fill="#1b2050" stroke="#fff" stroke-opacity=".16"/>
-  <path d="M{spitze} Z" fill="#1b2050"/>
-  <path d="M{spitze}" fill="none" stroke="#fff" stroke-opacity=".16"/>
+  <rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="18" fill="#212830" stroke="{BD}"/>
+  <path d="M{spitze} Z" fill="#212830"/>
+  <path d="M{spitze}" fill="none" stroke="{BD}"/>
   <text x="{bx + 32}" y="{by + 30}" font-family="{MONO}" font-size="13" fill="{TEAL}" letter-spacing="1">DER GIMBO-MANN · THE GIMBO MAN</text>
   <text x="{bx + bw - 28}" y="{by + 30}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{MUT}">{zeit} · Österreich</text>
   <text x="{bx + 32}" y="{by + 58}" font-size="22" font-weight="700" fill="#fff">{esc(gruss_de)} <tspan font-size="16" font-weight="400" fill="{MUT}">{esc(gruss_en)}</tspan></text>

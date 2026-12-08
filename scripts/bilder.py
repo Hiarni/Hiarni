@@ -13,9 +13,12 @@ MONO = "'JetBrains Mono','Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans M
 U = "https://github.com/Hiarni/"
 API = "https://api.github.com/"
 
-# Farben (Gimbo-Navy, Lila, Türkis)
-FG, MUT, MUT2, WHITE = "#e2e8f0", "#7c84a8", "#565d82", "#ffffff"
-LILA, TEAL, AMBER, SKY = "#b69cff", "#5eead4", "#fcd34d", "#7dd3fc"
+# Farben: dezent wie GitHub selbst (Flächen, Rahmen, Grautöne). Farbe bringen die App-Icons mit; Akzente auf einer Karte
+# nur in der Farbe ihrer App (KARTEN "farbe"), dazu das Violett des Gimbo-Manns im Terminal.
+FG, MUT, MUT2, WHITE = "#e6edf3", "#9198a1", "#6e7681", "#ffffff"
+LILA, TEAL, AMBER, SKY = "#a371f7", "#9198a1", "#9198a1", "#e6edf3"
+BG, BG2, BD, TRACK, NEU = "#151b23", "#1c2128", "#30363d", "#262c36", "#d29922"
+GV, GT = "#b69cff", "#5eead4"  # Farben des Gimbo-Manns (Körper hellviolett, Augen/Antenne türkis): gezielt im Terminal
 
 FEATURED = ["Gimbo-Bench", "Gimbo-Defragger", "Gimbo-Converter", "Gimbo-Stats", "Gimbo-Launcher", "Gimbo-Backup"]  # Karten "Im Fokus"
 NUMMER1 = "Gimbo-Bench"  # steht ganz oben im Fokus als breiter Banner über den Karten (fürs Handy als normale Karte)
@@ -56,33 +59,23 @@ def text_w(s, size, bold=False):
 
 
 def defs_bg(id_):
-    return f'''<linearGradient id="{id_}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0c0f27"/><stop offset=".55" stop-color="#161a40"/><stop offset="1" stop-color="#22174a"/></linearGradient>
-    <radialGradient id="{id_}p" cx=".12" cy="1" r=".7"><stop offset="0" stop-color="#7c4dff" stop-opacity=".45"/><stop offset="1" stop-color="#7c4dff" stop-opacity="0"/></radialGradient>
-    <radialGradient id="{id_}t" cx=".95" cy=".1" r=".6"><stop offset="0" stop-color="#14b8a6" stop-opacity=".28"/><stop offset="1" stop-color="#14b8a6" stop-opacity="0"/></radialGradient>'''
+    """Flache Fläche (ids wie früher: id_ Grund, id_p und id_t frühere Leuchtflecken, jetzt unsichtbar)."""
+    return (f'<linearGradient id="{id_}"><stop offset="0" stop-color="{BG}"/></linearGradient>'
+            f'<radialGradient id="{id_}p"><stop offset="0" stop-color="{BG}" stop-opacity="0"/></radialGradient>'
+            f'<radialGradient id="{id_}t"><stop offset="0" stop-color="{BG}" stop-opacity="0"/></radialGradient>')
 
 
 def stars(w, h, n, seed):
-    rnd = random.Random(seed)
-    out = []
-    for i in range(n):
-        x, y = rnd.uniform(8, w - 8), rnd.uniform(8, h - 8)
-        r = rnd.choice([0.8, 1, 1.2, 1.6])
-        d = rnd.uniform(2.5, 6)
-        b = rnd.uniform(0, 4)
-        lo = rnd.uniform(.15, .35)
-        out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="#fff" opacity=".5">'
-                   f'<animate attributeName="opacity" values=".6;{lo:.2f};.6" dur="{d:.1f}s" begin="{b:.1f}s" repeatCount="indefinite"/></circle>')
-    return "\n    ".join(out)
+    """Früher funkelnde Sterne; im dezenten Stil keine mehr."""
+    return ""
 
 
 def chrome(x, y, w, title, rx=14):
-    return (f'<rect x="{x}" y="{y}" width="{w}" height="34" rx="{rx}" fill="#161a38"/>'
-            f'<rect x="{x}" y="{y + 20}" width="{w}" height="14" fill="#161a38"/>'
-            f'<line x1="{x}" y1="{y + 34}" x2="{x + w}" y2="{y + 34}" stroke="#000" stroke-opacity=".35"/>'
-            f'<circle cx="{x + 22}" cy="{y + 17}" r="6" fill="#fb7185"/><circle cx="{x + 42}" cy="{y + 17}" r="6" fill="#fbbf24"/>'
-            f'<circle cx="{x + 62}" cy="{y + 17}" r="6" fill="{TEAL}"/>'
-            f'<text x="{x + w / 2:.0f}" y="{y + 22}" text-anchor="middle" font-family="{MONO}" font-size="13" fill="{MUT}" letter-spacing="1">{esc(title)}</text>')
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="34" rx="{rx}" fill="{BG2}"/>'
+            f'<rect x="{x}" y="{y + 20}" width="{w}" height="14" fill="{BG2}"/>'
+            f'<line x1="{x}" y1="{y + 34}" x2="{x + w}" y2="{y + 34}" stroke="{BD}"/>'
+            + "".join(f'<circle cx="{x + 22 + i * 18}" cy="{y + 17}" r="5.5" fill="{BD}"/>' for i in range(3))
+            + f'<text x="{x + w / 2:.0f}" y="{y + 22}" text-anchor="middle" font-family="{MONO}" font-size="13" fill="{MUT2}" letter-spacing="1">{esc(title)}</text>')
 
 
 # ---------- Daten von GitHub (nur lesen) ----------
@@ -192,18 +185,18 @@ def hallo(handy=False):
     """Letzter Befehl im Terminal: der Gimbo-Mann meldet sich, nachts schläft er."""
     if gimbo_mann.laune()[2] == "schlaf":
         if handy:
-            return ("gimbo --hallo", [[("  [-_-] zzz ", LILA, 700), ("Pssst, i schlaf …", FG)],
+            return ("gimbo --hallo", [[("  [-_-] zzz ", GV, 700), ("Pssst, i schlaf …", FG)],
                                        [("            gleich da drunter.", MUT)]])
-        return ("gimbo --hallo", [[("  [-_-] zzz  ", LILA, 700), ("Pssst … da Gimbo-Mann schlaft grad, gleich da drunter.", FG)],
+        return ("gimbo --hallo", [[("  [-_-] zzz  ", GV, 700), ("Pssst … da Gimbo-Mann schlaft grad, gleich da drunter.", FG)],
                                    [("             Shh … the Gimbo Man is asleep, right below.", MUT)]])
     if handy:
-        return ("gimbo --hallo", [[("  [°_°]/ ", LILA, 700), ("Servus! I bin gleich", FG)],
+        return ("gimbo --hallo", [[("  [°_°]/ ", GV, 700), ("Servus! I bin gleich", FG)],
                                    [("         da drunter.", FG)]])
-    return ("gimbo --hallo", [[("  [°_°]/  ", LILA, 700), ("Servus! I bin da Gimbo-Mann, gleich da drunter.", FG)],
+    return ("gimbo --hallo", [[("  [°_°]/  ", GV, 700), ("Servus! I bin da Gimbo-Mann, gleich da drunter.", FG)],
                                [("          Hi! I'm the Gimbo Man, right below.", MUT)]])
 
 
-PROMPT = [("hiarni", LILA), ("@", MUT), ("austria", TEAL), (":~$ ", MUT)]
+PROMPT = [("hiarni", GV), ("@", MUT2), ("austria", GT), (":~$ ", MUT2)]
 
 
 def script_wide(data):
@@ -216,7 +209,7 @@ def script_wide(data):
             [("  ohne Werbung · ohne Konto · ohne Datensammeln · quelloffen und kostenlos", MUT)],
         ]),
         ("ls ~/projekte --fokus", ([
-            [("  Gimbo-Bench/       ", SKY, 700), ("Wie schnell ist dein PC wirklich?         ", FG), ("C# · DirectX", MUT), ("  ● neu", AMBER)],
+            [("  Gimbo-Bench/       ", SKY, 700), ("Wie schnell ist dein PC wirklich?         ", FG), ("C# · DirectX", MUT), ("  ● neu", NEU)],
         ] if sichtbar(data, "Gimbo-Bench") else []) + [
             [("  Gimbo-Defragger/   ", SKY, 700), ("Laufwerke defragmentieren und pflegen     ", FG), ("C# · WPF", MUT)],
             [("  Gimbo-Converter/   ", SKY, 700), ("Mediatheken deutlich kleiner machen       ", FG), ("C# · FFmpeg", MUT)],
@@ -225,7 +218,7 @@ def script_wide(data):
             [("  Gimbo-Backup/      ", SKY, 700), ("Windows und deine Ordner sichern          ", FG), ("C# · WPF", MUT)],
             [(f"  + {len(rest)} weitere   ", MUT), (short_list(rest, 62), MUT2)],
         ]),
-        ("cat neu.md", [[("  ## zuletzt veröffentlicht · latest releases", AMBER)]] + news),
+        ("cat neu.md", [[("  ## zuletzt veröffentlicht · latest releases", GT)]] + news),
         ("cat stack.txt", stack_lines(data, 92)),
         hallo(),
     ]
@@ -241,7 +234,7 @@ def script_phone(data):
             [("  ohne Werbung · ohne Konto · kostenlos", MUT)],
         ]),
         ("ls ~/projekte --fokus", ([
-            [("  Gimbo-Bench/      ", SKY, 700), ("C# · DirectX", MUT), (" ● neu", AMBER)],
+            [("  Gimbo-Bench/      ", SKY, 700), ("C# · DirectX", MUT), (" ● neu", NEU)],
         ] if sichtbar(data, "Gimbo-Bench") else []) + [
             [("  Gimbo-Defragger/  ", SKY, 700), ("C# · WPF", MUT)],
             [("  Gimbo-Converter/  ", SKY, 700), ("C# · FFmpeg", MUT)],
@@ -297,17 +290,17 @@ def terminal(script, out, W, fs, lh, title, status_left):
     <clipPath id="c"><rect width="{W}" height="{H}" rx="14"/></clipPath>
   </defs>
   <g clip-path="url(#c)">
-    <rect width="{W}" height="{H}" fill="#0a0d24"/><rect width="{W}" height="{H}" fill="url(#bgp)" opacity=".45"/><rect width="{W}" height="{H}" fill="url(#bgt)" opacity=".45"/>
+    <rect width="{W}" height="{H}" fill="{BG}"/><rect width="{W}" height="{H}" fill="url(#bgp)" opacity=".45"/><rect width="{W}" height="{H}" fill="url(#bgt)" opacity=".45"/>
     {chrome(0, 0, W, title)}
   </g>
-  <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="14" fill="none" stroke="#fff" stroke-opacity=".1"/>
+  <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="14" fill="none" stroke="{BD}"/>
   <g font-family="{MONO}" font-size="{fs}" xml:space="preserve" style="white-space:pre">
     {chr(10).join("    " + l for l in lines).strip()}
   </g>
-  <line x1="0" y1="{sy}" x2="{W}" y2="{sy}" stroke="#fff" stroke-opacity=".07"/>
+  <line x1="0" y1="{sy}" x2="{W}" y2="{sy}" stroke="{BD}"/>
   <g font-family="{MONO}" font-size="{11.5 if W > 700 else 12}" fill="{MUT2}">
     <text x="{lx}" y="{sy + 17}">{status_left}</text>
-    <text x="{W - 22}" y="{sy + 17}" text-anchor="end" fill="{TEAL}">● Deutsch · English</text>
+    <text x="{W - 22}" y="{sy + 17}" text-anchor="end"><tspan fill="{GT}">●</tspan> Deutsch · English</text>
   </g>
 </svg>'''
     open(out, "w", encoding="utf-8").write(svg)
@@ -318,23 +311,23 @@ CW, CH = 600, 572
 # Je App: Kurzname (Dateien in assets/shots), Name, Text DE/EN, zwei Punkte, Plattform, kleine Animation unten.
 # Reihenfolge = Reihenfolge der Karten (2 × 2, fürs Handy untereinander).
 KARTEN = {
-    "Gimbo-Bench": dict(key="gimbo-bench", name="Gimbo Bench", de="Misst, vergleicht und prüft deinen PC",
+    "Gimbo-Bench": dict(farbe="#f08232", key="gimbo-bench", name="Gimbo Bench", de="Misst, vergleicht und prüft deinen PC",
                         en="Benchmarks, compares and stress-tests your PC", plat="Windows", anim="bench",
                         feats=["Prozessor, Grafik, Speicher und Laufwerk", "Punkte, Vergleich, Stabilitätstest live"],
                         titel="Wie schnell ist dein PC wirklich?", titel_en="How fast is your PC, really?"),
-    "Gimbo-Defragger": dict(key="defragger", name="Gimbo Defragger", de="Defragmentiert und pflegt Laufwerke",
+    "Gimbo-Defragger": dict(farbe="#ecb828", key="defragger", name="Gimbo Defragger", de="Defragmentiert und pflegt Laufwerke",
                             en="Defrags and maintains your drives", plat="Windows", anim="defrag",
                             feats=["HDD-Optimierung, Boot und MFT, SSD-TRIM", "SMART-Werte, Zeitplan und Berichte"]),
-    "Gimbo-Converter": dict(key="converter", name="Gimbo Converter", de="Macht Mediatheken deutlich kleiner",
+    "Gimbo-Converter": dict(farbe="#f05c60", key="converter", name="Gimbo Converter", de="Macht Mediatheken deutlich kleiner",
                             en="Shrinks movie and TV libraries", plat="Windows", anim="convert",
                             feats=["HEVC oder AV1, mehrere PCs arbeiten mit", "Findet Doppelte, benennt Serien um"]),
-    "Gimbo-Stats": dict(key="gimbo-stats", name="Gimbo Stats", de="Schlanke Systemanzeige in der Taskleiste",
+    "Gimbo-Stats": dict(farbe="#3cbe64", key="gimbo-stats", name="Gimbo Stats", de="Schlanke Systemanzeige in der Taskleiste",
                           en="Lean system monitor right in the taskbar", plat="Windows", anim="stats",
                           feats=["CPU, GPU, RAM, Netz und Akku auf einen Blick", "Detailfenster, Datenverkehr, SMART"]),
-    "Gimbo-Launcher": dict(key="launcher", name="Gimbo Launcher", de="Ruhige Startseite für Fire TV",
+    "Gimbo-Launcher": dict(farbe="#966ef0", key="launcher", name="Gimbo Launcher", de="Ruhige Startseite für Fire TV",
                            en="A calm home screen for Fire TV", plat="Fire TV", anim="launcher",
                            feats=["Uhr, Wetter und deine Apps als Kacheln", "Weiterschauen: Jellyfin, Plex, Emby, Kodi"]),
-    "Gimbo-Backup": dict(key="gimbo-backup", name="Gimbo Backup", de="Sichert Windows und deine Ordner",
+    "Gimbo-Backup": dict(farbe="#468cf5", key="gimbo-backup", name="Gimbo Backup", de="Sichert Windows und deine Ordner",
                          en="Backs up Windows and your folders", plat="Windows", anim="backup",
                          feats=["System-Abbild im laufenden Windows", "Ordner spiegeln, Versionen, Zeitplan"]),
 }
@@ -343,12 +336,12 @@ PLATTFORM = {"Windows": "#38bdf8", "Fire TV": "#fbbf24", "Android": "#4ade80"}
 
 def chips_for(data, repo):
     plat = KARTEN[repo]["plat"] if repo in KARTEN else "Windows"
-    c = [(plat, PLATTFORM.get(plat, SKY))]
+    c = [(plat, MUT)]
     r = data["releases"].get(repo)
     if not r and repo in vorschau_repos() and repo in VORSCHAU_TAG:
         r = {"tag": VORSCHAU_TAG[repo]}
     if r:
-        c.append((r["tag"] if r["tag"].startswith("v") else "v" + r["tag"], LILA))
+        c.append((r["tag"] if r["tag"].startswith("v") else "v" + r["tag"], MUT))
     return c
 
 
@@ -362,8 +355,9 @@ def mini_defrag(x0, y0, cols=28, p=""):
     rnd = random.Random(5)
     # Farben wie die Kästchen-Karte im Defragger (Palette.cs, dunkles Design, ab 2.0.0: optimiert gelbgrün)
     kinds = ["free"] * 26 + ["file"] * 28 + ["frag"] * 24 + ["big"] * 16 + ["dir"] * 3 + ["boot"] * 2 + ["sys"] * 2
-    col = {"free": "#3a3d45", "file": "#4c8df0", "frag": "#f24e5e", "big": "#2dc2b4", "dir": "#f5b83d", "boot": "#a78bfa",
-           "sys": "#7a8092", "opt": "#8adb5a"}
+    g = KARTEN["Gimbo-Defragger"]["farbe"]  # dezent: Dateien grau, Fragmente rot, sortiert in Gold (Farbe der App)
+    col = {"free": TRACK, "file": "#484f58", "frag": "#e5534b", "big": "#545d68", "dir": "#636e7b", "boot": "#636e7b",
+           "sys": "#545d68", "opt": g}
     init = [rnd.choice(kinds) for _ in range(cols * rows)]
     final = sorted(["opt" if k == "frag" else k for k in init], key=["boot", "dir", "sys", "file", "opt", "big", "free"].index)
     T, n, out = 9.0, cols * rows, []
@@ -381,8 +375,8 @@ def mini_convert(x0, y0, w, p=""):
     T, s, e, hold = 9.0, .8 / 9, 6.0 / 9, 8.2 / 9
     return f'''<text x="{x0}" y="{y0 + 14}" font-family="{MONO}" font-size="16" fill="{FG}">Film (2019).mkv</text>
   <text x="{x0 + w}" y="{y0 + 14}" text-anchor="end" font-family="{MONO}" font-size="15" fill="{MUT}">H.264 4K · 14,8 GB<animate attributeName="opacity" values="1;0;0;1" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>
-  <text x="{x0 + w}" y="{y0 + 14}" text-anchor="end" font-family="{MONO}" font-size="15" font-weight="700" fill="{TEAL}" opacity="0">✓ AV1 · 3,6 GB · −11,2 GB<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>
-  <rect x="{x0}" y="{y0 + 24}" width="{w}" height="7" rx="3.5" fill="#23284a"/>
+  <text x="{x0 + w}" y="{y0 + 14}" text-anchor="end" font-family="{MONO}" font-size="15" font-weight="700" fill="{FG}" opacity="0">✓ AV1 · 3,6 GB · −11,2 GB<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>
+  <rect x="{x0}" y="{y0 + 24}" width="{w}" height="7" rx="3.5" fill="{TRACK}"/>
   <rect x="{x0}" y="{y0 + 24}" width="0" height="7" rx="3.5" fill="url(#{p}bar)"><animate attributeName="width" values="0;0;{w};{w};0" keyTimes="0;{s:.4f};{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite"/></rect>
   <text x="{x0}" y="{y0 + 52}" font-family="{MONO}" font-size="14" fill="{MUT}">NVIDIA · AMD · Intel · CPU</text>'''
 
@@ -398,33 +392,33 @@ def mini_stats(x0, y0, w, p=""):
         vals.append(vals[0])
         hs = ";".join(f"{v * bh:.1f}" for v in vals)
         ys = ";".join(f"{by + bh - v * bh:.1f}" for v in vals)
-        bars.append(f'<rect x="{bx + i * 7}" y="{by + bh - vals[0] * bh:.1f}" width="5" height="{vals[0] * bh:.1f}" rx="1" fill="#a855f7">'
+        bars.append(f'<rect x="{bx + i * 7}" y="{by + bh - vals[0] * bh:.1f}" width="5" height="{vals[0] * bh:.1f}" rx="1" fill="{KARTEN['Gimbo-Stats']['farbe']}">'
                     f'<animate attributeName="height" values="{hs}" dur="4s" repeatCount="indefinite"/>'
                     f'<animate attributeName="y" values="{ys}" dur="4s" repeatCount="indefinite"/></rect>')
 
     def val(x, lab, v, col=FG):
         return (f'<text x="{x}" y="{y0 + 21}" text-anchor="middle" font-size="12" fill="{MUT}">{lab}</text>'
                 f'<text x="{x}" y="{y0 + 41}" text-anchor="middle" font-size="17" font-weight="700" fill="{col}">{v}</text>')
-    return (f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="10" fill="#1c1c22" stroke="#fff" stroke-opacity=".1"/>'
+    return (f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="10" fill="{BG2}" stroke="{BD}"/>'
             + val(x0 + 44, "CPU", "58 %")
             + f'<rect x="{bx - 4}" y="{by - 2}" width="{16 * 7 + 6}" height="{bh + 4}" rx="3" fill="none" stroke="#fff" stroke-opacity=".18"/>'
             + "".join(bars)
-            + val(x0 + 262, "GPU", "42°", "#fb923c") + val(x0 + 346, "RAM", "27 %")
-            + f'<text x="{x0 + w - 16}" y="{y0 + 22}" text-anchor="end" font-size="14" fill="{FG}"><tspan fill="#38bdf8">↓</tspan> 20,8 MB/s</text>'
-            + f'<text x="{x0 + w - 16}" y="{y0 + 41}" text-anchor="end" font-size="14" fill="{FG}"><tspan fill="#f87171">↑</tspan> 843 KB/s</text>')
+            + val(x0 + 262, "GPU", "42°") + val(x0 + 346, "RAM", "27 %")
+            + f'<text x="{x0 + w - 16}" y="{y0 + 22}" text-anchor="end" font-size="14" fill="{FG}"><tspan fill="{MUT}">↓</tspan> 20,8 MB/s</text>'
+            + f'<text x="{x0 + w - 16}" y="{y0 + 41}" text-anchor="end" font-size="14" fill="{FG}"><tspan fill="{MUT}">↑</tspan> 843 KB/s</text>')
 
 
 def mini_launcher(x0, y0, w, p=""):
     """Kacheln wie auf der Startseite, der Fokus-Rahmen wandert wie mit der Fernbedienung; rechts die Uhr."""
-    cols = [("#3b6fd8", "▶"), ("#b4382f", "▶"), ("#2f8a52", "♪"), ("#7c4dff", "◉"), ("#d97706", "★")]
+    cols = [(TRACK, "▶"), (TRACK, "▶"), (TRACK, "♪"), (TRACK, "◉"), (TRACK, "★")]
     tw, gap, th = 68, 10, 46
     out = []
     for i, (c, g) in enumerate(cols):
         x = x0 + i * (tw + gap)
-        out.append(f'<rect x="{x}" y="{y0}" width="{tw}" height="{th}" rx="9" fill="{c}" fill-opacity=".85"/>'
-                   f'<text x="{x + tw / 2}" y="{y0 + th / 2 + 7}" text-anchor="middle" font-size="20" fill="#fff" fill-opacity=".9">{g}</text>')
+        out.append(f'<rect x="{x}" y="{y0}" width="{tw}" height="{th}" rx="9" fill="{c}"/>'
+                   f'<text x="{x + tw / 2}" y="{y0 + th / 2 + 7}" text-anchor="middle" font-size="20" fill="{MUT}">{g}</text>')
     xs = ";".join(str(x0 - 3 + i * (tw + gap)) for i in [0, 1, 2, 3, 4, 3, 2, 1])
-    out.append(f'<rect x="{x0 - 3}" y="{y0 - 3}" width="{tw + 6}" height="{th + 6}" rx="11" fill="none" stroke="#fff" stroke-width="3">'
+    out.append(f'<rect x="{x0 - 3}" y="{y0 - 3}" width="{tw + 6}" height="{th + 6}" rx="11" fill="none" stroke="{KARTEN['Gimbo-Launcher']['farbe']}" stroke-width="3">'
                f'<animate attributeName="x" values="{xs}" dur="8s" repeatCount="indefinite" calcMode="discrete"/></rect>')
     cx = x0 + w
     out.append(f'<text x="{cx}" y="{y0 + 30}" text-anchor="end" font-size="34" font-weight="700" fill="#fff">10<tspan fill="{MUT}">:'
@@ -437,8 +431,8 @@ def mini_launcher(x0, y0, w, p=""):
 def mini_bench(x0, y0, w, p=""):
     """Die vier Bereiche wie auf der Übersicht von Gimbo Bench: Balken laufen nacheinander voll, dann stehen die Punkte da.
     Der Strich im Balken ist der Bezugs-PC (10 000), das Balkenende liegt bei 20 000."""
-    teile = [("Prozessor", "#4c8df0", 12810), ("Grafik", "#8b5cf6", 14488), ("Speicher", "#14b8a6", 14027),
-             ("Laufwerk", "#f59e0b", 22157)]
+    o = KARTEN["Gimbo-Bench"]["farbe"]
+    teile = [("Prozessor", o, 12810), ("Grafik", o, 14488), ("Speicher", o, 14027), ("Laufwerk", o, 22157)]
     gap, T, hold = 16, 9.0, 8.2 / 9
     cw = (w - 3 * gap) / 4
     out = []
@@ -454,7 +448,7 @@ def mini_bench(x0, y0, w, p=""):
             f'<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>'
             f'<text x="{x:.1f}" y="{y0 + 39}" font-size="21" font-weight="700" fill="{MUT2}">· · ·'
             f'<animate attributeName="opacity" values="1;0;1;1" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>'
-            f'<rect x="{x:.1f}" y="{y0 + 48}" width="{cw:.1f}" height="6" rx="3" fill="#23284a"/>'
+            f'<rect x="{x:.1f}" y="{y0 + 48}" width="{cw:.1f}" height="6" rx="3" fill="{TRACK}"/>'
             f'<rect x="{x:.1f}" y="{y0 + 48}" width="0" height="6" rx="3" fill="{col}">'
             f'<animate attributeName="width" values="0;0;{bw:.1f};{bw:.1f};0" keyTimes="0;{s:.4f};{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite"/></rect>'
             f'<rect x="{x + cw / 2 - .75:.1f}" y="{y0 + 45}" width="1.5" height="12" fill="#fff" fill-opacity=".75"/>')
@@ -464,11 +458,11 @@ def mini_bench(x0, y0, w, p=""):
 def mini_backup(x0, y0, w, p=""):
     """Eine Sicherung läuft: Balken füllt sich, dann "erfolgreich" in Grün wie in der Aufgabenliste von Gimbo Backup."""
     T, s, e, hold = 9.0, .8 / 9, 6.0 / 9, 8.2 / 9
-    gruen = "#4ade80"
+    gruen = "#57ab5a"
     return f'''<text x="{x0}" y="{y0 + 14}" font-family="{MONO}" font-size="16" fill="{FG}">Windows-System → E:\\Backup</text>
   <text x="{x0 + w}" y="{y0 + 14}" text-anchor="end" font-family="{MONO}" font-size="15" fill="{MUT}">nur Neues · 3,2 GB<animate attributeName="opacity" values="1;0;0;1" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>
   <text x="{x0 + w}" y="{y0 + 14}" text-anchor="end" font-family="{MONO}" font-size="15" font-weight="700" fill="{gruen}" opacity="0">✓ erfolgreich<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>
-  <rect x="{x0}" y="{y0 + 24}" width="{w}" height="7" rx="3.5" fill="#23284a"/>
+  <rect x="{x0}" y="{y0 + 24}" width="{w}" height="7" rx="3.5" fill="{TRACK}"/>
   <rect x="{x0}" y="{y0 + 24}" width="0" height="7" rx="3.5" fill="url(#{p}bar)"><animate attributeName="width" values="0;0;{w};{w};0" keyTimes="0;{s:.4f};{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite"/></rect>
   <text x="{x0}" y="{y0 + 52}" font-family="{MONO}" font-size="14" fill="{MUT}">Zeitplan · Echtzeit · USB-Platte</text>'''
 
@@ -501,33 +495,33 @@ def karte(data, repo, shots, p, klein=False):
         cx += w + 8
     if klein:
         texte = (f'<text x="24" y="400" font-size="27" fill="{FG}">{esc(k["de"])}</text>'
-                 f'<text x="24" y="432" font-size="21" fill="#9aa8bf">{esc(k["en"])}</text>')
+                 f'<text x="24" y="432" font-size="21" fill="{MUT}">{esc(k["en"])}</text>')
         anim = ANIM[k["anim"]](24, 452, CW - 48, p)
     else:
-        feat = "".join(f'<text x="24" y="{446 + i * 26}"><tspan fill="{TEAL}">›</tspan> {esc(f)}</text>' for i, f in enumerate(k["feats"]))
+        feat = "".join(f'<text x="24" y="{446 + i * 26}"><tspan fill="{k['farbe']}">›</tspan> {esc(f)}</text>' for i, f in enumerate(k["feats"]))
         texte = (f'<text x="24" y="382" font-size="22" fill="{FG}">{esc(k["de"])}</text>'
-                 f'<text x="24" y="408" font-size="17" fill="#9aa8bf">{esc(k["en"])}</text>'
-                 f'<g font-family="{MONO}" font-size="16" fill="#d5dceb">{feat}</g>')
+                 f'<text x="24" y="408" font-size="17" fill="{MUT}">{esc(k["en"])}</text>'
+                 f'<g font-family="{MONO}" font-size="16" fill="{MUT}">{feat}</g>')
         anim = ANIM[k["anim"]](24, 496, CW - 48, p)
     defs = f"""{defs_bg(p + "bg")}
     <clipPath id="{p}c"><rect x="1" y="1" width="{CW - 2}" height="{H - 2}" rx="{rx}"/></clipPath>
     <clipPath id="{p}w"><rect x="{wx}" y="{wy}" width="{sw}" height="{sh}" rx="12"/></clipPath>
-    <linearGradient id="{p}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12163a" stop-opacity="0"/><stop offset="1" stop-color="#12163a" stop-opacity=".95"/></linearGradient>
+    <linearGradient id="{p}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG}" stop-opacity="0"/><stop offset="1" stop-color="{BG}" stop-opacity=".95"/></linearGradient>
     <filter id="{p}s" x="-10%" y="-10%" width="120%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="10"/><feOffset dy="8"/>
       <feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <linearGradient id="{p}bar" x1="0" x2="1"><stop offset="0" stop-color="#7c4dff"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>"""
+    <linearGradient id="{p}bar" x1="0" x2="1"><stop offset="0" stop-color="{k['farbe']}" stop-opacity=".7"/><stop offset="1" stop-color="{k['farbe']}"/></linearGradient>"""
     body = f"""<g clip-path="url(#{p}c)">
     <rect width="{CW}" height="{H}" fill="url(#{p}bg)"/><rect width="{CW}" height="{H}" fill="url(#{p}bgp)"/><rect width="{CW}" height="{H}" fill="url(#{p}bgt)"/>
     {stars(CW, H, 12, sum(map(ord, repo)) + 3)}
-    <g filter="url(#{p}s)"><rect x="{wx}" y="{wy}" width="{sw}" height="{sh}" rx="12" fill="#161a38"/></g>
+    <g filter="url(#{p}s)"><rect x="{wx}" y="{wy}" width="{sw}" height="{sh}" rx="12" fill="{BG2}"/></g>
     <g clip-path="url(#{p}w)">
       <image href="{b64file(shot, 'image/jpeg')}" x="{wx}" y="{wy + 34}" width="{sw}" height="{sh - 34}" preserveAspectRatio="xMidYMin slice"/>
       <rect x="{wx}" y="{wy + sh - 56}" width="{sw}" height="56" fill="url(#{p}f)"/>
       {chrome(wx, wy, sw, "~/" + repo, 0)}
     </g>
-    <rect x="{wx + .5}" y="{wy + .5}" width="{sw - 1}" height="{sh - 1}" rx="12" fill="none" stroke="#fff" stroke-opacity=".14"/>
+    <rect x="{wx + .5}" y="{wy + .5}" width="{sw - 1}" height="{sh - 1}" rx="12" fill="none" stroke="#fff" stroke-opacity=".08"/>
   </g>
-  <rect x="1" y="1" width="{CW - 2}" height="{H - 2}" rx="{rx}" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="{rand}"/>
+  <rect x="1" y="1" width="{CW - 2}" height="{H - 2}" rx="{rx}" fill="none" stroke="{BD}" stroke-width="{rand}"/>
   <image href="{b64file(icon, 'image/png')}" x="{ix}" y="{iy}" width="{isz}" height="{isz}"/>
   <text x="{nx}" y="{ny}" font-size="{nfs}" font-weight="700" fill="#fff">{esc(k["name"])}</text>
   {"".join(chip_svg)}
@@ -550,38 +544,38 @@ def banner(data, repo, shots, p):
     wx, wy, ww, wh = 500, 22, BW - 522, BH - 44
     sw = 1.6  # Rahmenstärke wie bei den verkleinerten Karten
     cx, chip_svg = 124, []
-    for lab, col in [("Neu · New", AMBER)] + chips_for(data, repo):
+    for lab, col in [("Neu · New", NEU)] + chips_for(data, repo):
         w = text_w(lab, 14, True) + 20
         chip_svg.append(f'<rect x="{cx:.0f}" y="84" width="{w:.0f}" height="25" rx="12.5" fill="{col}" fill-opacity=".14" stroke="{col}" stroke-opacity=".55"/>'
                         f'<text x="{cx + w / 2:.0f}" y="101" text-anchor="middle" font-size="14" font-weight="600" fill="{col}">{esc(lab)}</text>')
         cx += w + 7
-    feat = "".join(f'<text x="28" y="{232 + i * 23}"><tspan fill="{TEAL}">›</tspan> {esc(f)}</text>' for i, f in enumerate(k["feats"]))
+    feat = "".join(f'<text x="28" y="{232 + i * 23}"><tspan fill="{k['farbe']}">›</tspan> {esc(f)}</text>' for i, f in enumerate(k["feats"]))
     defs = f"""{defs_bg(p + "bg")}
     <clipPath id="{p}c"><rect x="1" y="1" width="{BW - 2}" height="{BH - 2}" rx="15"/></clipPath>
     <clipPath id="{p}w"><rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="11"/></clipPath>
-    <linearGradient id="{p}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12163a" stop-opacity="0"/><stop offset="1" stop-color="#12163a" stop-opacity=".95"/></linearGradient>
-    <radialGradient id="{p}g" cx=".74" cy=".5" r=".45"><stop offset="0" stop-color="#4c8df0" stop-opacity=".22"/><stop offset="1" stop-color="#4c8df0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="{p}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG}" stop-opacity="0"/><stop offset="1" stop-color="{BG}" stop-opacity=".95"/></linearGradient>
+    <radialGradient id="{p}g" cx=".74" cy=".5" r=".45"><stop offset="0" stop-color="{BG}" stop-opacity="0"/><stop offset="1" stop-color="{BG}" stop-opacity="0"/></radialGradient>
     <filter id="{p}s" x="-10%" y="-10%" width="120%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="10"/><feOffset dy="8"/>
       <feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>"""
     body = f"""<g clip-path="url(#{p}c)">
     <rect width="{BW}" height="{BH}" fill="url(#{p}bg)"/><rect width="{BW}" height="{BH}" fill="url(#{p}bgp)"/><rect width="{BW}" height="{BH}" fill="url(#{p}bgt)"/>
     <rect width="{BW}" height="{BH}" fill="url(#{p}g)"/>
     {stars(BW, BH, 16, sum(map(ord, repo)) + 11)}
-    <g filter="url(#{p}s)"><rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="11" fill="#161a38"/></g>
+    <g filter="url(#{p}s)"><rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="11" fill="{BG2}"/></g>
     <g clip-path="url(#{p}w)">
       <image href="{b64file(shot, 'image/jpeg')}" x="{wx}" y="{wy + 34}" width="{ww}" height="{wh - 34}" preserveAspectRatio="xMidYMin slice"/>
       <rect x="{wx}" y="{wy + wh - 50}" width="{ww}" height="50" fill="url(#{p}f)"/>
       {chrome(wx, wy, ww, "~/" + repo, 0)}
     </g>
-    <rect x="{wx + .5}" y="{wy + .5}" width="{ww - 1}" height="{wh - 1}" rx="11" fill="none" stroke="#fff" stroke-opacity=".14"/>
+    <rect x="{wx + .5}" y="{wy + .5}" width="{ww - 1}" height="{wh - 1}" rx="11" fill="none" stroke="#fff" stroke-opacity=".08"/>
   </g>
-  <rect x="1" y="1" width="{BW - 2}" height="{BH - 2}" rx="15" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="{sw}"/>
+  <rect x="1" y="1" width="{BW - 2}" height="{BH - 2}" rx="15" fill="none" stroke="{BD}" stroke-width="{sw}"/>
   <image href="{b64file(icon, 'image/png')}" x="26" y="28" width="84" height="84"/>
   <text x="124" y="68" font-size="40" font-weight="700" fill="#fff">{esc(k["name"])}</text>
   {"".join(chip_svg)}
   <text x="28" y="166" font-size="26" font-weight="600" fill="{FG}">{esc(k["titel"])}</text>
-  <text x="28" y="194" font-size="18" fill="#9aa8bf">{esc(k["titel_en"])}</text>
-  <g font-family="{MONO}" font-size="15" fill="#d5dceb">{feat}</g>
+  <text x="28" y="194" font-size="18" fill="{MUT}">{esc(k["titel_en"])}</text>
+  <g font-family="{MONO}" font-size="15" fill="{MUT}">{feat}</g>
   {mini_bench(28, 284, 444, p)}"""
     return defs, body
 
@@ -652,14 +646,14 @@ def entdecken(data, out):
                 f'<animate attributeName="cy" values="{";".join(f"{float(v) - 1.6:.1f}" for v in py.split(";"))}" keyTimes="{kt}" dur="6s" repeatCount="indefinite"/></circle>'
                 f'</g></g>')
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{STACK}" role="img" aria-label="Alle Projekte · All projects · {chip}">
-  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#14b8a6" stop-opacity=".24"/><stop offset="1" stop-color="#7c4dff" stop-opacity=".26"/></linearGradient></defs>
-  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{H / 2 - 1}" fill="#12163a"/>
-  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{H / 2 - 1}" fill="url(#g)" stroke="{TEAL}" stroke-opacity=".5" stroke-width="1.5"/>
+  
+  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{H / 2 - 1}" fill="#212830"/>
+  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{H / 2 - 1}" fill="none" stroke="{BD}" stroke-width="1.5"/>
   {auge(25)}{auge(43)}
   <text x="62" y="29" font-size="16" font-weight="600" fill="{FG}">{t1}</text>
   <text x="{xm:.0f}" y="29" font-size="15" fill="{MUT}">{t2}</text>
-  <rect x="{cx:.0f}" y="11" width="{cw:.0f}" height="24" rx="12" fill="{LILA}" fill-opacity=".14" stroke="{LILA}" stroke-opacity=".5"/>
-  <text x="{cx + cw / 2:.0f}" y="27.5" text-anchor="middle" font-size="13" font-weight="700" fill="{LILA}">{chip}</text>
+  <rect x="{cx:.0f}" y="11" width="{cw:.0f}" height="24" rx="12" fill="{TRACK}" stroke="{BD}"/>
+  <text x="{cx + cw / 2:.0f}" y="27.5" text-anchor="middle" font-size="13" font-weight="700" fill="{MUT}">{chip}</text>
 </svg>"""
     open(out, "w", encoding="utf-8").write(svg)
 
@@ -668,14 +662,14 @@ def spenden(out):
     """Kleiner Knopf "Unterstützen · Support" im Stil der Karten (verlinkt im README auf PayPal)."""
     W, H, TOP = 300, 46, 0  # steht neben "Alle Projekte", gleiche Höhe (TOP: Luft nach oben, falls er allein steht)
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {-TOP} {W} {H + TOP}" width="{W}" height="{H + TOP}" font-family="{STACK}" role="img" aria-label="Unterstützen · Support">
-  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7c4dff" stop-opacity=".28"/><stop offset="1" stop-color="#14b8a6" stop-opacity=".22"/></linearGradient></defs>
-  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{H / 2 - 1}" fill="#12163a"/>
-  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{H / 2 - 1}" fill="url(#g)" stroke="{LILA}" stroke-opacity=".55" stroke-width="1.5"/>
-  <g transform="translate(30 24)"><path d="M0 8 l-8.5-8.2 a5.2 5.2 0 0 1 8.5-6.3 a5.2 5.2 0 0 1 8.5 6.3 z" fill="#fb7185">
+  
+  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{H / 2 - 1}" fill="#212830"/>
+  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{H / 2 - 1}" fill="none" stroke="{BD}" stroke-width="1.5"/>
+  <g transform="translate(30 24)"><path d="M0 8 l-8.5-8.2 a5.2 5.2 0 0 1 8.5-6.3 a5.2 5.2 0 0 1 8.5 6.3 z" fill="#db61a2">
     <animateTransform attributeName="transform" type="scale" values="1;1.14;1;1" keyTimes="0;.12;.24;1" dur="2.4s" repeatCount="indefinite"/></path></g>
   <text x="50" y="29" font-size="16" font-weight="600" fill="{FG}">Unterstützen</text>
   <text x="151" y="29" font-size="15" fill="{MUT}">· Support</text>
-  <text x="{W - 20}" y="29" text-anchor="end" font-size="13" font-weight="700" fill="{SKY}">PayPal</text>
+  <text x="{W - 20}" y="29" text-anchor="end" font-size="13" font-weight="700" fill="{MUT}">PayPal</text>
 </svg>'''
     open(out, "w", encoding="utf-8").write(svg)
 
