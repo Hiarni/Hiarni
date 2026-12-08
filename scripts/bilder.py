@@ -17,8 +17,20 @@ API = "https://api.github.com/"
 FG, MUT, MUT2, WHITE = "#e2e8f0", "#7c84a8", "#565d82", "#ffffff"
 LILA, TEAL, AMBER, SKY = "#b69cff", "#5eead4", "#fcd34d", "#7dd3fc"
 
-FEATURED = ["Gimbo-Defragger", "Gimbo-Converter", "Gimbo-Stats", "Gimbo-Launcher"]  # Karten "Im Fokus"
+FEATURED = ["Gimbo-Bench", "Gimbo-Defragger", "Gimbo-Converter", "Gimbo-Stats", "Gimbo-Launcher", "Gimbo-Backup"]  # Karten "Im Fokus"
+NUMMER1 = "Gimbo-Bench"  # steht ganz oben im Fokus als breiter Banner über den Karten (fürs Handy als normale Karte)
 SKIP = {"Hiarni", "winget-pkgs", ".github"}  # Profil-Repo, Spezial-Repo und reine Beitrags-Forks
+# Private Repos fehlen in den GitHub-Daten: ihre Karte und Terminalzeile erscheinen von selbst, sobald das Repo öffentlich
+# ist (nächster stündlicher Lauf). Lokale Vorschau vorher: Umgebungsvariable PROFIL_VORSCHAU=Gimbo-Bench (Version aus VORSCHAU_TAG).
+VORSCHAU_TAG = {"Gimbo-Bench": "1.0.1"}
+
+
+def vorschau_repos():
+    return [r for r in os.environ.get("PROFIL_VORSCHAU", "").split(",") if r]
+
+
+def sichtbar(data, repo):
+    return repo in {r["name"] for r in data["repos"]} or repo in vorschau_repos()
 
 
 def esc(s):
@@ -203,11 +215,14 @@ def script_wide(data):
             [("↳ ", MUT), ("Hiarni", WHITE, 700), (" · baut kleine Apps, die einfach funktionieren", FG)],
             [("  ohne Werbung · ohne Konto · ohne Datensammeln · quelloffen und kostenlos", MUT)],
         ]),
-        ("ls ~/projekte --fokus", [
+        ("ls ~/projekte --fokus", ([
+            [("  Gimbo-Bench/       ", SKY, 700), ("Wie schnell ist dein PC wirklich?         ", FG), ("C# · DirectX", MUT), ("  ● neu", AMBER)],
+        ] if sichtbar(data, "Gimbo-Bench") else []) + [
             [("  Gimbo-Defragger/   ", SKY, 700), ("Laufwerke defragmentieren und pflegen     ", FG), ("C# · WPF", MUT)],
             [("  Gimbo-Converter/   ", SKY, 700), ("Mediatheken deutlich kleiner machen       ", FG), ("C# · FFmpeg", MUT)],
             [("  Gimbo-Stats/       ", SKY, 700), ("Systemanzeige direkt in der Taskleiste    ", FG), ("Rust · Win32", MUT)],
             [("  Gimbo-Launcher/    ", SKY, 700), ("Ruhige Startseite für Fire TV             ", FG), ("Kotlin · Compose", MUT)],
+            [("  Gimbo-Backup/      ", SKY, 700), ("Windows und deine Ordner sichern          ", FG), ("C# · WPF", MUT)],
             [(f"  + {len(rest)} weitere   ", MUT), (short_list(rest, 62), MUT2)],
         ]),
         ("cat neu.md", [[("  ## zuletzt veröffentlicht · latest releases", AMBER)]] + news),
@@ -225,11 +240,14 @@ def script_phone(data):
             [("  die einfach funktionieren", FG)],
             [("  ohne Werbung · ohne Konto · kostenlos", MUT)],
         ]),
-        ("ls ~/projekte --fokus", [
+        ("ls ~/projekte --fokus", ([
+            [("  Gimbo-Bench/      ", SKY, 700), ("C# · DirectX", MUT), (" ● neu", AMBER)],
+        ] if sichtbar(data, "Gimbo-Bench") else []) + [
             [("  Gimbo-Defragger/  ", SKY, 700), ("C# · WPF", MUT)],
             [("  Gimbo-Converter/  ", SKY, 700), ("C# · FFmpeg", MUT)],
             [("  Gimbo-Stats/      ", SKY, 700), ("Rust", MUT)],
             [("  Gimbo-Launcher/   ", SKY, 700), ("Kotlin", MUT)],
+            [("  Gimbo-Backup/     ", SKY, 700), ("C# · WPF", MUT)],
             [(f"  + {len(rest)} weitere", MUT)],
         ]),
         ("cat neu.md", news),
@@ -300,6 +318,10 @@ CW, CH = 600, 572
 # Je App: Kurzname (Dateien in assets/shots), Name, Text DE/EN, zwei Punkte, Plattform, kleine Animation unten.
 # Reihenfolge = Reihenfolge der Karten (2 × 2, fürs Handy untereinander).
 KARTEN = {
+    "Gimbo-Bench": dict(key="gimbo-bench", name="Gimbo Bench", de="Misst, vergleicht und prüft deinen PC",
+                        en="Benchmarks, compares and stress-tests your PC", plat="Windows", anim="bench",
+                        feats=["Prozessor, Grafik, Speicher und Laufwerk", "Punkte, Vergleich, Stabilitätstest live"],
+                        titel="Wie schnell ist dein PC wirklich?", titel_en="How fast is your PC, really?"),
     "Gimbo-Defragger": dict(key="defragger", name="Gimbo Defragger", de="Defragmentiert und pflegt Laufwerke",
                             en="Defrags and maintains your drives", plat="Windows", anim="defrag",
                             feats=["HDD-Optimierung, Boot und MFT, SSD-TRIM", "SMART-Werte, Zeitplan und Berichte"]),
@@ -312,6 +334,9 @@ KARTEN = {
     "Gimbo-Launcher": dict(key="launcher", name="Gimbo Launcher", de="Ruhige Startseite für Fire TV",
                            en="A calm home screen for Fire TV", plat="Fire TV", anim="launcher",
                            feats=["Uhr, Wetter und deine Apps als Kacheln", "Weiterschauen: Jellyfin, Plex, Emby, Kodi"]),
+    "Gimbo-Backup": dict(key="gimbo-backup", name="Gimbo Backup", de="Sichert Windows und deine Ordner",
+                         en="Backs up Windows and your folders", plat="Windows", anim="backup",
+                         feats=["System-Abbild im laufenden Windows", "Ordner spiegeln, Versionen, Zeitplan"]),
 }
 PLATTFORM = {"Windows": "#38bdf8", "Fire TV": "#fbbf24", "Android": "#4ade80"}
 
@@ -320,6 +345,8 @@ def chips_for(data, repo):
     plat = KARTEN[repo]["plat"] if repo in KARTEN else "Windows"
     c = [(plat, PLATTFORM.get(plat, SKY))]
     r = data["releases"].get(repo)
+    if not r and repo in vorschau_repos() and repo in VORSCHAU_TAG:
+        r = {"tag": VORSCHAU_TAG[repo]}
     if r:
         c.append((r["tag"] if r["tag"].startswith("v") else "v" + r["tag"], LILA))
     return c
@@ -407,34 +434,91 @@ def mini_launcher(x0, y0, w, p=""):
     return "".join(out)
 
 
+def mini_bench(x0, y0, w, p=""):
+    """Die vier Bereiche wie auf der Übersicht von Gimbo Bench: Balken laufen nacheinander voll, dann stehen die Punkte da.
+    Der Strich im Balken ist der Bezugs-PC (10 000), das Balkenende liegt bei 20 000."""
+    teile = [("Prozessor", "#4c8df0", 12810), ("Grafik", "#8b5cf6", 14488), ("Speicher", "#14b8a6", 14027),
+             ("Laufwerk", "#f59e0b", 22157)]
+    gap, T, hold = 16, 9.0, 8.2 / 9
+    cw = (w - 3 * gap) / 4
+    out = []
+    for i, (lab, col, pkt) in enumerate(teile):
+        x = x0 + i * (cw + gap)
+        s, e = (.6 + i * .9) / T, (.6 + i * .9 + 1.4) / T
+        bw = cw * min(pkt / 20000, 1)
+        zahl = f"{pkt:,}".replace(",", " ")
+        out.append(
+            f'<circle cx="{x + 4:.1f}" cy="{y0 + 9}" r="4" fill="{col}"/>'
+            f'<text x="{x + 14:.1f}" y="{y0 + 14}" font-size="14" fill="{MUT}">{lab}</text>'
+            f'<text x="{x:.1f}" y="{y0 + 39}" font-size="21" font-weight="700" fill="#fff" opacity="0">{zahl}'
+            f'<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>'
+            f'<text x="{x:.1f}" y="{y0 + 39}" font-size="21" font-weight="700" fill="{MUT2}">· · ·'
+            f'<animate attributeName="opacity" values="1;0;1;1" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>'
+            f'<rect x="{x:.1f}" y="{y0 + 48}" width="{cw:.1f}" height="6" rx="3" fill="#23284a"/>'
+            f'<rect x="{x:.1f}" y="{y0 + 48}" width="0" height="6" rx="3" fill="{col}">'
+            f'<animate attributeName="width" values="0;0;{bw:.1f};{bw:.1f};0" keyTimes="0;{s:.4f};{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite"/></rect>'
+            f'<rect x="{x + cw / 2 - .75:.1f}" y="{y0 + 45}" width="1.5" height="12" fill="#fff" fill-opacity=".75"/>')
+    return "".join(out)
+
+
+def mini_backup(x0, y0, w, p=""):
+    """Eine Sicherung läuft: Balken füllt sich, dann "erfolgreich" in Grün wie in der Aufgabenliste von Gimbo Backup."""
+    T, s, e, hold = 9.0, .8 / 9, 6.0 / 9, 8.2 / 9
+    gruen = "#4ade80"
+    return f'''<text x="{x0}" y="{y0 + 14}" font-family="{MONO}" font-size="16" fill="{FG}">Windows-System → E:\\Backup</text>
+  <text x="{x0 + w}" y="{y0 + 14}" text-anchor="end" font-family="{MONO}" font-size="15" fill="{MUT}">nur Neues · 3,2 GB<animate attributeName="opacity" values="1;0;0;1" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>
+  <text x="{x0 + w}" y="{y0 + 14}" text-anchor="end" font-family="{MONO}" font-size="15" font-weight="700" fill="{gruen}" opacity="0">✓ erfolgreich<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>
+  <rect x="{x0}" y="{y0 + 24}" width="{w}" height="7" rx="3.5" fill="#23284a"/>
+  <rect x="{x0}" y="{y0 + 24}" width="0" height="7" rx="3.5" fill="url(#{p}bar)"><animate attributeName="width" values="0;0;{w};{w};0" keyTimes="0;{s:.4f};{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite"/></rect>
+  <text x="{x0}" y="{y0 + 52}" font-family="{MONO}" font-size="14" fill="{MUT}">Zeitplan · Echtzeit · USB-Platte</text>'''
+
+
 ANIM = {"defrag": lambda x, y, w, p: mini_defrag(x + 2, y + 4, 37, p), "convert": mini_convert,
-        "stats": mini_stats, "launcher": mini_launcher}
+        "stats": mini_stats, "launcher": mini_launcher, "bench": mini_bench, "backup": mini_backup}
 
 
-def karte(data, repo, shots, p):
+CH_K = 520  # Höhe der kleinen Karte (Dreierreihe): ohne Punkteliste, Schrift größer, damit sie verkleinert lesbar bleibt
+
+
+def karte(data, repo, shots, p, klein=False):
     """Eine Karte (600 breit, Höhe CH) als SVG-Gruppe: oben ein vergrößerter Ausschnitt der App im Fenster (blendet nach
-    unten aus), darunter Icon mit Name und Abzeichen, Text und kleine Animation. p = Präfix für die ids."""
+    unten aus), darunter Icon mit Name und Abzeichen, Text und kleine Animation. p = Präfix für die ids.
+    klein=True: für die Reihe mit drei Karten (wird stärker verkleinert), Höhe CH_K."""
     k = KARTEN[repo]
     shot, icon = os.path.join(shots, k["key"] + ".jpg"), os.path.join(shots, k["key"] + "-icon.png")
     wx, wy, sw, sh = 20, 20, CW - 40, 236  # Fenster mit Screenshot (Ausschnitt passt genau in 560 × 202)
-    cx, chip_svg = 100, []
+    H = CH_K if klein else CH
+    rx, rand = (27, 3) if klein else (18, 2)  # Ecken und Rahmen nach dem Verkleinern gleich wie bei den großen Karten
+    if klein:
+        ix, iy, isz, nx, ny, nfs, cy, chh, cfs = 22, 270, 84, 120, 306, 40, 320, 32, 19
+    else:
+        ix, iy, isz, nx, ny, nfs, cy, chh, cfs = 22, 272, 66, 100, 299, 31, 311, 27, 15
+    cx, chip_svg = nx, []
     for lab, col in chips_for(data, repo):
-        w = text_w(lab, 15, True) + 22
-        chip_svg.append(f'<rect x="{cx:.0f}" y="311" width="{w:.0f}" height="27" rx="13.5" fill="{col}" fill-opacity=".14" stroke="{col}" stroke-opacity=".55"/>'
-                        f'<text x="{cx + w / 2:.0f}" y="329.5" text-anchor="middle" font-size="15" font-weight="600" fill="{col}">{esc(lab)}</text>')
+        w = text_w(lab, cfs, True) + cfs * 1.45
+        chip_svg.append(f'<rect x="{cx:.0f}" y="{cy}" width="{w:.0f}" height="{chh}" rx="{chh / 2}" fill="{col}" fill-opacity=".14" stroke="{col}" stroke-opacity=".55"/>'
+                        f'<text x="{cx + w / 2:.0f}" y="{cy + chh / 2 + cfs * .37:.1f}" text-anchor="middle" font-size="{cfs}" font-weight="600" fill="{col}">{esc(lab)}</text>')
         cx += w + 8
-    feat = "".join(f'<text x="24" y="{446 + i * 26}"><tspan fill="{TEAL}">›</tspan> {esc(f)}</text>' for i, f in enumerate(k["feats"]))
-    anim = ANIM[k["anim"]](24, 496, CW - 48, p)
+    if klein:
+        texte = (f'<text x="24" y="400" font-size="27" fill="{FG}">{esc(k["de"])}</text>'
+                 f'<text x="24" y="432" font-size="21" fill="#9aa8bf">{esc(k["en"])}</text>')
+        anim = ANIM[k["anim"]](24, 452, CW - 48, p)
+    else:
+        feat = "".join(f'<text x="24" y="{446 + i * 26}"><tspan fill="{TEAL}">›</tspan> {esc(f)}</text>' for i, f in enumerate(k["feats"]))
+        texte = (f'<text x="24" y="382" font-size="22" fill="{FG}">{esc(k["de"])}</text>'
+                 f'<text x="24" y="408" font-size="17" fill="#9aa8bf">{esc(k["en"])}</text>'
+                 f'<g font-family="{MONO}" font-size="16" fill="#d5dceb">{feat}</g>')
+        anim = ANIM[k["anim"]](24, 496, CW - 48, p)
     defs = f"""{defs_bg(p + "bg")}
-    <clipPath id="{p}c"><rect x="1" y="1" width="{CW - 2}" height="{CH - 2}" rx="18"/></clipPath>
+    <clipPath id="{p}c"><rect x="1" y="1" width="{CW - 2}" height="{H - 2}" rx="{rx}"/></clipPath>
     <clipPath id="{p}w"><rect x="{wx}" y="{wy}" width="{sw}" height="{sh}" rx="12"/></clipPath>
     <linearGradient id="{p}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12163a" stop-opacity="0"/><stop offset="1" stop-color="#12163a" stop-opacity=".95"/></linearGradient>
     <filter id="{p}s" x="-10%" y="-10%" width="120%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="10"/><feOffset dy="8"/>
       <feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <linearGradient id="{p}bar" x1="0" x2="1"><stop offset="0" stop-color="#7c4dff"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>"""
     body = f"""<g clip-path="url(#{p}c)">
-    <rect width="{CW}" height="{CH}" fill="url(#{p}bg)"/><rect width="{CW}" height="{CH}" fill="url(#{p}bgp)"/><rect width="{CW}" height="{CH}" fill="url(#{p}bgt)"/>
-    {stars(CW, CH, 12, sum(map(ord, repo)) + 3)}
+    <rect width="{CW}" height="{H}" fill="url(#{p}bg)"/><rect width="{CW}" height="{H}" fill="url(#{p}bgp)"/><rect width="{CW}" height="{H}" fill="url(#{p}bgt)"/>
+    {stars(CW, H, 12, sum(map(ord, repo)) + 3)}
     <g filter="url(#{p}s)"><rect x="{wx}" y="{wy}" width="{sw}" height="{sh}" rx="12" fill="#161a38"/></g>
     <g clip-path="url(#{p}w)">
       <image href="{b64file(shot, 'image/jpeg')}" x="{wx}" y="{wy + 34}" width="{sw}" height="{sh - 34}" preserveAspectRatio="xMidYMin slice"/>
@@ -443,34 +527,99 @@ def karte(data, repo, shots, p):
     </g>
     <rect x="{wx + .5}" y="{wy + .5}" width="{sw - 1}" height="{sh - 1}" rx="12" fill="none" stroke="#fff" stroke-opacity=".14"/>
   </g>
-  <rect x="1" y="1" width="{CW - 2}" height="{CH - 2}" rx="18" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
-  <image href="{b64file(icon, 'image/png')}" x="22" y="272" width="66" height="66"/>
-  <text x="100" y="299" font-size="31" font-weight="700" fill="#fff">{esc(k["name"])}</text>
+  <rect x="1" y="1" width="{CW - 2}" height="{H - 2}" rx="{rx}" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="{rand}"/>
+  <image href="{b64file(icon, 'image/png')}" x="{ix}" y="{iy}" width="{isz}" height="{isz}"/>
+  <text x="{nx}" y="{ny}" font-size="{nfs}" font-weight="700" fill="#fff">{esc(k["name"])}</text>
   {"".join(chip_svg)}
-  <text x="24" y="382" font-size="22" fill="{FG}">{esc(k["de"])}</text>
-  <text x="24" y="408" font-size="17" fill="#9aa8bf">{esc(k["en"])}</text>
-  <g font-family="{MONO}" font-size="16" fill="#d5dceb">{feat}</g>
+  {texte}
   {anim}"""
+    return defs, body
+
+
+BW, BH = 1000, 364  # breiter Banner für NUMMER1 (so breit wie das Terminal)
+
+
+def banner(data, repo, shots, p):
+    """Breiter Banner (BW × BH) als SVG-Gruppe: links Icon, Name, Abzeichen, Frage, Punkte und die Balken-Animation,
+    rechts die App im Fenster (Übersicht mit Gesamtwert), Rahmen und Farben wie die Karten."""
+    k = KARTEN[repo]
+    shot = os.path.join(shots, k["key"] + "-breit.jpg")
+    if not os.path.exists(shot):
+        shot = os.path.join(shots, k["key"] + ".jpg")
+    icon = os.path.join(shots, k["key"] + "-icon.png")
+    wx, wy, ww, wh = 500, 22, BW - 522, BH - 44
+    sw = 1.6  # Rahmenstärke wie bei den verkleinerten Karten
+    cx, chip_svg = 124, []
+    for lab, col in [("Neu · New", AMBER)] + chips_for(data, repo):
+        w = text_w(lab, 14, True) + 20
+        chip_svg.append(f'<rect x="{cx:.0f}" y="84" width="{w:.0f}" height="25" rx="12.5" fill="{col}" fill-opacity=".14" stroke="{col}" stroke-opacity=".55"/>'
+                        f'<text x="{cx + w / 2:.0f}" y="101" text-anchor="middle" font-size="14" font-weight="600" fill="{col}">{esc(lab)}</text>')
+        cx += w + 7
+    feat = "".join(f'<text x="28" y="{232 + i * 23}"><tspan fill="{TEAL}">›</tspan> {esc(f)}</text>' for i, f in enumerate(k["feats"]))
+    defs = f"""{defs_bg(p + "bg")}
+    <clipPath id="{p}c"><rect x="1" y="1" width="{BW - 2}" height="{BH - 2}" rx="15"/></clipPath>
+    <clipPath id="{p}w"><rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="11"/></clipPath>
+    <linearGradient id="{p}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12163a" stop-opacity="0"/><stop offset="1" stop-color="#12163a" stop-opacity=".95"/></linearGradient>
+    <radialGradient id="{p}g" cx=".74" cy=".5" r=".45"><stop offset="0" stop-color="#4c8df0" stop-opacity=".22"/><stop offset="1" stop-color="#4c8df0" stop-opacity="0"/></radialGradient>
+    <filter id="{p}s" x="-10%" y="-10%" width="120%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="10"/><feOffset dy="8"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>"""
+    body = f"""<g clip-path="url(#{p}c)">
+    <rect width="{BW}" height="{BH}" fill="url(#{p}bg)"/><rect width="{BW}" height="{BH}" fill="url(#{p}bgp)"/><rect width="{BW}" height="{BH}" fill="url(#{p}bgt)"/>
+    <rect width="{BW}" height="{BH}" fill="url(#{p}g)"/>
+    {stars(BW, BH, 16, sum(map(ord, repo)) + 11)}
+    <g filter="url(#{p}s)"><rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="11" fill="#161a38"/></g>
+    <g clip-path="url(#{p}w)">
+      <image href="{b64file(shot, 'image/jpeg')}" x="{wx}" y="{wy + 34}" width="{ww}" height="{wh - 34}" preserveAspectRatio="xMidYMin slice"/>
+      <rect x="{wx}" y="{wy + wh - 50}" width="{ww}" height="50" fill="url(#{p}f)"/>
+      {chrome(wx, wy, ww, "~/" + repo, 0)}
+    </g>
+    <rect x="{wx + .5}" y="{wy + .5}" width="{ww - 1}" height="{wh - 1}" rx="11" fill="none" stroke="#fff" stroke-opacity=".14"/>
+  </g>
+  <rect x="1" y="1" width="{BW - 2}" height="{BH - 2}" rx="15" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="{sw}"/>
+  <image href="{b64file(icon, 'image/png')}" x="26" y="28" width="84" height="84"/>
+  <text x="124" y="68" font-size="40" font-weight="700" fill="#fff">{esc(k["name"])}</text>
+  {"".join(chip_svg)}
+  <text x="28" y="166" font-size="26" font-weight="600" fill="{FG}">{esc(k["titel"])}</text>
+  <text x="28" y="194" font-size="18" fill="#9aa8bf">{esc(k["titel_en"])}</text>
+  <g font-family="{MONO}" font-size="15" fill="#d5dceb">{feat}</g>
+  {mini_bench(28, 284, 444, p)}"""
     return defs, body
 
 
 def fokus(data, shots, out, handy=False):
     """Alle Karten in einem Bild: breit 2 × 2 (1000 breit wie das Terminal, schließt links und rechts bündig ab),
-    fürs Handy untereinander."""
-    repos = [r for r in KARTEN if os.path.exists(os.path.join(shots, KARTEN[r]["key"] + ".jpg"))]
-    parts = [karte(data, repo, shots, f"k{i}") for i, repo in enumerate(repos)]
+    darüber NUMMER1 als breiter Banner; fürs Handy alle untereinander (NUMMER1 als normale Karte zuerst)."""
+    repos = [r for r in KARTEN if os.path.exists(os.path.join(shots, KARTEN[r]["key"] + ".jpg")) and sichtbar(data, r)]
+    gross = not handy and NUMMER1 in repos
+    if gross:
+        repos.remove(NUMMER1)
     gap = 20
     if handy:
+        parts = [karte(data, repo, shots, f"k{i}") for i, repo in enumerate(repos)]
         W = CW
         H = len(parts) * CH + (len(parts) - 1) * gap
         place = [f'transform="translate(0 {i * (CH + gap)})"' for i in range(len(parts))]
     else:
+        # Reihen zu zwei Karten; bei ungerader Zahl stehen in der letzten Reihe drei kleine Karten statt einer allein
         W = 1000
-        sc = (W - gap) / 2 / CW
-        rows = (len(parts) + 1) // 2
-        H = round(rows * CH * sc + (rows - 1) * gap, 1)
-        place = [f'transform="translate({(i % 2) * (W + gap) / 2:.1f} {(i // 2) * (CH * sc + gap):.1f}) scale({sc:.5f})"'
-                 for i in range(len(parts))]
+        n = len(repos)
+        drei = n >= 3 and n % 2 == 1
+        zwei = n - 3 if drei else n
+        sc, sc3 = (W - gap) / 2 / CW, (W - 2 * gap) / 3 / CW
+        parts = [karte(data, repo, shots, f"k{i}", klein=i >= zwei) for i, repo in enumerate(repos)]
+        top = BH + gap if gross else 0
+        place = [f'transform="translate({(i % 2) * (W + gap) / 2:.1f} {top + (i // 2) * (CH * sc + gap):.1f}) scale({sc:.5f})"'
+                 for i in range(zwei)]
+        y = top + (zwei // 2) * (CH * sc + gap)
+        if drei:
+            place += [f'transform="translate({j * (W + gap) / 3:.1f} {y:.1f}) scale({sc3:.5f})"' for j in range(3)]
+            H = round(y + CH_K * sc3, 1)
+        else:
+            H = round(y - gap, 1)
+        if gross:
+            parts.insert(0, banner(data, NUMMER1, shots, "b"))
+            place.insert(0, 'transform="translate(0 0)"')
+            repos.insert(0, NUMMER1)
     names = " · ".join(KARTEN[r]["name"] + " – " + KARTEN[r]["de"] for r in repos)
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{STACK}" role="img" aria-label="{esc(names)}">
   <defs>{"".join(d for d, _ in parts)}</defs>
