@@ -248,6 +248,45 @@ def script_phone(data):
     ]
 
 
+# Signatur mitten in der Statusleiste: "Gimbo-Man 👾 · made with love ♥", Invader und Herz als Pixel gezeichnet
+# (Emoji fehlen in Mono-Schriften und sehen je nach System anders aus). Der Invader wackelt mit den Beinen, das Herz schlägt.
+INVADER = ["..X.....X..", "...X...X...", "..XXXXXXX..", ".XX.XXX.XX.", "XXXXXXXXXXX", "X.XXXXXXX.X"]
+INV_BEINE = (["X.X.....X.X", "...XX.XX..."], [".X.......X.", "X.........X"])
+HERZ = [".XX.XX.", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."]
+HERZ_FARBE = "#f778ba"
+
+
+def pixel(rows, x0, y0, p, col):
+    return "".join(f'<rect x="{x0 + x * p:.1f}" y="{y0 + y * p:.1f}" width="{p:.2f}" height="{p:.2f}" fill="{col}"/>'
+                   for y, row in enumerate(rows) for x, c in enumerate(row) if c == "X")
+
+
+def signatur(W, sy):
+    fs = 11.5 if W > 700 else 12
+    cw = fs * .6  # Zeichenbreite der Mono-Schrift
+    p = 1.8
+    t1, t2 = ("Gimbo-Man", "· made with love") if W > 700 else ("", "made with love")
+    iw, hw = 11 * p, 7 * p
+    breite = (len(t1) * cw + 8 if t1 else 0) + iw + 8 + len(t2) * cw + 7 + hw
+    x = W / 2 - breite / 2
+    yt, yp = sy + 17, sy + 13 - 4 * p
+    out = []
+    if t1:
+        out.append(f'<text x="{x:.1f}" y="{yt}" font-family="{MONO}" font-size="{fs}" fill="{MUT}">{t1}</text>')
+        x += len(t1) * cw + 8
+    a, b = INV_BEINE
+    out.append(f'<g>{pixel(INVADER, x, yp, p, GV)}'
+               f'<g>{pixel(a, x, yp + 6 * p, p, GV)}<animate attributeName="opacity" values="1;0" dur="1.2s" repeatCount="indefinite" calcMode="discrete"/></g>'
+               f'<g opacity="0">{pixel(b, x, yp + 6 * p, p, GV)}<animate attributeName="opacity" values="0;1" dur="1.2s" repeatCount="indefinite" calcMode="discrete"/></g></g>')
+    x += iw + 8
+    out.append(f'<text x="{x:.1f}" y="{yt}" font-family="{MONO}" font-size="{fs}" fill="{MUT}">{t2}</text>')
+    x += len(t2) * cw + 7
+    hx, hy = x + hw / 2, sy + 13.5
+    out.append(f'<g transform="translate({hx:.1f} {hy:.1f})"><g>{pixel(HERZ, -hw / 2, -3 * p, p, HERZ_FARBE)}'
+               f'<animateTransform attributeName="transform" type="scale" values="1;1.22;1;1" keyTimes="0;.12;.24;1" dur="2.4s" repeatCount="indefinite"/></g></g>')
+    return "".join(out)
+
+
 def terminal(script, out, W, fs, lh, title, status_left):
     rnd = random.Random(4)
     lx = 22 if W < 700 else 26
@@ -302,6 +341,7 @@ def terminal(script, out, W, fs, lh, title, status_left):
     <text x="{lx}" y="{sy + 17}">{status_left}</text>
     <text x="{W - 22}" y="{sy + 17}" text-anchor="end"><tspan fill="{GT}">●</tspan> Deutsch · English</text>
   </g>
+  {signatur(W, sy)}
 </svg>'''
     open(out, "w", encoding="utf-8").write(svg)
 
