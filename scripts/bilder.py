@@ -507,7 +507,41 @@ def mini_backup(x0, y0, w, p=""):
   <text x="{x0}" y="{y0 + 52}" font-family="{MONO}" font-size="14" fill="{MUT}">Zeitplan · Echtzeit · USB-Platte</text>'''
 
 
-ANIM = {"defrag": lambda x, y, w, p: mini_defrag(x + 2, y + 4, 37, p), "convert": mini_convert,
+def mini_wall(x0, y0, w, p=""):
+    """Vorrat (2026-12-09): Gimbo Wall kommt auf Wunsch nicht ins Profil; für eine Karte KARTEN-Eintrag mit anim="wall",
+    farbe="#807cfc", key="gimbo-wall" ergänzen und den Ausschnitt in bauen_d.shots() (firewall.png, (14, 72, 760)).
+    Eine App will ins Netz: Pakete fliegen auf die Mauer zu, Gimbo Wall fragt, dann "blockiert" in Rot wie in der App.
+    Die Mauer steht in der App-Farbe (Indigo), dahinter kommt nichts an."""
+    T, e, hold = 9.0, 5.2 / 9, 8.2 / 9
+    rot, ind = "#e5534b", "#807cfc"
+    mx = x0 + w * .72  # Mauer
+    out = [f'<text x="{x0}" y="{y0 + 14}" font-family="{MONO}" font-size="16" fill="{FG}">notepad++.exe → 104.21.48.7</text>',
+           f'<text x="{x0 + w}" y="{y0 + 14}" text-anchor="end" font-family="{MONO}" font-size="15" fill="{MUT}">fragt …'
+           f'<animate attributeName="opacity" values="1;0;0;1" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>',
+           f'<text x="{x0 + w}" y="{y0 + 14}" text-anchor="end" font-family="{MONO}" font-size="15" font-weight="700" fill="{rot}" opacity="0">✕ blockiert'
+           f'<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>',
+           f'<rect x="{x0}" y="{y0 + 26}" width="{w}" height="3" rx="1.5" fill="{TRACK}"/>']
+    # Pakete: starten links, prallen an der Mauer ab und verblassen
+    for i in range(4):
+        b = i * 1.1
+        ziel = mx - 16
+        out.append(f'<rect x="{x0}" y="{y0 + 23}" width="10" height="9" rx="2" fill="{MUT}" opacity="0">'
+                   f'<animate attributeName="x" values="{x0};{x0};{ziel:.1f};{ziel - 6:.1f};{ziel - 6:.1f}" keyTimes="0;{b / T:.4f};{(b + 1.6) / T:.4f};{(b + 1.9) / T:.4f};1" dur="{T}s" repeatCount="indefinite"/>'
+                   f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{b / T:.4f};{(b + .1) / T:.4f};{(b + 1.6) / T:.4f};{(b + 2.1) / T:.4f};1" dur="{T}s" repeatCount="indefinite"/>'
+                   f'<animate attributeName="fill" values="{MUT};{MUT};{rot};{rot}" keyTimes="0;{(b + 1.55) / T:.4f};{(b + 1.6) / T:.4f};1" dur="{T}s" repeatCount="indefinite"/></rect>')
+    # Mauer aus Ziegeln (drei Reihen, versetzt)
+    for r in range(3):
+        for c in range(3 if r % 2 else 2):
+            bx = mx + (c * 15) - (7.5 if r % 2 else 0)
+            bw = 7 if r % 2 and c in (0, 2) else 13  # versetzte Reihe mit halben Ziegeln am Rand
+            if r % 2 and c == 0:
+                bx += 7.5 - 1
+            out.append(f'<rect x="{bx:.1f}" y="{y0 + 16 + r * 7.5:.1f}" width="{bw}" height="6" rx="1.2" fill="{ind}"/>')
+    out.append(f'<text x="{x0}" y="{y0 + 52}" font-family="{MONO}" font-size="14" fill="{MUT}">Fragen · Erlauben · Blockieren</text>')
+    return "".join(out)
+
+
+ANIM = {"wall": mini_wall, "defrag": lambda x, y, w, p: mini_defrag(x + 2, y + 4, 37, p), "convert": mini_convert,
         "stats": mini_stats, "launcher": mini_launcher, "bench": mini_bench, "backup": mini_backup}
 
 
