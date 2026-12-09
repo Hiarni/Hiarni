@@ -20,7 +20,7 @@ LILA, TEAL, AMBER, SKY = "#a371f7", "#9198a1", "#9198a1", "#e6edf3"
 BG, BG2, BD, TRACK, NEU = "#151b23", "#1c2128", "#30363d", "#262c36", "#d29922"
 GV, GT = "#b69cff", "#5eead4"  # Farben des Gimbo-Manns (Körper hellviolett, Augen/Antenne türkis): gezielt im Terminal
 
-FEATURED = ["Gimbo-Bench", "Gimbo-Defragger", "Gimbo-Converter", "Gimbo-Stats", "Gimbo-Launcher", "Gimbo-Backup"]  # Karten "Im Fokus"
+FEATURED = ["Gimbo-Bench", "Gimbo-Defragger", "Gimbo-Converter", "Gimbo-Stats", "Gimbo-Launcher", "Gimbo-Backup", "Gimbo-Wall"]  # Karten "Im Fokus"
 NUMMER1 = "Gimbo-Bench"  # steht ganz oben im Fokus als breiter Banner über den Karten (fürs Handy als normale Karte)
 SKIP = {"Hiarni", "winget-pkgs", ".github", "Gimbo-Bench-Results"}  # Profil-Repo, Spezial-Repos (Bench-Ergebnisse sind Daten, keine App) und reine Beitrags-Forks
 # Private Repos fehlen in den GitHub-Daten: ihre Karte und Terminalzeile erscheinen von selbst, sobald das Repo öffentlich
@@ -216,6 +216,9 @@ def script_wide(data):
             [("  Gimbo-Stats/       ", SKY, 700), ("Systemanzeige direkt in der Taskleiste    ", FG), ("Rust · Win32", MUT)],
             [("  Gimbo-Launcher/    ", SKY, 700), ("Ruhige Startseite für Fire TV             ", FG), ("Kotlin · Compose", MUT)],
             [("  Gimbo-Backup/      ", SKY, 700), ("Windows und deine Ordner sichern          ", FG), ("C# · WPF", MUT)],
+        ] + ([
+            [("  Gimbo-Wall/        ", SKY, 700), ("Firewall, die vorher fragt                ", FG), ("C# · WPF", MUT), ("      ● neu", NEU)],
+        ] if sichtbar(data, "Gimbo-Wall") else []) + [
             [(f"  + {len(rest)} weitere   ", MUT), (short_list(rest, 62), MUT2)],
         ]),
         ("cat neu.md", [[("  ## zuletzt veröffentlicht · latest releases", GT)]] + news),
@@ -241,6 +244,9 @@ def script_phone(data):
             [("  Gimbo-Stats/      ", SKY, 700), ("Rust", MUT)],
             [("  Gimbo-Launcher/   ", SKY, 700), ("Kotlin", MUT)],
             [("  Gimbo-Backup/     ", SKY, 700), ("C# · WPF", MUT)],
+        ] + ([
+            [("  Gimbo-Wall/       ", SKY, 700), ("C# · WPF", MUT), ("     ● neu", NEU)],
+        ] if sichtbar(data, "Gimbo-Wall") else []) + [
             [(f"  + {len(rest)} weitere", MUT)],
         ]),
         ("cat neu.md", news),
@@ -370,6 +376,9 @@ KARTEN = {
     "Gimbo-Backup": dict(farbe="#468cf5", key="gimbo-backup", name="Gimbo Backup", de="Sichert Windows und deine Ordner",
                          en="Backs up Windows and your folders", plat="Windows", anim="backup",
                          feats=["System-Abbild im laufenden Windows", "Ordner spiegeln, Versionen, Zeitplan"]),
+    "Gimbo-Wall": dict(farbe="#807cfc", key="gimbo-wall", name="Gimbo Wall", de="Firewall, die vorher fragt",
+                       en="A firewall that asks first", plat="Windows", anim="wall",
+                       feats=["Blockiert Unbekanntes, fragt bei neuen Apps", "Live-Verkehr, Verbindungen und Statistik"]),
 }
 PLATTFORM = {"Windows": "#38bdf8", "Fire TV": "#fbbf24", "Android": "#4ade80"}
 
@@ -508,9 +517,7 @@ def mini_backup(x0, y0, w, p=""):
 
 
 def mini_wall(x0, y0, w, p=""):
-    """Vorrat (2026-12-09): Gimbo Wall kommt auf Wunsch nicht ins Profil; für eine Karte KARTEN-Eintrag mit anim="wall",
-    farbe="#807cfc", key="gimbo-wall" ergänzen und den Ausschnitt in bauen_d.shots() (firewall.png, (14, 72, 760)).
-    Eine App will ins Netz: Pakete fliegen auf die Mauer zu, Gimbo Wall fragt, dann "blockiert" in Rot wie in der App.
+    """Eine App will ins Netz: Pakete fliegen auf die Mauer zu, Gimbo Wall fragt, dann "blockiert" in Rot wie in der App.
     Die Mauer steht in der App-Farbe (Indigo), dahinter kommt nichts an."""
     T, e, hold = 9.0, 5.2 / 9, 8.2 / 9
     rot, ind = "#e5534b", "#807cfc"

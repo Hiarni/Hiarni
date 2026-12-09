@@ -12,7 +12,7 @@
 
 <picture>
   <source media="(max-width: 700px)" srcset="assets/fokus-handy.svg">
-  <img src="assets/fokus.svg" width="100%" alt="Gimbo Bench – Misst, vergleicht und prüft deinen PC · Gimbo Defragger – Defragmentiert und pflegt Laufwerke · Gimbo Converter – Macht Mediatheken deutlich kleiner · Gimbo Stats – Schlanke Systemanzeige in der Taskleiste · Gimbo Launcher – Ruhige Startseite für Fire TV · Gimbo Backup – Sichert Windows und deine Ordner">
+  <img src="assets/fokus.svg" width="100%" alt="Gimbo Bench – Misst, vergleicht und prüft deinen PC · Gimbo Defragger – Defragmentiert und pflegt Laufwerke · Gimbo Converter – Macht Mediatheken deutlich kleiner · Gimbo Stats – Schlanke Systemanzeige in der Taskleiste · Gimbo Launcher – Ruhige Startseite für Fire TV · Gimbo Backup – Sichert Windows und deine Ordner · Gimbo Wall – Firewall, die vorher fragt">
 </picture>
 <p align="center"><sub><a href="https://github.com/Hiarni/Gimbo-Bench"><b>Gimbo&nbsp;Bench</b></a> · PC-Benchmark für Windows: CPU, Grafik, Speicher, Laufwerk und Stabilität · <i>PC&nbsp;benchmark</i> · <a href="https://github.com/Hiarni/Gimbo-Bench/releases/latest">⬇&nbsp;Download</a><br>
 <a href="https://github.com/Hiarni/Gimbo-Defragger"><b>Gimbo&nbsp;Defragger</b></a> · Defragmentierer für Windows: HDD-Optimierung, SSD-TRIM, SMART · <i>free&nbsp;disk&nbsp;defragmenter</i> · <a href="https://github.com/Hiarni/Gimbo-Defragger/releases/latest">⬇&nbsp;Download</a><br>
@@ -23,7 +23,7 @@
 <a href="https://github.com/Hiarni/Gimbo-Wall"><b>Gimbo&nbsp;Wall</b></a> · Firewall für Windows: fragt, bevor ein Programm ins Internet geht · <i>outbound&nbsp;firewall</i> · <a href="https://github.com/Hiarni/Gimbo-Wall/releases/latest">⬇&nbsp;Download</a><br><br>
 alle kostenlos, ohne Werbung und ohne Konto · <i>all free, no ads, no account</i></sub></p>
 
-<p align="center"><sub><code>ls ~/weitere</code> &nbsp; <a href="https://github.com/Hiarni/Gimbo-Wall">Wall</a> · <a href="https://github.com/Hiarni/WiFi-Disabler">WiFi Disabler</a> · <a href="https://github.com/Hiarni/Gimbo-Gallery">Gallery</a> · <a href="https://github.com/Hiarni/Gimbo-Calendar">Calendar</a> · <a href="https://github.com/Hiarni/FACommands">FACommands</a></sub></p>
+<p align="center"><sub><code>ls ~/weitere</code> &nbsp; <a href="https://github.com/Hiarni/WiFi-Disabler">WiFi Disabler</a> · <a href="https://github.com/Hiarni/Gimbo-Gallery">Gallery</a> · <a href="https://github.com/Hiarni/Gimbo-Calendar">Calendar</a> · <a href="https://github.com/Hiarni/FACommands">FACommands</a></sub></p>
 
 <p align="center"><a href="https://github.com/Hiarni?tab=repositories"><img src="assets/entdecken.svg" height="46" alt="Alle Projekte von Hiarni ansehen · All projects and repositories"></a></p>
 
