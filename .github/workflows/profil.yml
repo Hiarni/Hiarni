@@ -4,7 +4,7 @@ name: Profil
 on:
   schedule:
     - cron: "23 4 * * *"   # täglich: Schlange und Bilder
-    - cron: "3 * * * *"    # stündlich: nur Bilder (neue Releases, Laune vom Gimbo-Mann)
+    - cron: "17,47 * * * *"  # zweimal pro Stunde, abseits der vollen Stunde: GitHub lässt Zeitpläne oft aus
   workflow_dispatch:
   push:
     branches: [main]
