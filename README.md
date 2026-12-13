@@ -20,10 +20,14 @@
 <a href="https://github.com/Hiarni/Gimbo-Stats"><b>Gimbo&nbsp;Stats</b></a> · CPU, GPU, RAM und Netzwerk in der Windows-Taskleiste · <i>taskbar&nbsp;system&nbsp;monitor</i> · <a href="https://github.com/Hiarni/Gimbo-Stats/releases/latest">⬇&nbsp;Download</a><br>
 <a href="https://github.com/Hiarni/Gimbo-Launcher"><b>Gimbo&nbsp;Launcher</b></a> · Startseite für Amazon Fire TV mit Uhr, Wetter und Kacheln · <i>Fire&nbsp;TV&nbsp;launcher</i> · <a href="https://github.com/Hiarni/Gimbo-Launcher/releases/latest">⬇&nbsp;Download</a> · <a href="https://hiarni.github.io/Gimbo-Launcher/">📺&nbsp;Einrichtung</a><br>
 <a href="https://github.com/Hiarni/Gimbo-Backup"><b>Gimbo&nbsp;Backup</b></a> · Backup für Windows: System-Abbild und Ordner-Abgleich mit Zeitplan · <i>free&nbsp;backup&nbsp;software</i> · <a href="https://github.com/Hiarni/Gimbo-Backup/releases/latest">⬇&nbsp;Download</a><br>
-<a href="https://github.com/Hiarni/Gimbo-Wall"><b>Gimbo&nbsp;Wall</b></a> · Firewall für Windows: fragt, bevor ein Programm ins Internet geht · <i>outbound&nbsp;firewall</i> · <a href="https://github.com/Hiarni/Gimbo-Wall/releases/latest">⬇&nbsp;Download</a><br><br>
-alle kostenlos, ohne Werbung und ohne Konto · <i>all free, no ads, no account</i></sub></p>
+<a href="https://github.com/Hiarni/Gimbo-Wall"><b>Gimbo&nbsp;Wall</b></a> · Firewall für Windows: fragt, bevor ein Programm ins Internet geht · <i>outbound&nbsp;firewall</i> · <a href="https://github.com/Hiarni/Gimbo-Wall/releases/latest">⬇&nbsp;Download</a></sub></p>
 
-<p align="center"><sub><code>ls ~/weitere</code> &nbsp; <a href="https://github.com/Hiarni/WiFi-Disabler">WiFi Disabler</a> · <a href="https://github.com/Hiarni/Gimbo-Gallery">Gallery</a> · <a href="https://github.com/Hiarni/Gimbo-Calendar">Calendar</a> · <a href="https://github.com/Hiarni/FACommands">FACommands</a></sub></p>
+<p align="center"><sub><code>ls ~/weitere</code><br>
+<a href="https://github.com/Hiarni/Gimbo-Locker"><b>Gimbo&nbsp;Locker</b></a> · BitLocker-Laufwerke unter Windows mit einem Klick sperren · <i>BitLocker&nbsp;drive&nbsp;lock</i> · <a href="https://github.com/Hiarni/Gimbo-Locker/releases/latest">⬇&nbsp;Download</a><br>
+<a href="https://github.com/Hiarni/Gimbo-Gallery"><b>Gimbo&nbsp;Gallery</b></a> · Foto- und Videogalerie für Android mit Editor, alles lokal · <i>Android&nbsp;gallery&nbsp;app</i> · <a href="https://github.com/Hiarni/Gimbo-Gallery/releases/latest">⬇&nbsp;Download</a><br>
+<a href="https://github.com/Hiarni/Gimbo-Calendar"><b>Gimbo&nbsp;Calendar</b></a> · Kalender für Android mit Aufgaben, Notizen und Widgets, alles lokal · <i>Android&nbsp;calendar&nbsp;app</i> · <a href="https://github.com/Hiarni/Gimbo-Calendar/releases/latest">⬇&nbsp;Download</a><br>
+<a href="https://github.com/Hiarni/WiFi-Disabler">WiFi Disabler</a> · <a href="https://github.com/Hiarni/FACommands">FACommands</a><br><br>
+alle kostenlos, ohne Werbung und ohne Konto · <i>all free, no ads, no account</i></sub></p>
 
 <p align="center"><a href="https://github.com/Hiarni?tab=repositories"><img src="assets/entdecken.svg" height="46" alt="Alle Projekte von Hiarni ansehen · All projects and repositories"></a></p>
 
