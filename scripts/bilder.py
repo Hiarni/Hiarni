@@ -458,17 +458,22 @@ def mini_stats(x0, y0, w, p=""):
 
 
 def mini_launcher(x0, y0, w, p=""):
-    """Kacheln wie auf der Startseite, der Fokus-Rahmen wandert wie mit der Fernbedienung; rechts die Uhr."""
-    cols = [(TRACK, "▶"), (TRACK, "▶"), (TRACK, "♪"), (TRACK, "◉"), (TRACK, "★")]
-    tw, gap, th = 68, 10, 46
+    """Die großen Kacheln der Startseite (Mediathek, Videos, Musik), der weiße Fokus-Rahmen wandert wie mit der
+    Fernbedienung; rechts Uhr und Wetter."""
+    kacheln = [("Mediathek", "▣", "#5b7fe0", "#13245e"), ("Videos", "▶", "#8f322e", "#2c0b09"), ("Musik", "♪", "#2f6f48", "#07220f")]
+    gap, th = 10, 46
+    tw = (w - 150 - 2 * gap) / 3
     out = []
-    for i, (c, g) in enumerate(cols):
+    for i, (lab, g, c1, c2) in enumerate(kacheln):
         x = x0 + i * (tw + gap)
-        out.append(f'<rect x="{x}" y="{y0}" width="{tw}" height="{th}" rx="9" fill="{c}"/>'
-                   f'<text x="{x + tw / 2}" y="{y0 + th / 2 + 7}" text-anchor="middle" font-size="20" fill="{MUT}">{g}</text>')
-    xs = ";".join(str(x0 - 3 + i * (tw + gap)) for i in [0, 1, 2, 3, 4, 3, 2, 1])
-    out.append(f'<rect x="{x0 - 3}" y="{y0 - 3}" width="{tw + 6}" height="{th + 6}" rx="11" fill="none" stroke="{KARTEN['Gimbo-Launcher']['farbe']}" stroke-width="3">'
-               f'<animate attributeName="x" values="{xs}" dur="8s" repeatCount="indefinite" calcMode="discrete"/></rect>')
+        out.append(f'<linearGradient id="{p}lk{i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c1}"/>'
+                   f'<stop offset="1" stop-color="{c2}"/></linearGradient>'
+                   f'<rect x="{x:.1f}" y="{y0}" width="{tw:.1f}" height="{th}" rx="9" fill="url(#{p}lk{i})"/>'
+                   f'<text x="{x + tw / 2:.1f}" y="{y0 + th / 2 + 5}" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">'
+                   f'<tspan font-size="13" fill-opacity=".85">{g}</tspan>  {lab}</text>')
+    xs = ";".join(f"{x0 - 3 + i * (tw + gap):.1f}" for i in [0, 1, 2, 1])
+    out.append(f'<rect x="{x0 - 3}" y="{y0 - 3}" width="{tw + 6:.1f}" height="{th + 6}" rx="11" fill="none" stroke="#fff" stroke-width="2.5">'
+               f'<animate attributeName="x" values="{xs}" dur="6s" repeatCount="indefinite" calcMode="discrete"/></rect>')
     cx = x0 + w
     out.append(f'<text x="{cx}" y="{y0 + 30}" text-anchor="end" font-size="34" font-weight="700" fill="#fff">10<tspan fill="{MUT}">:'
                f'<animate attributeName="fill-opacity" values="1;1;.2;.2" keyTimes="0;.5;.5;1" dur="2s" repeatCount="indefinite"/></tspan>'
