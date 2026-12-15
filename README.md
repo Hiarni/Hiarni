@@ -23,7 +23,7 @@
 <a href="https://github.com/Hiarni/Gimbo-Wall"><b>Gimbo&nbsp;Wall</b></a> · Firewall für Windows: fragt, bevor ein Programm ins Internet geht · <i>outbound&nbsp;firewall</i> · <a href="https://github.com/Hiarni/Gimbo-Wall/releases/latest">⬇&nbsp;Download</a></sub></p>
 
 <p align="center"><sub><code>ls ~/weitere</code><br>
-<a href="https://github.com/Hiarni/Gimbo-Locker"><b>Gimbo&nbsp;Locker</b></a> · BitLocker-Laufwerke unter Windows mit einem Klick sperren · <i>BitLocker&nbsp;drive&nbsp;lock</i> · <a href="https://github.com/Hiarni/Gimbo-Locker/releases/latest">⬇&nbsp;Download</a><br>
+<a href="https://github.com/Hiarni/Gimbo-Locker"><b>Gimbo&nbsp;Locker</b></a> · BitLocker-Laufwerke unter Windows mit einem Klick sperren und entsperren · <i>BitLocker&nbsp;drive&nbsp;lock</i> · <a href="https://github.com/Hiarni/Gimbo-Locker/releases/latest">⬇&nbsp;Download</a><br>
 <a href="https://github.com/Hiarni/Gimbo-Audioman"><b>Gimbo&nbsp;Audioman</b></a> · räumt Musiksammlungen auf: Tags, Cover, Dateinamen und Formate · <i>music&nbsp;tagger</i> · <a href="https://github.com/Hiarni/Gimbo-Audioman/releases/latest">⬇&nbsp;Download</a><br>
 <a href="https://github.com/Hiarni/Gimbo-Covery"><b>Gimbo&nbsp;Covery</b></a> · holt gelöschte Dateien zurück: Festplatte, USB-Stick, Speicherkarte, Handy · <i>data&nbsp;recovery</i> · <a href="https://github.com/Hiarni/Gimbo-Covery/releases/latest">⬇&nbsp;Download</a><br>
 <a href="https://github.com/Hiarni/Gimbo-Air"><b>Gimbo&nbsp;Air</b></a> · gleicht Dateien zwischen PC und Android-Handy im eigenen WLAN ab, ohne Cloud · <i>Wi-Fi&nbsp;file&nbsp;sync</i> · <a href="https://github.com/Hiarni/Gimbo-Air/releases/latest">⬇&nbsp;Download</a><br>
