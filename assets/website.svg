@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 46" width="208" height="46" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Noto Sans', Helvetica, Arial, sans-serif" role="img" aria-label="Website hiarni.com">
+  <rect x="1" y="1" width="206" height="44" rx="22.0" fill="#212830"/>
+  <rect x="1" y="1" width="206" height="44" rx="22.0" fill="none" stroke="#30363d" stroke-width="1.5"/>
+  <g transform="translate(30 23)" fill="none" stroke="#58a6ff" stroke-width="1.6">
+    <circle r="9"/><path d="M-9 0 H9 M-7.6 -4.8 H7.6 M-7.6 4.8 H7.6"/>
+    <ellipse rx="4" ry="9"><animate attributeName="rx" values="9;0.6;9" dur="3.2s" repeatCount="indefinite"/></ellipse>
+  </g>
+  <text x="50" y="29" font-size="16" font-weight="600" fill="#e6edf3">Website</text>
+  <text x="117.6992" y="29" font-size="15" fill="#9198a1">hiarni.com</text>
+</svg>

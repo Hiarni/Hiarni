@@ -760,6 +760,24 @@ def spenden(out):
     open(out, "w", encoding="utf-8").write(svg)
 
 
+def website(out):
+    """Knopf "Website · hiarni.com" im Stil des Unterstützen-Knopfs: ein Globus, dessen Längengrad sich dreht."""
+    t1, t2 = "Website", "hiarni.com"
+    xm = 50 + text_w(t1, 16, True) + 8
+    W, H = round(xm + text_w(t2, 15) + 22), 46
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{STACK}" role="img" aria-label="Website hiarni.com">
+  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{H / 2 - 1}" fill="#212830"/>
+  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{H / 2 - 1}" fill="none" stroke="{BD}" stroke-width="1.5"/>
+  <g transform="translate(30 23)" fill="none" stroke="#58a6ff" stroke-width="1.6">
+    <circle r="9"/><path d="M-9 0 H9 M-7.6 -4.8 H7.6 M-7.6 4.8 H7.6"/>
+    <ellipse rx="4" ry="9"><animate attributeName="rx" values="9;0.6;9" dur="3.2s" repeatCount="indefinite"/></ellipse>
+  </g>
+  <text x="50" y="29" font-size="16" font-weight="600" fill="{FG}">{t1}</text>
+  <text x="{xm}" y="29" font-size="15" fill="{MUT}">{t2}</text>
+</svg>'''
+    open(out, "w", encoding="utf-8").write(svg)
+
+
 def build(target, cache=None):
     os.makedirs(target, exist_ok=True)
     data = load(cache)
@@ -768,6 +786,7 @@ def build(target, cache=None):
     terminal(script_phone(data), os.path.join(target, "terminal-handy.svg"), 540, 17.5, 27,
              "~/hiarni", "Österreich")
     spenden(os.path.join(target, "spenden.svg"))
+    website(os.path.join(target, "website.svg"))
     entdecken(data, os.path.join(target, "entdecken.svg"))
     shots = os.path.join(target, "shots")  # Screenshots und Icons für die Karten
     fokus(data, shots, os.path.join(target, "fokus.svg"))
