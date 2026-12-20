@@ -10,33 +10,28 @@
 
 ### `>_` Im Fokus <sub>· Featured</sub>
 
-<picture>
-  <source media="(max-width: 700px)" srcset="assets/fokus-handy.svg">
-  <img src="assets/fokus.svg" width="100%" alt="Gimbo Bench – Misst, vergleicht und prüft deinen PC · Gimbo Defragger – Defragmentiert und pflegt Laufwerke · Gimbo Converter – Macht Mediatheken deutlich kleiner · Gimbo Stats – Schlanke Systemanzeige in der Taskleiste · Gimbo Launcher – Ruhige Startseite für Fire TV · Gimbo Backup – Sichert Windows und deine Ordner · Gimbo Wall – Firewall, die vorher fragt">
-</picture>
-<p align="center"><sub><a href="https://github.com/Hiarni/Gimbo-Bench"><b>Gimbo&nbsp;Bench</b></a> · PC-Benchmark für Windows: CPU, Grafik, Speicher, Laufwerk und Stabilität · <i>PC&nbsp;benchmark</i> · <a href="https://github.com/Hiarni/Gimbo-Bench/releases/latest">⬇&nbsp;Download</a><br>
-<a href="https://github.com/Hiarni/Gimbo-Defragger"><b>Gimbo&nbsp;Defragger</b></a> · Defragmentierer für Windows: HDD-Optimierung, SSD-TRIM, SMART · <i>free&nbsp;disk&nbsp;defragmenter</i> · <a href="https://github.com/Hiarni/Gimbo-Defragger/releases/latest">⬇&nbsp;Download</a><br>
-<a href="https://github.com/Hiarni/Gimbo-Converter"><b>Gimbo&nbsp;Converter</b></a> · macht Film- und Serienbibliotheken kleiner, mit HEVC und AV1 · <i>video&nbsp;converter&nbsp;for&nbsp;Plex</i> · <a href="https://github.com/Hiarni/Gimbo-Converter/releases/latest">⬇&nbsp;Download</a><br>
-<a href="https://github.com/Hiarni/Gimbo-Stats"><b>Gimbo&nbsp;Stats</b></a> · CPU, GPU, RAM und Netzwerk in der Windows-Taskleiste · <i>taskbar&nbsp;system&nbsp;monitor</i> · <a href="https://github.com/Hiarni/Gimbo-Stats/releases/latest">⬇&nbsp;Download</a><br>
-<a href="https://github.com/Hiarni/Gimbo-Launcher"><b>Gimbo&nbsp;Launcher</b></a> · Startseite für Amazon Fire TV mit Uhr, Wetter und Kacheln · <i>Fire&nbsp;TV&nbsp;launcher</i> · <a href="https://github.com/Hiarni/Gimbo-Launcher/releases/latest">⬇&nbsp;Download</a> · <a href="https://hiarni.github.io/Gimbo-Launcher/">📺&nbsp;Einrichtung</a><br>
-<a href="https://github.com/Hiarni/Gimbo-Backup"><b>Gimbo&nbsp;Backup</b></a> · Backup für Windows: System-Abbild und Ordner-Abgleich mit Zeitplan · <i>free&nbsp;backup&nbsp;software</i> · <a href="https://github.com/Hiarni/Gimbo-Backup/releases/latest">⬇&nbsp;Download</a><br>
-<a href="https://github.com/Hiarni/Gimbo-Wall"><b>Gimbo&nbsp;Wall</b></a> · Firewall für Windows: fragt, bevor ein Programm ins Internet geht · <i>outbound&nbsp;firewall</i> · <a href="https://github.com/Hiarni/Gimbo-Wall/releases/latest">⬇&nbsp;Download</a></sub></p>
+<p align="center"><a href="https://github.com/Hiarni/Gimbo-Bench"><img src="assets/karten/Gimbo-Bench-breit.svg" width="99%" alt="Gimbo Bench – PC-Benchmark für Windows: CPU, Grafik, Speicher, Laufwerk und Stabilität · PC benchmark"></a>
+<a href="https://github.com/Hiarni/Gimbo-Defragger"><img src="assets/karten/Gimbo-Defragger.svg" width="49%" alt="Gimbo Defragger – Defragmentierer für Windows: HDD-Optimierung, SSD-TRIM, SMART · free disk defragmenter"></a>
+<a href="https://github.com/Hiarni/Gimbo-Converter"><img src="assets/karten/Gimbo-Converter.svg" width="49%" alt="Gimbo Converter – macht Film- und Serienbibliotheken kleiner, mit HEVC und AV1 · video converter for Plex"></a>
+<a href="https://github.com/Hiarni/Gimbo-Stats"><img src="assets/karten/Gimbo-Stats.svg" width="49%" alt="Gimbo Stats – CPU, GPU, RAM und Netzwerk in der Windows-Taskleiste · taskbar system monitor"></a>
+<a href="https://github.com/Hiarni/Gimbo-Launcher"><img src="assets/karten/Gimbo-Launcher.svg" width="49%" alt="Gimbo Launcher – Startseite für Amazon Fire TV mit Uhr, Wetter und Kacheln · Fire TV launcher"></a>
+<a href="https://github.com/Hiarni/Gimbo-Backup"><img src="assets/karten/Gimbo-Backup.svg" width="49%" alt="Gimbo Backup – Backup für Windows: System-Abbild und Ordner-Abgleich mit Zeitplan · free backup software"></a>
+<a href="https://github.com/Hiarni/Gimbo-Wall"><img src="assets/karten/Gimbo-Wall.svg" width="49%" alt="Gimbo Wall – Firewall für Windows: fragt, bevor ein Programm ins Internet geht · outbound firewall"></a></p>
 
-<p align="center"><sub><code>ls ~/weitere</code><br>
-<a href="https://github.com/Hiarni/Gimbo-Locker"><b>Gimbo&nbsp;Locker</b></a> · BitLocker-Laufwerke unter Windows mit einem Klick sperren und entsperren · <i>BitLocker&nbsp;drive&nbsp;lock</i> · <a href="https://github.com/Hiarni/Gimbo-Locker/releases/latest">⬇&nbsp;Download</a><br>
-<a href="https://github.com/Hiarni/Gimbo-Audioman"><b>Gimbo&nbsp;Audioman</b></a> · räumt Musiksammlungen auf: Tags, Cover, Dateinamen und Formate · <i>music&nbsp;tagger</i> · <a href="https://github.com/Hiarni/Gimbo-Audioman/releases/latest">⬇&nbsp;Download</a><br>
-<a href="https://github.com/Hiarni/Gimbo-Covery"><b>Gimbo&nbsp;Covery</b></a> · holt gelöschte Dateien zurück: Festplatte, USB-Stick, Speicherkarte, Handy · <i>data&nbsp;recovery</i> · <a href="https://github.com/Hiarni/Gimbo-Covery/releases/latest">⬇&nbsp;Download</a><br>
-<a href="https://github.com/Hiarni/Gimbo-Air"><b>Gimbo&nbsp;Air</b></a> · gleicht Dateien zwischen PC und Android-Handy im eigenen WLAN ab, ohne Cloud · <i>Wi-Fi&nbsp;file&nbsp;sync</i> · <a href="https://github.com/Hiarni/Gimbo-Air/releases/latest">⬇&nbsp;Download</a><br>
-<a href="https://github.com/Hiarni/Gimbo-Gallery"><b>Gimbo&nbsp;Gallery</b></a> · Foto- und Videogalerie für Android mit Editor, alles lokal · <i>Android&nbsp;gallery&nbsp;app</i> · <a href="https://github.com/Hiarni/Gimbo-Gallery/releases/latest">⬇&nbsp;Download</a><br>
-<a href="https://github.com/Hiarni/Gimbo-Auth"><b>Gimbo&nbsp;Auth</b></a> · Zwei-Faktor-Codes für Android, verschlüsselt und offline, ohne Konto · <i>2FA&nbsp;authenticator</i> · <a href="https://github.com/Hiarni/Gimbo-Auth/releases/latest">⬇&nbsp;Download</a><br>
-<a href="https://github.com/Hiarni/Gimbo-Home"><b>Gimbo&nbsp;Home</b></a> · schlanker Startbildschirm für Android: schnell, sparsam, 1,3 MB · <i>Android&nbsp;launcher</i> · <a href="https://github.com/Hiarni/Gimbo-Home/releases/latest">⬇&nbsp;Download</a><br>
-<a href="https://github.com/Hiarni/Gimbo-Calendar"><b>Gimbo&nbsp;Calendar</b></a> · Kalender für Android mit Aufgaben, Notizen und Widgets, alles lokal · <i>Android&nbsp;calendar&nbsp;app</i> · <a href="https://github.com/Hiarni/Gimbo-Calendar/releases/latest">⬇&nbsp;Download</a><br>
-<a href="https://github.com/Hiarni/GUI-for-IPBan"><b>GUI&nbsp;für&nbsp;IPBan</b></a> · Oberfläche für IPBan unter Windows: Sperren sehen und alles einstellen · <i>IPBan&nbsp;GUI</i> · <a href="https://github.com/Hiarni/GUI-for-IPBan/releases/latest">⬇&nbsp;Download</a><br>
-<a href="https://github.com/Hiarni/Rainmeter-Sonder"><b>Sonder&nbsp;für&nbsp;Rainmeter</b></a> · Desktop-Skins mit Wetter, Unwetterwarnungen, Regenradar und Kalender · <i>Rainmeter&nbsp;weather&nbsp;skin</i> · <a href="https://github.com/Hiarni/Rainmeter-Sonder/releases/latest">⬇&nbsp;Download</a><br>
-<a href="https://github.com/Hiarni/WiFi-Disabler"><b>WiFi&nbsp;Disabler</b></a> · schaltet WLAN am Android-Handy automatisch aus, sobald ein gewähltes Netz verbunden ist · <i>Wi-Fi&nbsp;auto&nbsp;off</i> · <a href="https://github.com/Hiarni/WiFi-Disabler/releases/latest">⬇&nbsp;Download</a><br>
-<a href="https://github.com/Hiarni/FACommands"><b>FACommands</b></a> · Spaß- und Admin-Befehle für Terraria-Server mit TShock · <i>TShock&nbsp;plugin</i> · <a href="https://github.com/Hiarni/FACommands/releases/latest">⬇&nbsp;Download</a><br>
-<br>
-alle kostenlos, ohne Werbung und ohne Konto · <i>all free, no ads, no account</i></sub></p>
+<p align="center"><sub><code>ls ~/weitere</code></sub><br>
+<a href="https://github.com/Hiarni/Gimbo-Locker"><img src="assets/karten/k-Gimbo-Locker.svg" width="272" alt="Gimbo Locker – BitLocker-Laufwerke unter Windows mit einem Klick sperren und entsperren · BitLocker drive lock"></a>
+<a href="https://github.com/Hiarni/Gimbo-Audioman"><img src="assets/karten/k-Gimbo-Audioman.svg" width="272" alt="Gimbo Audioman – räumt Musiksammlungen auf: Tags, Cover, Dateinamen und Formate · music tagger"></a>
+<a href="https://github.com/Hiarni/Gimbo-Covery"><img src="assets/karten/k-Gimbo-Covery.svg" width="272" alt="Gimbo Covery – holt gelöschte Dateien zurück: Festplatte, USB-Stick, Speicherkarte, Handy · data recovery"></a>
+<a href="https://github.com/Hiarni/Gimbo-Air"><img src="assets/karten/k-Gimbo-Air.svg" width="272" alt="Gimbo Air – gleicht Dateien zwischen PC und Android-Handy im eigenen WLAN ab, ohne Cloud · Wi-Fi file sync"></a>
+<a href="https://github.com/Hiarni/Gimbo-Gallery"><img src="assets/karten/k-Gimbo-Gallery.svg" width="272" alt="Gimbo Gallery – Foto- und Videogalerie für Android mit Editor, alles lokal · Android gallery app"></a>
+<a href="https://github.com/Hiarni/Gimbo-Auth"><img src="assets/karten/k-Gimbo-Auth.svg" width="272" alt="Gimbo Auth – Zwei-Faktor-Codes für Android, verschlüsselt und offline, ohne Konto · 2FA authenticator"></a>
+<a href="https://github.com/Hiarni/Gimbo-Home"><img src="assets/karten/k-Gimbo-Home.svg" width="272" alt="Gimbo Home – schlanker Startbildschirm für Android: schnell, sparsam, ohne Werbung · Android launcher"></a>
+<a href="https://github.com/Hiarni/Gimbo-Calendar"><img src="assets/karten/k-Gimbo-Calendar.svg" width="272" alt="Gimbo Calendar – Kalender für Android mit Aufgaben, Notizen und Widgets, alles lokal · Android calendar app"></a>
+<a href="https://github.com/Hiarni/GUI-for-IPBan"><img src="assets/karten/k-GUI-for-IPBan.svg" width="272" alt="GUI für IPBan – Oberfläche für IPBan unter Windows: Sperren sehen und alles einstellen · IPBan GUI"></a>
+<a href="https://github.com/Hiarni/Rainmeter-Sonder"><img src="assets/karten/k-Rainmeter-Sonder.svg" width="272" alt="Sonder für Rainmeter – Desktop-Skins mit Wetter, Unwetterwarnungen, Regenradar und Kalender · Rainmeter weather skin"></a>
+<a href="https://github.com/Hiarni/WiFi-Disabler"><img src="assets/karten/k-WiFi-Disabler.svg" width="272" alt="WiFi Disabler – schaltet WLAN am Android-Handy automatisch aus, sobald ein gewähltes Netz verbunden ist · Wi-Fi auto off"></a>
+<a href="https://github.com/Hiarni/FACommands"><img src="assets/karten/k-FACommands.svg" width="272" alt="FACommands – Spaß- und Admin-Befehle für Terraria-Server mit TShock · TShock plugin"></a><br>
+<sub>alle kostenlos, ohne Werbung und ohne Konto · <i>all free, no ads, no account</i></sub></p>
 
 <p align="center"><a href="https://hiarni.com"><img src="assets/website.svg" height="46" alt="Website hiarni.com"></a></p>
 

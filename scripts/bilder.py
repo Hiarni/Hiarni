@@ -666,46 +666,62 @@ def banner(data, repo, shots, p):
     return defs, body
 
 
-def fokus(data, shots, out, handy=False):
-    """Alle Karten in einem Bild: breit 2 × 2 (1000 breit wie das Terminal, schließt links und rechts bündig ab),
-    darüber NUMMER1 als breiter Banner; fürs Handy alle untereinander (NUMMER1 als normale Karte zuerst)."""
+# Weitere Apps unter den Karten als Kacheln (Icon, Name, Kurztext), je Kachel ein eigenes Bild mit eigenem Link.
+# Icons liegen als shots/k-<Repo>.png im Repo (bauen_d.shots() legt sie aus Gimbo-Icons\ohne-G an).
+KACHELN = [  # Reihenfolge wie auf der Seite; Kurztext passt in eine Zeile der Kachel
+    ("Gimbo-Locker", "Gimbo Locker", "BitLocker mit einem Klick"),
+    ("Gimbo-Audioman", "Gimbo Audioman", "Räumt Musiksammlungen auf"),
+    ("Gimbo-Covery", "Gimbo Covery", "Holt gelöschte Dateien zurück"),
+    ("Gimbo-Air", "Gimbo Air", "PC und Handy im WLAN abgleichen"),
+    ("Gimbo-Gallery", "Gimbo Gallery", "Galerie mit Editor, alles lokal"),
+    ("Gimbo-Auth", "Gimbo Auth", "Zwei-Faktor-Codes, offline"),
+    ("Gimbo-Home", "Gimbo Home", "Schlanker Startbildschirm"),
+    ("Gimbo-Calendar", "Gimbo Calendar", "Kalender, Aufgaben, Notizen"),
+    ("GUI-for-IPBan", "GUI für IPBan", "Oberfläche für IPBan"),
+    ("Rainmeter-Sonder", "Sonder für Rainmeter", "Wetter-Skins für Rainmeter"),
+    ("WiFi-Disabler", "WiFi Disabler", "WLAN automatisch aus"),
+    ("FACommands", "FACommands", "Befehle für Terraria-Server"),
+]
+KW, KH = 272, 60  # Kachelgröße: feste Breite, drei nebeneinander auf breiter Spalte, sonst zwei oder eine je Reihe
+
+
+def einzeln(data, shots, target):
+    """Jede Karte als eigenes Bild (karten/<Repo>.svg), damit jede im README auf ihr Repo verlinkt; NUMMER1 zusätzlich als
+    breiter Banner (karten/<Repo>-breit.svg). Gibt die sichtbaren Repos in Reihenfolge zurück."""
+    out = os.path.join(target, "karten")
+    os.makedirs(out, exist_ok=True)
     repos = [r for r in KARTEN if os.path.exists(os.path.join(shots, KARTEN[r]["key"] + ".jpg")) and sichtbar(data, r)]
-    gross = not handy and NUMMER1 in repos
-    if gross:
-        repos.remove(NUMMER1)
-    gap = 20
-    if handy:
-        parts = [karte(data, repo, shots, f"k{i}") for i, repo in enumerate(repos)]
-        W = CW
-        H = len(parts) * CH + (len(parts) - 1) * gap
-        place = [f'transform="translate(0 {i * (CH + gap)})"' for i in range(len(parts))]
-    else:
-        # Reihen zu zwei Karten; bei ungerader Zahl stehen in der letzten Reihe drei kleine Karten statt einer allein
-        W = 1000
-        n = len(repos)
-        drei = n >= 3 and n % 2 == 1
-        zwei = n - 3 if drei else n
-        sc, sc3 = (W - gap) / 2 / CW, (W - 2 * gap) / 3 / CW
-        parts = [karte(data, repo, shots, f"k{i}", klein=i >= zwei) for i, repo in enumerate(repos)]
-        top = BH + gap if gross else 0
-        place = [f'transform="translate({(i % 2) * (W + gap) / 2:.1f} {top + (i // 2) * (CH * sc + gap):.1f}) scale({sc:.5f})"'
-                 for i in range(zwei)]
-        y = top + (zwei // 2) * (CH * sc + gap)
-        if drei:
-            place += [f'transform="translate({j * (W + gap) / 3:.1f} {y:.1f}) scale({sc3:.5f})"' for j in range(3)]
-            H = round(y + CH_K * sc3, 1)
-        else:
-            H = round(y - gap, 1)
-        if gross:
-            parts.insert(0, banner(data, NUMMER1, shots, "b"))
-            place.insert(0, 'transform="translate(0 0)"')
-            repos.insert(0, NUMMER1)
-    names = " · ".join(KARTEN[r]["name"] + " – " + KARTEN[r]["de"] for r in repos)
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{STACK}" role="img" aria-label="{esc(names)}">
-  <defs>{"".join(d for d, _ in parts)}</defs>
-  {"".join(f'<g {pl}>{b}</g>' for pl, (_, b) in zip(place, parts))}
+
+    def svg(w, h, label, part):
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="{STACK}" '
+                f'role="img" aria-label="{esc(label)}">\n  <defs>{part[0]}</defs>\n  {part[1]}\n</svg>')
+    for i, r in enumerate(repos):
+        k = KARTEN[r]
+        open(os.path.join(out, r + ".svg"), "w", encoding="utf-8").write(svg(CW, CH, f'{k["name"]} – {k["de"]}', karte(data, r, shots, f"k{i}")))
+    if NUMMER1 in repos:
+        k = KARTEN[NUMMER1]
+        open(os.path.join(out, NUMMER1 + "-breit.svg"), "w", encoding="utf-8").write(svg(BW, BH, f'{k["name"]} – {k["de"]}', banner(data, NUMMER1, shots, "b")))
+    return repos
+
+
+def kacheln(data, shots, target):
+    """Kacheln der weiteren Apps (karten/k-<Repo>.svg) im Stil der Knöpfe darunter."""
+    out = os.path.join(target, "karten")
+    os.makedirs(out, exist_ok=True)
+    fertig = []
+    for repo, name, kurz in KACHELN:
+        icon = os.path.join(shots, "k-" + repo + ".png")
+        if not sichtbar(data, repo) or not os.path.exists(icon):
+            continue
+        s = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {KW} {KH}" width="{KW}" height="{KH}" font-family="{STACK}" role="img" aria-label="{esc(name)}: {esc(kurz)}">
+  <rect x="1" y="1" width="{KW - 2}" height="{KH - 2}" rx="14" fill="{BG}" stroke="{BD}" stroke-width="1.5"/>
+  <image x="12" y="{(KH - 40) // 2}" width="40" height="40" href="{b64file(icon, 'image/png')}"/>
+  <text x="64" y="{KH // 2 - 3}" font-size="15.5" font-weight="600" fill="{FG}">{esc(name)}</text>
+  <text x="64" y="{KH // 2 + 16}" font-size="12.5" fill="{MUT}">{esc(kurz)}</text>
 </svg>"""
-    open(out, "w", encoding="utf-8").write(svg)
+        open(os.path.join(out, "k-" + repo + ".svg"), "w", encoding="utf-8").write(s)
+        fertig.append(repo)
+    return fertig
 
 
 def entdecken(data, out):
@@ -789,8 +805,8 @@ def build(target, cache=None):
     website(os.path.join(target, "website.svg"))
     entdecken(data, os.path.join(target, "entdecken.svg"))
     shots = os.path.join(target, "shots")  # Screenshots und Icons für die Karten
-    fokus(data, shots, os.path.join(target, "fokus.svg"))
-    fokus(data, shots, os.path.join(target, "fokus-handy.svg"), handy=True)
+    einzeln(data, shots, target)  # Karten einzeln, jede mit eigenem Link (ersetzt das frühere Sammelbild fokus.svg)
+    kacheln(data, shots, target)
     gimbo_mann.bild(os.path.join(target, "gimbo.svg"))
     gimbo_mann.bild(os.path.join(target, "gimbo-handy.svg"), handy=True)
     return data
