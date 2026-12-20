@@ -681,6 +681,7 @@ KACHELN = [  # Reihenfolge wie auf der Seite; Kurztext passt in eine Zeile der K
     ("Rainmeter-Sonder", "Sonder für Rainmeter", "Wetter-Skins für Rainmeter"),
     ("WiFi-Disabler", "WiFi Disabler", "WLAN automatisch aus"),
     ("FACommands", "FACommands", "Befehle für Terraria-Server"),
+    ("GMod-Server-Sounds", "ServerSounds für GMod", "Sounds für alle Spieler"),
 ]
 KW, KH = 272, 60  # Kachelgröße: feste Breite, drei nebeneinander auf breiter Spalte, sonst zwei oder eine je Reihe
 
