@@ -33,7 +33,9 @@
 <a href="https://github.com/Hiarni/Gimbo-Calendar"><b>Gimbo&nbsp;Calendar</b></a> · Kalender für Android mit Aufgaben, Notizen und Widgets, alles lokal · <i>Android&nbsp;calendar&nbsp;app</i> · <a href="https://github.com/Hiarni/Gimbo-Calendar/releases/latest">⬇&nbsp;Download</a><br>
 <a href="https://github.com/Hiarni/GUI-for-IPBan"><b>GUI&nbsp;für&nbsp;IPBan</b></a> · Oberfläche für IPBan unter Windows: Sperren sehen und alles einstellen · <i>IPBan&nbsp;GUI</i> · <a href="https://github.com/Hiarni/GUI-for-IPBan/releases/latest">⬇&nbsp;Download</a><br>
 <a href="https://github.com/Hiarni/Rainmeter-Sonder"><b>Sonder&nbsp;für&nbsp;Rainmeter</b></a> · Desktop-Skins mit Wetter, Unwetterwarnungen, Regenradar und Kalender · <i>Rainmeter&nbsp;weather&nbsp;skin</i> · <a href="https://github.com/Hiarni/Rainmeter-Sonder/releases/latest">⬇&nbsp;Download</a><br>
-<a href="https://github.com/Hiarni/WiFi-Disabler">WiFi Disabler</a> · <a href="https://github.com/Hiarni/FACommands">FACommands</a><br><br>
+<a href="https://github.com/Hiarni/WiFi-Disabler"><b>WiFi&nbsp;Disabler</b></a> · schaltet WLAN am Android-Handy automatisch aus, sobald ein gewähltes Netz verbunden ist · <i>Wi-Fi&nbsp;auto&nbsp;off</i> · <a href="https://github.com/Hiarni/WiFi-Disabler/releases/latest">⬇&nbsp;Download</a><br>
+<a href="https://github.com/Hiarni/FACommands"><b>FACommands</b></a> · Spaß- und Admin-Befehle für Terraria-Server mit TShock · <i>TShock&nbsp;plugin</i> · <a href="https://github.com/Hiarni/FACommands/releases/latest">⬇&nbsp;Download</a><br>
+<br>
 alle kostenlos, ohne Werbung und ohne Konto · <i>all free, no ads, no account</i></sub></p>
 
 <p align="center"><a href="https://hiarni.com"><img src="assets/website.svg" height="46" alt="Website hiarni.com"></a></p>
