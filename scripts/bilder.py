@@ -667,22 +667,63 @@ def banner(data, repo, shots, p):
 
 
 # Weitere Apps unter den Karten als Kacheln (Icon, Name, Kurztext), je Kachel ein eigenes Bild mit eigenem Link.
-# Icons liegen als shots/k-<Repo>.png im Repo (bauen_d.shots() legt sie aus Gimbo-Icons\ohne-G an).
-KACHELN = [  # Reihenfolge wie auf der Seite; Kurztext passt in eine Zeile der Kachel
-    ("Gimbo-Locker", "Gimbo Locker", "BitLocker mit einem Klick"),
-    ("Gimbo-Audioman", "Gimbo Audioman", "Räumt Musiksammlungen auf"),
-    ("Gimbo-Covery", "Gimbo Covery", "Holt gelöschte Dateien zurück"),
-    ("Gimbo-Air", "Gimbo Air", "PC und Handy im WLAN abgleichen"),
-    ("Gimbo-Gallery", "Gimbo Gallery", "Galerie mit Editor, alles lokal"),
-    ("Gimbo-Auth", "Gimbo Auth", "Zwei-Faktor-Codes, offline"),
-    ("Gimbo-Home", "Gimbo Home", "Schlanker Startbildschirm"),
-    ("Gimbo-Calendar", "Gimbo Calendar", "Kalender, Aufgaben, Notizen"),
-    ("GUI-for-IPBan", "GUI für IPBan", "Oberfläche für IPBan"),
-    ("Rainmeter-Sonder", "Sonder für Rainmeter", "Wetter-Skins für Rainmeter"),
-    ("WiFi-Disabler", "WiFi Disabler", "WLAN automatisch aus"),
-    ("FACommands", "FACommands", "Befehle für Terraria-Server"),
-    ("GMod-Server-Sounds", "ServerSounds für GMod", "Sounds für alle Spieler"),
-]
+# Welche Apps und mit welchem Text: apps.json neben diesem Skript (im Repo scripts/apps.json). Die schreibt bauen_d.py aus
+# der App-Liste der Website (Gimbo-Web/src/apps.json, privat, an die kommt die Action nicht heran). Icons liegen als
+# shots/k-<Repo>.png im Repo. Ein öffentliches Repo, das dort noch fehlt, bekommt seine Kachel von selbst: Text aus der
+# Repo-Beschreibung, Icon aus docs/icon.png des Repos (sonst die Anfangsbuchstaben).
+APPS_DATEI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "apps.json")
+
+
+def profil_apps():
+    """Einträge {repo, name, kurz, alt} in der Reihenfolge der Website (Familie zuerst, dann „Außerdem“)."""
+    try:
+        return json.load(open(APPS_DATEI, encoding="utf-8"))
+    except FileNotFoundError:
+        return []
+
+
+def kuerzen(text, platz=196, size=12.5):
+    """Kurztext für eine Kachelzeile: der erste Satzteil (bis Komma, Doppelpunkt oder Punkt), wenn er nicht zu knapp ist,
+    sonst der ganze Text; passt er nicht, an der letzten Wortgrenze mit „…“."""
+    text = text.strip().rstrip(".")
+    for z in (" – ", ": ", ", ", ". ", " ("):
+        teil = text.split(z)[0].strip()
+        if teil != text and len(teil) >= 14 and text_w(teil, size) <= platz:
+            return teil
+    if text_w(text, size) <= platz:
+        return text
+    w = text.split()
+    while len(w) > 1 and text_w(" ".join(w) + " …", size) > platz:
+        w.pop()
+    return " ".join(w) + " …"
+
+
+def neue_eintraege(data, shots, bekannt):
+    """Öffentliche Repos ohne Eintrag in apps.json: Kachel aus der Beschreibung (deutscher Teil) und dem Repo-Icon."""
+    neu = []
+    for r in others(data):
+        if r["name"] in bekannt:
+            continue
+        desc = (r.get("description") or "").strip()
+        de, en = desc, ""
+        if " · 🇬🇧" in desc:
+            de, en = desc.split(" · 🇬🇧", 1)
+        de, en = de.replace("🇩🇪", "").strip(), en.strip()
+        name = r["name"].replace("-", " ")
+        icon = os.path.join(shots, "k-" + r["name"] + ".png")
+        if not os.path.exists(icon):  # einmal holen, danach liegt es im Repo
+            url = f"https://raw.githubusercontent.com/Hiarni/{r['name']}/{r.get('default_branch') or 'main'}/docs/icon.png"
+            try:
+                png = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "hiarni-profile"}), timeout=30).read()
+                if png[:8] == b"\x89PNG\r\n\x1a\n":
+                    open(icon, "wb").write(png)
+            except Exception:
+                pass
+        neu.append({"repo": r["name"], "name": name, "kurz": kuerzen(de) if de else "",
+                    "alt": f"{name} – {de}" + (f" · {en}" if en else "")})
+    return neu
+
+
 KW, KH = 272, 60  # Kachelgröße: feste Breite, drei nebeneinander auf breiter Spalte, sonst zwei oder eine je Reihe
 
 
@@ -706,23 +747,48 @@ def einzeln(data, shots, target):
 
 
 def kacheln(data, shots, target):
-    """Kacheln der weiteren Apps (karten/k-<Repo>.svg) im Stil der Knöpfe darunter."""
+    """Kacheln der weiteren Apps (karten/k-<Repo>.svg) im Stil der Knöpfe darunter. Gibt die Einträge in Reihenfolge zurück."""
     out = os.path.join(target, "karten")
     os.makedirs(out, exist_ok=True)
-    fertig = []
-    for repo, name, kurz in KACHELN:
-        icon = os.path.join(shots, "k-" + repo + ".png")
-        if not sichtbar(data, repo) or not os.path.exists(icon):
-            continue
-        s = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {KW} {KH}" width="{KW}" height="{KH}" font-family="{STACK}" role="img" aria-label="{esc(name)}: {esc(kurz)}">
+    liste = [a for a in profil_apps() if a["repo"] not in KARTEN and sichtbar(data, a["repo"])]
+    liste += neue_eintraege(data, shots, {a["repo"] for a in profil_apps()} | set(KARTEN))
+    for a in liste:
+        icon = os.path.join(shots, "k-" + a["repo"] + ".png")
+        if os.path.exists(icon):
+            bild = f'<image x="12" y="{(KH - 40) // 2}" width="40" height="40" href="{b64file(icon, 'image/png')}"/>'
+        else:  # ohne Icon: Anfangsbuchstaben wie auf der Website
+            kurz = "".join(w[0] for w in a["name"].split()[:2]).upper()
+            bild = (f'<rect x="12" y="{(KH - 40) // 2}" width="40" height="40" rx="10" fill="{BG2}" stroke="{BD}"/>'
+                    f'<text x="32" y="{KH // 2 + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="{MUT}">{esc(kurz)}</text>')
+        s = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {KW} {KH}" width="{KW}" height="{KH}" font-family="{STACK}" role="img" aria-label="{esc(a['name'])}: {esc(a['kurz'])}">
   <rect x="1" y="1" width="{KW - 2}" height="{KH - 2}" rx="14" fill="{BG}" stroke="{BD}" stroke-width="1.5"/>
-  <image x="12" y="{(KH - 40) // 2}" width="40" height="40" href="{b64file(icon, 'image/png')}"/>
-  <text x="64" y="{KH // 2 - 3}" font-size="15.5" font-weight="600" fill="{FG}">{esc(name)}</text>
-  <text x="64" y="{KH // 2 + 16}" font-size="12.5" fill="{MUT}">{esc(kurz)}</text>
+  {bild}
+  <text x="64" y="{KH // 2 - 3}" font-size="15.5" font-weight="600" fill="{FG}">{esc(a['name'])}</text>
+  <text x="64" y="{KH // 2 + 16}" font-size="12.5" fill="{MUT}">{esc(a['kurz'])}</text>
 </svg>"""
-        open(os.path.join(out, "k-" + repo + ".svg"), "w", encoding="utf-8").write(s)
-        fertig.append(repo)
-    return fertig
+        open(os.path.join(out, "k-" + a["repo"] + ".svg"), "w", encoding="utf-8").write(s)
+    return liste
+
+
+def kacheln_md(liste, prefix):
+    """README-Block der Kacheln (zwischen <!-- kacheln --> und <!-- /kacheln -->, den die Action bei neuen Repos neu schreibt)."""
+    zeilen = [f'<a href="{U}{a["repo"]}"><img src="{prefix}karten/k-{a["repo"]}.svg" width="{KW}" alt="{esc(a["alt"]).replace(chr(34), "&quot;")}"></a>'
+              for a in liste]
+    return "<!-- kacheln -->\n" + "\n".join(zeilen) + "\n<!-- /kacheln -->"
+
+
+def readme_kacheln(readme, liste, prefix="assets/"):
+    """Ersetzt im README den Kachel-Block; gibt True zurück, wenn sich etwas geändert hat."""
+    if not os.path.exists(readme):
+        return False
+    alt = open(readme, encoding="utf-8").read()
+    a, b = alt.find("<!-- kacheln -->"), alt.find("<!-- /kacheln -->")
+    if a < 0 or b < 0:
+        return False
+    neu = alt[:a] + kacheln_md(liste, prefix) + alt[b + len("<!-- /kacheln -->"):]
+    if neu != alt:
+        open(readme, "w", encoding="utf-8", newline="\n").write(neu)
+    return neu != alt
 
 
 def entdecken(data, out):
@@ -807,7 +873,7 @@ def build(target, cache=None):
     entdecken(data, os.path.join(target, "entdecken.svg"))
     shots = os.path.join(target, "shots")  # Screenshots und Icons für die Karten
     einzeln(data, shots, target)  # Karten einzeln, jede mit eigenem Link (ersetzt das frühere Sammelbild fokus.svg)
-    kacheln(data, shots, target)
+    data["kacheln"] = kacheln(data, shots, target)
     gimbo_mann.bild(os.path.join(target, "gimbo.svg"))
     gimbo_mann.bild(os.path.join(target, "gimbo-handy.svg"), handy=True)
     return data
@@ -817,3 +883,6 @@ if __name__ == "__main__":
     ziel = sys.argv[1] if len(sys.argv) > 1 else "assets"
     d = build(ziel)
     print("Bilder:", len(others(d)), "weitere Repos,", len(d["releases"]), "Releases ->", ziel)
+    # Kachel-Block im README (Action: README.md liegt neben dem Zielordner), damit neue Repos von selbst erscheinen
+    if readme_kacheln(os.path.join(os.path.dirname(os.path.abspath(ziel)), "README.md"), d["kacheln"]):
+        print("README: Kacheln aktualisiert")

@@ -1,0 +1,142 @@
+[
+ {
+  "repo": "Gimbo-Defragger",
+  "name": "Gimbo Defragger",
+  "familie": true,
+  "kurz": "Defragmentiert Laufwerke",
+  "alt": "Gimbo Defragger – Defragmentiert Laufwerke, gemacht für HDDs, schonend für SSDs · Defragments drives, made for HDDs, gentle on SSDs"
+ },
+ {
+  "repo": "Gimbo-Converter",
+  "name": "Gimbo Converter",
+  "familie": true,
+  "kurz": "Macht Film- und …",
+  "alt": "Gimbo Converter – Macht Film- und Serienbibliotheken kleiner, ohne sichtbaren Qualitätsverlust · Shrinks movie and TV libraries without visible quality loss"
+ },
+ {
+  "repo": "Gimbo-Bench",
+  "name": "Gimbo Bench",
+  "familie": true,
+  "kurz": "Misst, vergleicht und prüft …",
+  "alt": "Gimbo Bench – Misst, vergleicht und prüft deinen PC auf Stabilität · Measures, compares and stress-tests your PC"
+ },
+ {
+  "repo": "Gimbo-Stats",
+  "name": "Gimbo Stats",
+  "familie": true,
+  "kurz": "CPU, GPU, Speicher, Netz und …",
+  "alt": "Gimbo Stats – CPU, GPU, Speicher, Netz und Temperaturen in der Taskleiste · CPU, GPU, memory, network and temperatures in your taskbar"
+ },
+ {
+  "repo": "Gimbo-Backup",
+  "name": "Gimbo Backup",
+  "familie": true,
+  "kurz": "Sichert Windows und deine …",
+  "alt": "Gimbo Backup – Sichert Windows und deine Ordner in einem Programm · Backs up Windows and your folders in one program"
+ },
+ {
+  "repo": "Gimbo-Covery",
+  "name": "Gimbo Covery",
+  "familie": true,
+  "kurz": "Holt gelöschte Dateien zurück",
+  "alt": "Gimbo Covery – Holt gelöschte Dateien zurück: von Festplatten, USB-Sticks, Speicherkarten und Android-Handys · Brings back deleted files: from hard disks, USB sticks, memory cards and Android phones"
+ },
+ {
+  "repo": "Gimbo-Wall",
+  "name": "Gimbo Wall",
+  "familie": true,
+  "kurz": "Firewall, die fragt, bevor ein …",
+  "alt": "Gimbo Wall – Firewall, die fragt, bevor ein Programm ins Internet geht · A firewall that asks before an app goes online"
+ },
+ {
+  "repo": "Gimbo-Locker",
+  "name": "Gimbo Locker",
+  "familie": true,
+  "kurz": "BitLocker mit einem Klick",
+  "alt": "Gimbo Locker – Sperrt BitLocker-Laufwerke mit einem Klick · Locks BitLocker drives with one click"
+ },
+ {
+  "repo": "Gimbo-Audioman",
+  "name": "Gimbo Audioman",
+  "familie": true,
+  "kurz": "Räumt Musiksammlungen auf",
+  "alt": "Gimbo Audioman – Räumt Musiksammlungen auf: Tags, Cover, Namen und Formate · Tidies up music collections: tags, covers, names and formats"
+ },
+ {
+  "repo": "Gimbo-Air",
+  "name": "Gimbo Air",
+  "familie": true,
+  "kurz": "PC und Handy im WLAN abgleichen",
+  "alt": "Gimbo Air – Ein Ordner am PC und am Handy, immer gleich, nur im eigenen WLAN · One folder on PC and phone, always in sync, only on your own Wi-Fi"
+ },
+ {
+  "repo": "Gimbo-Calendar",
+  "name": "Gimbo Calendar",
+  "familie": true,
+  "kurz": "Kalender, Aufgaben, Notizen",
+  "alt": "Gimbo Calendar – Termine, Schichten, Aufgaben und Notizen an einem Ort, alles lokal · Events, shifts, tasks and notes in one place, all local"
+ },
+ {
+  "repo": "Gimbo-Gallery",
+  "name": "Gimbo Gallery",
+  "familie": true,
+  "kurz": "Galerie mit Editor, alles lokal",
+  "alt": "Gimbo Gallery – Foto- und Videogalerie mit Editor, ohne Cloud · Photo and video gallery with an editor, no cloud"
+ },
+ {
+  "repo": "Gimbo-Launcher",
+  "name": "Gimbo Launcher",
+  "familie": true,
+  "kurz": "Ruhige Startseite mit Uhr",
+  "alt": "Gimbo Launcher – Ruhige Startseite mit Uhr, Wetter und deinen Apps als Kacheln · A calm home screen with clock, weather and your apps as tiles"
+ },
+ {
+  "repo": "Gimbo-Auth",
+  "name": "Gimbo Auth",
+  "familie": true,
+  "kurz": "Zwei-Faktor-Codes, offline",
+  "alt": "Gimbo Auth – Zwei-Faktor-Codes für Android, verschlüsselt und offline · Two-factor codes for Android, encrypted and offline"
+ },
+ {
+  "repo": "Gimbo-Home",
+  "name": "Gimbo Home",
+  "familie": true,
+  "kurz": "Schlanker Startbildschirm",
+  "alt": "Gimbo Home – Schlanker Startbildschirm für Android, schnell und sparsam · A lean home screen for Android, fast and frugal"
+ },
+ {
+  "repo": "WiFi-Disabler",
+  "name": "WiFi Disabler",
+  "familie": false,
+  "kurz": "WLAN automatisch aus",
+  "alt": "WiFi Disabler – Schaltet WLAN aus, sobald ein gewähltes Netz verbunden ist · Turns Wi-Fi off as soon as a chosen network connects"
+ },
+ {
+  "repo": "Rainmeter-Sonder",
+  "name": "Sonder für Rainmeter",
+  "familie": false,
+  "kurz": "Wetter-Skins für Rainmeter",
+  "alt": "Sonder für Rainmeter – Schlichte Desktop-Skins für Uhr, Wetter, Kalender, System und Weltkarte · Clean desktop skins for clock, weather, calendar, system and world map"
+ },
+ {
+  "repo": "FACommands",
+  "name": "FACommands",
+  "familie": false,
+  "kurz": "Befehle für Terraria-Server",
+  "alt": "FACommands – Spaß- und Admin-Befehle für Terraria-Server mit TShock · Fun and admin commands for Terraria servers running TShock"
+ },
+ {
+  "repo": "GMod-Server-Sounds",
+  "name": "ServerSounds für GMod",
+  "familie": false,
+  "kurz": "Sounds für alle Spieler",
+  "alt": "ServerSounds für GMod – Spielt Sounddateien vom GMod-Server für alle Spieler gleichzeitig · Plays sound files from a GMod server for all players at once"
+ },
+ {
+  "repo": "GUI-for-IPBan",
+  "name": "GUI für IPBan",
+  "familie": false,
+  "kurz": "Oberfläche für IPBan",
+  "alt": "GUI für IPBan – Oberfläche für IPBan unter Windows, ohne XML von Hand · A Windows front end for IPBan, no hand-edited XML"
+ }
+]
