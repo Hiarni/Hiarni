@@ -523,6 +523,8 @@ ABSCHNITTE = {
     "fokus": ("01", "Im Fokus", "Featured", "Die Apps, an denen gerade am meisten passiert.", "The apps getting the most love right now."),
     "weitere": ("02", "Alle weiteren Apps", "More apps", "Jede macht eine Sache, und die ordentlich. Alle kostenlos, ohne Werbung und Konto.",
                 "Each does one thing, and does it well. All free, no ads, no account."),
+    "mehr": ("03", "Mehr von mir", "More from me", "Alles auf einen Blick, jedes Projekt auf GitHub und ein Kaffee, wenn dir was gefällt.",
+             "Everything at a glance, every project on GitHub, and a coffee if you like something."),
 }
 
 

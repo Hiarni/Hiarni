@@ -42,6 +42,11 @@
 <!-- /kacheln -->
 </p>
 
+<picture>
+  <source media="(max-width: 700px)" srcset="assets/abschnitt-mehr-handy.svg">
+  <img src="assets/abschnitt-mehr.svg" width="100%" alt="03 Mehr von mir · More from me">
+</picture>
+
 <p align="center"><a href="https://hiarni.com"><img src="assets/website.svg" width="32%" alt="Website hiarni.com"></a>
 <a href="https://github.com/Hiarni?tab=repositories"><img src="assets/entdecken.svg" width="32%" alt="Alle Projekte von Hiarni ansehen · All projects and repositories"></a>
 <a href="https://paypal.me/Hiarnix"><img src="assets/spenden.svg" width="32%" alt="Hiarni unterstützen · Support (PayPal)"></a></p>
