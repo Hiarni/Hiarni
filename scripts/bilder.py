@@ -28,9 +28,27 @@ THEMEN = {
                    ink="#f2ece3", inktext="#1a1612", schatten="#000000", so=".35",
                    plat={"Windows": "#8ab4ff", "Android": "#4ade80", "Fire TV": "#fbbf24", "Android TV": "#4ade80"}),
 }
-# Terminal und Bühne bleiben in beiden Fassungen dunkel (wie auf der Website)
-TBG, TBAR, TFG, TMUT, TMUT2, TGRUEN, TNEU = "#16141f", "#1d1a28", "#f2f3f7", "#aeb3c5", "#8b90a5", "#4ade80", "#fbbf24"
-GV, GT = "#b69cff", "#5eead4"  # Gimbo-Mann: Körper hellviolett, Augen türkis
+# Bühne bleibt in beiden Fassungen dunkel (wie auf der Website)
+# Terminal: „dunkel“ = wie auf der Website immer dunkel; „sand“ = folgt hell/dunkel (hell: Sandpapier, dunkel: warme Nacht)
+TERMINAL_STIL = "sand"  # User-Wahl 2026-12-21
+TERM = {
+    "dunkel": dict(bg="#16141f", bar="#1d1a28", fg="#f2f3f7", mut="#aeb3c5", mut2="#8b90a5", gruen="#4ade80", neu="#fbbf24",
+                   gv="#b69cff", gt="#5eead4", hi="#ffffff", rand="#ffffff", ro=".07", plat="dunkel"),
+    "sand-hell": dict(bg="#f7f2ea", bar="#ebe3d6", fg="#221e1a", mut="#524b43", mut2="#857b70", gruen="#276b40", neu="#a5520c",
+                      gv="#5b3fd6", gt="#1d655e", hi="#221e1a", rand="#46341e", ro=".16", plat="hell"),
+    "sand-dunkel": dict(bg="#211c17", bar="#2b241d", fg="#f2ece3", mut="#c4bbb0", mut2="#968c80", gruen="#4ade80", neu="#fbbf24",
+                        gv="#b69cff", gt="#5eead4", hi="#ffffff", rand="#fff0dc", ro=".12", plat="dunkel"),
+}
+
+
+def setze_terminal(name):
+    """Terminalfarben für den nächsten Bau setzen (die Skript-Funktionen lesen sie beim Aufruf)."""
+    global TBG, TBAR, TFG, TMUT, TMUT2, TGRUEN, TNEU, GV, GT, THI, TRAND, TRO, PROMPT, PLAT_T
+    f = TERM[name]
+    TBG, TBAR, TFG, TMUT, TMUT2, TGRUEN, TNEU = f["bg"], f["bar"], f["fg"], f["mut"], f["mut2"], f["gruen"], f["neu"]
+    GV, GT, THI, TRAND, TRO = f["gv"], f["gt"], f["hi"], f["rand"], f["ro"]
+    PROMPT = [("hiarni@austria", TGRUEN), (":~$ ", TMUT2)]
+    PLAT_T = THEMEN[f["plat"]]["plat"]
 
 FEATURED = ["Gimbo-Bench", "Gimbo-Defragger", "Gimbo-Converter", "Gimbo-Stats", "Gimbo-Launcher", "Gimbo-Backup", "Gimbo-Wall"]  # Karten "Im Fokus"
 NUMMER1 = "Gimbo-Bench"  # steht ganz oben im Fokus als breite Karte über den anderen
@@ -300,52 +318,30 @@ KARTEN = {
 
 # ---------- Terminal mit Tipp-Effekt (dunkel, für beide Fassungen gleich) ----------
 def hallo(handy=False):
-    """Letzter Befehl im Terminal: der Gimbo-Mann meldet sich, nachts schläft er (er steht gleich darunter)."""
+    """Letzter Befehl im Terminal: der Gimbo-Mann meldet sich, nachts schläft er (er sitzt oben auf dem Terminal)."""
     if gimbo_mann.laune()[2] == "schlaf":
         if handy:
             return ("gimbo --hallo", [[("  [-_-] zzz ", GV, 700), ("Pssst, i schlaf …", TFG)],
-                                       [("            gleich da drunter.", TMUT)]])
-        return ("gimbo --hallo", [[("  [-_-] zzz  ", GV, 700), ("Pssst … da Gimbo-Mann schlaft grad, gleich da drunter.", TFG)],
-                                   [("             Shh … the Gimbo Man is asleep, right below.", TMUT)]])
+                                       [("            da obendrauf.", TMUT)]])
+        return ("gimbo --hallo", [[("  [-_-] zzz  ", GV, 700), ("Pssst … da Gimbo-Mann schlaft grad, da obendrauf.", TFG)],
+                                   [("             Shh … the Gimbo Man is asleep, right on top.", TMUT)]])
     if handy:
-        return ("gimbo --hallo", [[("  [°_°]/ ", GV, 700), ("Servus! I bin gleich", TFG)],
-                                   [("         da drunter.", TFG)]])
-    return ("gimbo --hallo", [[("  [°_°]/  ", GV, 700), ("Servus! I bin da Gimbo-Mann, gleich da drunter.", TFG)],
-                               [("          Hi! I'm the Gimbo Man, right below.", TMUT)]])
+        return ("gimbo --hallo", [[("  [°_°]/ ", GV, 700), ("Servus! I sitz da", TFG)],
+                                   [("         obendrauf.", TFG)]])
+    return ("gimbo --hallo", [[("  [°_°]/  ", GV, 700), ("Servus! I bin da Gimbo-Mann, i sitz da obendrauf.", TFG)],
+                               [("          Hi! I'm the Gimbo Man, sitting right on top.", TMUT)]])
 
 
-PROMPT = [("hiarni@austria", TGRUEN), (":~$ ", TMUT2)]
-PLAT_T = THEMEN["dunkel"]["plat"]
-
-
-def fokus_zeilen(data, shots, handy):
-    zeilen = []
-    for r in FEATURED:
-        if not sichtbar(data, r) or not os.path.exists(os.path.join(shots, KARTEN[r]["key"] + ".jpg")):
-            continue
-        k = KARTEN[r]
-        ic = os.path.join(shots, k["key"] + "-mini.png")
-        z = [("@icon", ic)] if os.path.exists(ic) else []
-        if handy:
-            z += [(k["name"].ljust(17), TFG, 700), (k["plat"].lower().ljust(9), PLAT_T[k["plat"]]), (version(data, r), TMUT2)]
-        else:
-            z += [(k["name"].ljust(18), TFG, 700), (k["plat"].lower().ljust(10), PLAT_T[k["plat"]]),
-                  (version(data, r).ljust(9), TMUT2), (k["de"], TMUT)]
-        zeilen.append(z)
-    return zeilen
+setze_terminal("dunkel")
 
 
 def script_wide(data, shots):
-    rest = others(data)
     news = [[("  " + de_date(v["date"]) + "   ", TMUT), (k.ljust(18), TFG), (v["tag"].ljust(10), TMUT)]
             + ([("vorab · pre-release", TMUT2)] if v["pre"] else []) for k, v in newest(data)]
     return [
         ("whoami", [
-            [("↳ ", TMUT), ("Hiarni", "#ffffff", 700), (" · baut kleine Apps, die einfach funktionieren", TFG)],
+            [("↳ ", TMUT), ("Hiarni", THI, 700), (" · baut kleine Apps, die einfach funktionieren", TFG)],
             [("  ohne Werbung · ohne Konto · ohne Datensammeln · quelloffen und kostenlos", TMUT)],
-        ]),
-        ("gimbo --fokus", fokus_zeilen(data, shots, False) + [
-            [(f"  + {len(rest)} weitere   ", TMUT), (short_list(rest, 62), TMUT2)],
         ]),
         ("cat neu.md", [[("  ## zuletzt veröffentlicht · latest releases", GT)]] + news),
         ("cat stack.txt", stack_lines(data, 92)),
@@ -354,15 +350,13 @@ def script_wide(data, shots):
 
 
 def script_phone(data, shots):
-    rest = others(data)
     news = [[("  " + de_date(v["date"])[:6] + "  ", TMUT), (label(k).ljust(14), TFG), (v["tag"], TMUT)] for k, v in newest(data)]
     return [
         ("whoami", [
-            [("↳ ", TMUT), ("Hiarni", "#ffffff", 700), (" · baut kleine Apps,", TFG)],
+            [("↳ ", TMUT), ("Hiarni", THI, 700), (" · baut kleine Apps,", TFG)],
             [("  die einfach funktionieren", TFG)],
             [("  ohne Werbung · ohne Konto · kostenlos", TMUT)],
         ]),
-        ("gimbo --fokus", fokus_zeilen(data, shots, True) + [[(f"  + {len(rest)} weitere", TMUT)]]),
         ("cat neu.md", news),
         hallo(handy=True),
     ]
@@ -412,7 +406,7 @@ def familien_farben():
     return [a["col"] for a in profil_apps() if a.get("familie") and a.get("col")]
 
 
-def terminal(script, out, W, fs, lh, title, status_left):
+def terminal(script, out, W, fs, lh, title, status_left, thema=None):
     rnd = random.Random(4)
     lx = 22 if W < 700 else 26
     bar = 40
@@ -461,43 +455,35 @@ def terminal(script, out, W, fs, lh, title, status_left):
     streifen = "".join(f'<rect x="{W - 22 - (len(farben) - i) * 11 + 3}" y="{bar / 2 - 4}" width="8" height="8" rx="2" fill="{c}"/>'
                        for i, c in enumerate(farben))
     punkte = "".join(f'<circle cx="{22 + i * 20}" cy="{bar / 2}" r="6" fill="{c}"/>' for i, c in enumerate(("#ff5f57", "#febc2e", "#28c840")))
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Hiarni – Terminal">
+    oben, mann, gruss = gimbo_oben(thema or THEMEN["hell"], W)
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H + oben}" width="{W}" height="{H + oben}" role="img" aria-label="Hiarni – Terminal. Obendrauf sitzt der Gimbo-Mann und sagt: {esc(gruss)}">
   <defs>{schriften("m")}<clipPath id="c"><rect width="{W}" height="{H}" rx="16"/></clipPath></defs>
+  <g transform="translate(0 {oben})">
   <g clip-path="url(#c)">
     <rect width="{W}" height="{H}" fill="{TBG}"/>
-    <rect width="{W}" height="{bar}" fill="{TBAR}"/><line x1="0" y1="{bar}" x2="{W}" y2="{bar}" stroke="#fff" stroke-opacity=".06"/>
+    <rect width="{W}" height="{bar}" fill="{TBAR}"/><line x1="0" y1="{bar}" x2="{W}" y2="{bar}" stroke="{TRAND}" stroke-opacity="{TRO}"/>
     {punkte}
     <text x="{W / 2:.0f}" y="{bar / 2 + 4.5}" text-anchor="middle" font-family="{MONO}" font-size="13" fill="{TMUT2}">{esc(title)}</text>
     {streifen}
   </g>
-  <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16" fill="none" stroke="#fff" stroke-opacity=".07"/>
+  <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16" fill="none" stroke="{TRAND}" stroke-opacity="{TRO}"/>
   <g font-family="{MONO}" font-size="{fs}" xml:space="preserve" style="white-space:pre">
     {chr(10).join("    " + l for l in lines).strip()}
   </g>
-  <line x1="0" y1="{sy}" x2="{W}" y2="{sy}" stroke="#fff" stroke-opacity=".06"/>
+  <line x1="0" y1="{sy}" x2="{W}" y2="{sy}" stroke="{TRAND}" stroke-opacity="{TRO}"/>
   <g font-family="{MONO}" font-size="{11.5 if W > 700 else 12}" fill="{TMUT2}">
     <text x="{lx}" y="{sy + 17}">{status_left}</text>
     <text x="{W - 22}" y="{sy + 17}" text-anchor="end"><tspan fill="{GT}">●</tspan> Deutsch · English</text>
   </g>
   {signatur(W, sy)}
+  </g>
+  {mann}
 </svg>'''
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     open(out, "w", encoding="utf-8").write(svg)
 
 
-# ---------- Kopf: Begrüßung wie auf hiarni.com, rechts der Gimbo-Mann mit Sprechblase ----------
-def raster(t, W, H, rx):
-    """Sandfläche mit dem feinen Raster der Website, das nach unten ausläuft."""
-    return (f'<pattern id="ra" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" '
-            f'stroke="{t["line"]}" stroke-opacity="{float(t["l1"]) * 1.4:.2f}"/></pattern>'
-            f'<linearGradient id="raf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/>'
-            f'<stop offset=".9" stop-color="#fff" stop-opacity="0"/></linearGradient>'
-            f'<mask id="ram"><rect width="{W}" height="{H}" fill="url(#raf)"/></mask>'
-            f'<clipPath id="rac"><rect width="{W}" height="{H}" rx="{rx}"/></clipPath>',
-            f'<g clip-path="url(#rac)"><rect width="{W}" height="{H}" fill="{t["bg"]}"/>'
-            f'<rect width="{W}" height="{H}" fill="url(#ra)" mask="url(#ram)"/></g>'
-            f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="{rx}" fill="none" stroke="{t["line"]}" stroke-opacity="{t["l2"]}"/>')
-
-
+# ---------- Gimbo-Mann auf dem Terminal (wie auf hiarni.com): sitzt rechts auf der Oberkante, Sprechblase daneben ----------
 def blase(t, bx, by, bw, bh, fs, spitze, gruss_de, gruss_en, sprueche):
     """Sprechblase wie auf der Website (Karte, Mono-Schrift, Gruß fett in Violett), vier Sprüche wechseln alle 5 s."""
     T = 4 * 5.0
@@ -514,39 +500,22 @@ def blase(t, bx, by, bw, bh, fs, spitze, gruss_de, gruss_en, sprueche):
     return "".join(out)
 
 
-def kopf(t, data, out, handy=False):
+def gimbo_oben(t, W):
+    """(Höhe über dem Terminal, SVG-Teil, Gruß). Die Sprechblase folgt hell/dunkel, Figur und Terminal bleiben gleich."""
     gruss_de, gruss_en, art, _ = gimbo_mann.laune()
     rnd = random.Random(gimbo_mann.wien().toordinal())  # jeden Tag andere Sprüche
     sprueche = rnd.sample(gimbo_mann.SPRUECHE, 4)
-    n = len(profil_apps()) or len(data["repos"])
-    PX = gimbo_mann.PX
-    if handy:
-        W, H = 600, 560
-        fig_x, fig_y = W - 18 * PX - 26, H - 20 * PX - 34
-        bx, by, bw, bh, fs = 26, 362, 418, 118, 14
-        spitze = f"M{bx + bw - 1} {by + bh - 40} L{bx + bw + 16} {by + bh - 22} L{bx + bw - 1} {by + bh - 18}"
-        h1 = [("Kleine Apps,", t["text"], 128), ("die einfach", t["grau"], 176), ("funktionieren.", t["grau"], 224)]
-        lead = [f"{n} kostenlose Apps für Windows,", "Android und Fire TV. Quelloffen, ohne", "Werbung, Konto und Datensammeln."]
-        ly, hs = 268, 44
-    else:
-        W, H = 1000, 330
-        fig_x, fig_y = W - 18 * PX - 44, H - 20 * PX - 24
-        bx, by, bw, bh, fs = 548, 32, 414, 114, 13.5
-        spitze = f"M{bx + bw - 70} {by + bh - 1} L{bx + bw - 44} {by + bh + 18} L{bx + bw - 44} {by + bh - 1}"
-        h1 = [("Kleine Apps,", t["text"], 130), ("die einfach funktionieren.", t["grau"], 184)]
-        lead = [f"{n} kostenlose Apps für Windows, Android und Fire TV.", "Quelloffen, ohne Werbung, Konto und Datensammeln."]
-        ly, hs = 228, 46
-    defs, grund = raster(t, W, H, 22)
-    texte = (f'<circle cx="49" cy="{58 if handy else 62}" r="4.5" fill="{t["green"]}"/>'
-             f'<text x="62" y="{63 if handy else 67}" font-family="{MONO}" font-size="{15 if handy else 14}" fill="{t["green"]}">Hiarni · Österreich · Austria</text>'
-             + "".join(f'<text x="42" y="{y}" font-size="{hs}" font-weight="700" letter-spacing="{-hs * .04:.1f}" fill="{c}">{esc(s)}</text>' for s, c, y in h1)
-             + "".join(f'<text x="44" y="{ly + i * 25}" font-size="{18 if handy else 17}" fill="{t["muted"]}">{esc(s)}</text>' for i, s in enumerate(lead))
-             + f'<text x="44" y="{ly + len(lead) * 25 + 8}" font-size="{15 if handy else 14}" font-style="italic" fill="{t["faint"]}">Free open-source apps · no ads, no account, no tracking</text>')
-    schatten = f'<ellipse cx="{fig_x + 9 * PX}" cy="{fig_y + 20 * PX + 3}" rx="60" ry="7" fill="{t["schatten"]}" fill-opacity="{float(t["so"]) * 1.6:.2f}"/>'
-    inhalt = (grund + texte + blase(t, bx, by, bw, bh, fs, spitze, gruss_de, gruss_en, sprueche) + schatten
-              + gimbo_mann.figur(fig_x, fig_y, art))
-    svg_datei(out, W, H, f"Hiarni – Kleine Apps, die einfach funktionieren. Der Gimbo-Mann sagt: {gruss_de}", inhalt,
-              schriften("r", "b", "m") + defs)
+    z = .7  # Figur verkleinert (18 × 20 Pixel zu je 8 → 101 × 112)
+    fw, fh = 18 * gimbo_mann.PX * z, 20 * gimbo_mann.PX * z
+    oben = 118
+    fx, fy = W - 34 - fw, oben - fh + 14  # Füße stehen ein Stück auf dem Terminal
+    fs = 13.5 if W > 700 else 13
+    bw, bh = (414, 98) if W > 700 else (394, 96)
+    bx, by = fx - 14 - bw, 6
+    spitze = f"M{bx + bw - 1} {by + bh - 38} L{bx + bw + 16} {by + bh - 20} L{bx + bw - 1} {by + bh - 16}"
+    teil = (blase(t, bx, by, bw, bh, fs, spitze, gruss_de, gruss_en, sprueche)
+            + f'<g transform="translate({fx:.1f} {fy:.1f}) scale({z})">{gimbo_mann.figur(0, 0, art)}</g>')
+    return oben, teil, gruss_de
 
 
 # ---------- Abschnittsköpfe: Nummer, Überschrift, Satz (wie die Abschnitte der Website) ----------
@@ -845,17 +814,16 @@ def build(target, cache=None):
     os.makedirs(target, exist_ok=True)
     data = load(cache)
     shots = os.path.join(target, "shots")  # Screenshots und Icons für Karten und Terminal
-    terminal(script_wide(data, shots), os.path.join(target, "terminal.svg"), 1000, 15.5, 26,
-             "hiarni@austria: ~/gimbo", "UTF-8   pwsh   Österreich · Austria")
-    terminal(script_phone(data, shots), os.path.join(target, "terminal-handy.svg"), 540, 17.5, 28,
-             "~/gimbo", "Österreich")
     roh = tempfile.mkdtemp()  # je Fassung ein Ordner, danach zu einem SVG je Bild verschmolzen
     try:
         for name, t in THEMEN.items():
             ziel = os.path.join(roh, name)
             os.makedirs(ziel, exist_ok=True)
-            kopf(t, data, os.path.join(ziel, "kopf.svg"))
-            kopf(t, data, os.path.join(ziel, "kopf-handy.svg"), handy=True)
+            setze_terminal("dunkel" if TERMINAL_STIL == "dunkel" else "sand-" + name)
+            terminal(script_wide(data, shots), os.path.join(ziel, "terminal.svg"), 1000, 15.5, 26,
+                     "hiarni@austria: ~/gimbo", "UTF-8   pwsh   Österreich · Austria", t)
+            terminal(script_phone(data, shots), os.path.join(ziel, "terminal-handy.svg"), 540, 17.5, 28,
+                     "~/gimbo", "Österreich", t)
             for key in ABSCHNITTE:
                 abschnitt(t, key, os.path.join(ziel, f"abschnitt-{key}.svg"))
                 abschnitt(t, key, os.path.join(ziel, f"abschnitt-{key}-handy.svg"), handy=True)
