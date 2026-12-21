@@ -300,18 +300,18 @@ KARTEN = {
 
 # ---------- Terminal mit Tipp-Effekt (dunkel, für beide Fassungen gleich) ----------
 def hallo(handy=False):
-    """Letzter Befehl im Terminal: der Gimbo-Mann meldet sich, nachts schläft er (er steht im Kopf darüber)."""
+    """Letzter Befehl im Terminal: der Gimbo-Mann meldet sich, nachts schläft er (er steht gleich darunter)."""
     if gimbo_mann.laune()[2] == "schlaf":
         if handy:
             return ("gimbo --hallo", [[("  [-_-] zzz ", GV, 700), ("Pssst, i schlaf …", TFG)],
-                                       [("            da droben.", TMUT)]])
-        return ("gimbo --hallo", [[("  [-_-] zzz  ", GV, 700), ("Pssst … da Gimbo-Mann schlaft grad, da droben.", TFG)],
-                                   [("             Shh … the Gimbo Man is asleep, up there.", TMUT)]])
+                                       [("            gleich da drunter.", TMUT)]])
+        return ("gimbo --hallo", [[("  [-_-] zzz  ", GV, 700), ("Pssst … da Gimbo-Mann schlaft grad, gleich da drunter.", TFG)],
+                                   [("             Shh … the Gimbo Man is asleep, right below.", TMUT)]])
     if handy:
-        return ("gimbo --hallo", [[("  [°_°]/ ", GV, 700), ("Servus! I bin da", TFG)],
-                                   [("         droben, im Kopf.", TFG)]])
-    return ("gimbo --hallo", [[("  [°_°]/  ", GV, 700), ("Servus! I bin da Gimbo-Mann, da droben.", TFG)],
-                               [("          Hi! I'm the Gimbo Man, right up there.", TMUT)]])
+        return ("gimbo --hallo", [[("  [°_°]/ ", GV, 700), ("Servus! I bin gleich", TFG)],
+                                   [("         da drunter.", TFG)]])
+    return ("gimbo --hallo", [[("  [°_°]/  ", GV, 700), ("Servus! I bin da Gimbo-Mann, gleich da drunter.", TFG)],
+                               [("          Hi! I'm the Gimbo Man, right below.", TMUT)]])
 
 
 PROMPT = [("hiarni@austria", TGRUEN), (":~$ ", TMUT2)]
@@ -554,7 +554,6 @@ ABSCHNITTE = {
     "fokus": ("01", "Im Fokus", "Featured", "Die Apps, an denen gerade am meisten passiert.", "The apps getting the most love right now."),
     "weitere": ("02", "Alle weiteren Apps", "More apps", "Jede macht eine Sache, und die ordentlich. Alle kostenlos, ohne Werbung und Konto.",
                 "Each does one thing, and does it well. All free, no ads, no account."),
-    "beitraege": ("03", "Beitragsgrafik", "Contributions", "Eine Schlange frisst sich durch meine Beiträge.", "A snake eats its way through my contributions."),
 }
 
 
