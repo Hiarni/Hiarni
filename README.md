@@ -39,6 +39,7 @@
 <a href="https://github.com/Hiarni/GMod-Server-Sounds"><img src="assets/karten/k-GMod-Server-Sounds.svg" width="272" alt="ServerSounds für GMod – Spielt Sounddateien vom GMod-Server für alle Spieler gleichzeitig · Plays sound files from a GMod server for all players at once"></a>
 <a href="https://github.com/Hiarni/GUI-for-IPBan"><img src="assets/karten/k-GUI-for-IPBan.svg" width="272" alt="GUI für IPBan – Oberfläche für IPBan unter Windows, ohne XML von Hand · A Windows front end for IPBan, no hand-edited XML"></a>
 <a href="https://github.com/Hiarni/Ephyro"><img src="assets/karten/k-Ephyro.svg" width="272" alt="Ephyro – Deine Jellyfin-Mediathek auf dem Fernseher: flüssig und schnell · Your Jellyfin library on the TV: smooth and fast"></a>
+<a href="https://github.com/Hiarni/Materialmanager"><img src="assets/karten/k-Materialmanager.svg" width="272" alt="Materialmanager – Filament, Modelle und Bambu-Lab-Drucker lokal verwalten, ohne Konto: Spulenlager mit Shop-Links, Dateien mit Vorschau, Warteschlange, Drucker im LAN · Manage filament, models and Bambu Lab printers locally, no account: spool stock with shop links, file previews, print queue, LAN printers"></a>
 <!-- /kacheln -->
 </p>
 
