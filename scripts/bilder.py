@@ -1,11 +1,12 @@
-# Erzeugt die Bilder im GitHub-Profil (Hiarni/Hiarni) im Look von hiarni.com („Sand“), je einmal für helles und für
-# dunkles GitHub (Ordner hell/ und dunkel/; das README zeigt per prefers-color-scheme bzw. #gh-…-mode-only das passende).
+# Erzeugt die Bilder im GitHub-Profil (Hiarni/Hiarni) im Look von hiarni.com („Sand“). Jedes Bild trägt beide Fassungen
+# in sich: hell (Sand) und dunkel (warme Nacht) wechseln im SVG selbst per @media (prefers-color-scheme: dark), so bleibt
+# es eine Datei, die auch in einem Link funktioniert (#gh-…-mode-only blendet GitHub im Profil nicht mehr aus).
 # Kopf mit Gimbo-Mann, Terminal mit Tipp-Effekt (dunkel wie auf der Website, für beide gleich), Abschnittsköpfe, Karten
 # im Stil der Website (Bühne mit Fenster), Kacheln der weiteren Apps und Knöpfe. Nur Python-Standardbibliothek, damit
 # die GitHub Action im Profil-Repo das neu bauen kann: Versionen, „+ N weitere“ und neue Repos kommen von GitHub.
 # Quelle: profil_bilder.py im Arbeitsordner GitHub-Profil, im Profil-Repo als scripts/bilder.py (Schriften in scripts/fonts).
 # Aufruf: python bilder.py [ZIELORDNER]   (Standard: assets)
-import base64, json, os, random, sys, urllib.request
+import base64, json, os, random, re, shutil, sys, tempfile, urllib.request
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
@@ -115,6 +116,54 @@ def svg_datei(out, w, h, label, inhalt, defs=""):
     open(out, "w", encoding="utf-8").write(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="{SANS}" '
         f'role="img" aria-label="{esc(label)}">\n<defs>{defs}</defs>\n{inhalt}\n</svg>')
+
+
+_TAG = re.compile(r"<[a-zA-Z][^<>]*>")
+_ATTR = re.compile(r'([\w:-]+)="([^"]*)"')
+_FARBE = {"fill", "stroke", "stop-color", "fill-opacity", "stroke-opacity", "stop-opacity"}
+
+
+def verschmelzen(hell, dunkel):
+    """Ein SVG aus der hellen und der dunklen Fassung (gleich gebaut, nur Farben anders): Tags mit anderen Farben
+    bekommen eine Klasse, die im Dunkeln per CSS umgefärbt wird."""
+    th, td = list(_TAG.finditer(hell)), list(_TAG.finditer(dunkel))
+    if len(th) != len(td) or _TAG.sub("", hell) != _TAG.sub("", dunkel):
+        raise ValueError("Fassungen unterschiedlich gebaut")
+    regeln, out, pos = {}, [], 0
+    for mh, md in zip(th, td):
+        ah, ad = _ATTR.findall(mh.group()), _ATTR.findall(md.group())
+        if ah == ad:
+            continue
+        if [k for k, _ in ah] != [k for k, _ in ad]:
+            raise ValueError("Fassungen unterschiedlich gebaut: " + mh.group()[:80])
+        diff = tuple((k, vd) for (k, vh), (_, vd) in zip(ah, ad) if vh != vd)
+        if any(k not in _FARBE for k, _ in diff):
+            raise ValueError("Mehr als Farben verschieden: " + str(diff)[:120])
+        c = regeln.setdefault(diff, f"t{len(regeln)}")
+        tag = mh.group()
+        name = re.match(r"<[\w:-]+", tag).group()
+        out.append(hell[pos:mh.start()] + name + f' class="{c}"' + tag[len(name):])
+        pos = mh.end()
+    out.append(hell[pos:])
+    svg = "".join(out)
+    if regeln:
+        css = "@media (prefers-color-scheme: dark){" + "".join(
+            f".{c}{{{';'.join(f'{k}:{v}' for k, v in diff)}}}" for diff, c in regeln.items()) + "}"
+        svg = svg.replace("<defs>", f"<defs><style>{css}</style>", 1)
+    return svg
+
+
+def zusammenfuehren(roh, target):
+    """roh/hell/… und roh/dunkel/… zu je einem SVG in target/… verschmelzen."""
+    h0 = os.path.join(roh, "hell")
+    for wurzel, _, dateien in os.walk(h0):
+        for f in dateien:
+            rel = os.path.relpath(os.path.join(wurzel, f), h0)
+            hell = open(os.path.join(h0, rel), encoding="utf-8").read()
+            dunkel = open(os.path.join(roh, "dunkel", rel), encoding="utf-8").read()
+            ziel = os.path.join(target, rel)
+            os.makedirs(os.path.dirname(ziel), exist_ok=True)
+            open(ziel, "w", encoding="utf-8").write(verschmelzen(hell, dunkel))
 
 
 # ---------- Daten von GitHub (nur lesen) ----------
@@ -718,12 +767,9 @@ def kacheln(data, shots, target):
 
 
 def bild_md(pfad, alt, breite=None, hoehe=None, prefix="assets/"):
-    """Ein Bild je Fassung, GitHub blendet das jeweils andere aus (#gh-…-mode-only). Anders als <picture> bleibt so der
-    Link drumherum erhalten (aus <picture> in einem Link zieht GitHub das Bild heraus und verlinkt es auf sich selbst)."""
+    """Ein verlinkbares Bild; hell oder dunkel wählt das SVG selbst."""
     gr = (f' width="{breite}"' if breite else "") + (f' height="{hoehe}"' if hoehe else "")
-    alt = esc(alt)
-    return (f'<img src="{prefix}hell/{pfad}#gh-light-mode-only"{gr} alt="{alt}">'
-            f'<img src="{prefix}dunkel/{pfad}#gh-dark-mode-only"{gr} alt="{alt}">')
+    return f'<img src="{prefix}{pfad}"{gr} alt="{esc(alt)}">'
 
 
 def kacheln_md(liste, prefix):
@@ -804,17 +850,22 @@ def build(target, cache=None):
              "hiarni@austria: ~/gimbo", "UTF-8   pwsh   Österreich · Austria")
     terminal(script_phone(data, shots), os.path.join(target, "terminal-handy.svg"), 540, 17.5, 28,
              "~/gimbo", "Österreich")
-    for name, t in THEMEN.items():
-        ziel = os.path.join(target, name)
-        os.makedirs(ziel, exist_ok=True)
-        kopf(t, data, os.path.join(ziel, "kopf.svg"))
-        kopf(t, data, os.path.join(ziel, "kopf-handy.svg"), handy=True)
-        for key in ABSCHNITTE:
-            abschnitt(t, key, os.path.join(ziel, f"abschnitt-{key}.svg"))
-            abschnitt(t, key, os.path.join(ziel, f"abschnitt-{key}-handy.svg"), handy=True)
-        knoepfe_alle(t, data, ziel)
-    einzeln(data, shots, target)
-    data["kacheln"] = kacheln(data, shots, target)
+    roh = tempfile.mkdtemp()  # je Fassung ein Ordner, danach zu einem SVG je Bild verschmolzen
+    try:
+        for name, t in THEMEN.items():
+            ziel = os.path.join(roh, name)
+            os.makedirs(ziel, exist_ok=True)
+            kopf(t, data, os.path.join(ziel, "kopf.svg"))
+            kopf(t, data, os.path.join(ziel, "kopf-handy.svg"), handy=True)
+            for key in ABSCHNITTE:
+                abschnitt(t, key, os.path.join(ziel, f"abschnitt-{key}.svg"))
+                abschnitt(t, key, os.path.join(ziel, f"abschnitt-{key}-handy.svg"), handy=True)
+            knoepfe_alle(t, data, ziel)
+        einzeln(data, shots, roh)
+        data["kacheln"] = kacheln(data, shots, roh)
+        zusammenfuehren(roh, target)
+    finally:
+        shutil.rmtree(roh, ignore_errors=True)
     return data
 
 

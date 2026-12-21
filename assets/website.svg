@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 223 46" width="223" height="46" font-family="Inter,'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" role="img" aria-label="Website hiarni.com">
+<defs><style>@media (prefers-color-scheme: dark){.t0{fill:#f2ece3}.t1{stroke:#1a1612}.t2{fill:#1a1612}.t3{fill:#5b5651}}</style></defs>
+<rect class="t0" x="1" y="1" width="221" height="44" rx="13" fill="#221e1a"/><g class="t1" transform="translate(30 23)" fill="none" stroke="#fbf8f2" stroke-width="1.6"><circle r="9"/><path d="M-9 0 H9 M-7.6 -4.8 H7.6 M-7.6 4.8 H7.6"/><ellipse rx="4" ry="9"><animate attributeName="rx" values="9;0.6;9" dur="3.2s" repeatCount="indefinite"/></ellipse></g><text class="t2" x="52" y="29" font-size="16" font-weight="700" fill="#fbf8f2">hiarni.com</text><text class="t3" x="136" y="29" font-size="15" font-weight="400" fill="#bab7b1">· Website</text>
+</svg>
