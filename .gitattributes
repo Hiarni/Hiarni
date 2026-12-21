@@ -1,0 +1,6 @@
+# Zeilenenden: im Repo immer LF (Skripte, SVG, Markdown, Workflow), unter Windows ohne CRLF-Warnungen
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
