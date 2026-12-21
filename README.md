@@ -28,11 +28,13 @@
 <a href="https://github.com/Hiarni/Gimbo-Gallery"><img src="assets/karten/k-Gimbo-Gallery.svg" width="272" alt="Gimbo Gallery – Foto- und Videogalerie mit Editor, ohne Cloud · Photo and video gallery with an editor, no cloud"></a>
 <a href="https://github.com/Hiarni/Gimbo-Auth"><img src="assets/karten/k-Gimbo-Auth.svg" width="272" alt="Gimbo Auth – Zwei-Faktor-Codes für Android, verschlüsselt und offline · Two-factor codes for Android, encrypted and offline"></a>
 <a href="https://github.com/Hiarni/Gimbo-Home"><img src="assets/karten/k-Gimbo-Home.svg" width="272" alt="Gimbo Home – Schlanker Startbildschirm für Android, schnell und sparsam · A lean home screen for Android, fast and frugal"></a>
+<a href="https://github.com/Hiarni/Gimbo-Viewer"><img src="assets/karten/k-Gimbo-Viewer.svg" width="272" alt="Gimbo Viewer – Bilder, Videos und Musik in einem schlanken, sehr schnellen Fenster · Pictures, videos and music in one lean, very fast window"></a>
 <a href="https://github.com/Hiarni/WiFi-Disabler"><img src="assets/karten/k-WiFi-Disabler.svg" width="272" alt="WiFi Disabler – Schaltet WLAN aus, sobald ein gewähltes Netz verbunden ist · Turns Wi-Fi off as soon as a chosen network connects"></a>
 <a href="https://github.com/Hiarni/Rainmeter-Sonder"><img src="assets/karten/k-Rainmeter-Sonder.svg" width="272" alt="Sonder für Rainmeter – Schlichte Desktop-Skins für Uhr, Wetter, Kalender, System und Weltkarte · Clean desktop skins for clock, weather, calendar, system and world map"></a>
 <a href="https://github.com/Hiarni/FACommands"><img src="assets/karten/k-FACommands.svg" width="272" alt="FACommands – Spaß- und Admin-Befehle für Terraria-Server mit TShock · Fun and admin commands for Terraria servers running TShock"></a>
 <a href="https://github.com/Hiarni/GMod-Server-Sounds"><img src="assets/karten/k-GMod-Server-Sounds.svg" width="272" alt="ServerSounds für GMod – Spielt Sounddateien vom GMod-Server für alle Spieler gleichzeitig · Plays sound files from a GMod server for all players at once"></a>
 <a href="https://github.com/Hiarni/GUI-for-IPBan"><img src="assets/karten/k-GUI-for-IPBan.svg" width="272" alt="GUI für IPBan – Oberfläche für IPBan unter Windows, ohne XML von Hand · A Windows front end for IPBan, no hand-edited XML"></a>
+<a href="https://github.com/Hiarni/Ephyro"><img src="assets/karten/k-Ephyro.svg" width="272" alt="Ephyro – Deine Jellyfin-Mediathek auf dem Fernseher: flüssig und schnell · Your Jellyfin library on the TV: smooth and fast"></a>
 <!-- /kacheln --><br>
 <sub>alle kostenlos, ohne Werbung und ohne Konto · <i>all free, no ads, no account</i></sub></p>
 

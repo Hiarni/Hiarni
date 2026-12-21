@@ -105,6 +105,13 @@
   "alt": "Gimbo Home – Schlanker Startbildschirm für Android, schnell und sparsam · A lean home screen for Android, fast and frugal"
  },
  {
+  "repo": "Gimbo-Viewer",
+  "name": "Gimbo Viewer",
+  "familie": true,
+  "kurz": "Bilder, Videos und Musik",
+  "alt": "Gimbo Viewer – Bilder, Videos und Musik in einem schlanken, sehr schnellen Fenster · Pictures, videos and music in one lean, very fast window"
+ },
+ {
   "repo": "WiFi-Disabler",
   "name": "WiFi Disabler",
   "familie": false,
@@ -138,5 +145,12 @@
   "familie": false,
   "kurz": "Oberfläche für IPBan",
   "alt": "GUI für IPBan – Oberfläche für IPBan unter Windows, ohne XML von Hand · A Windows front end for IPBan, no hand-edited XML"
+ },
+ {
+  "repo": "Ephyro",
+  "name": "Ephyro",
+  "familie": false,
+  "kurz": "Jellyfin auf dem Fernseher",
+  "alt": "Ephyro – Deine Jellyfin-Mediathek auf dem Fernseher: flüssig und schnell · Your Jellyfin library on the TV: smooth and fast"
  }
 ]
