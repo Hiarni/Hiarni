@@ -1,30 +1,41 @@
-# Erzeugt die Bilder im GitHub-Profil (Hiarni/Hiarni): Terminal mit Tipp-Effekt (breit und fürs Handy) und die Karten
-# für Defragger und Converter. Nur Python-Standardbibliothek, damit die GitHub Action im Profil-Repo das täglich
-# neu bauen kann: "+ N weitere" zählt neue Repos mit, Versionen und "neu"-Liste kommen aus den Releases.
-# Quelle: Workspace\Claude\GitHub-Profil\profil_bilder.py, im Profil-Repo als scripts/bilder.py.
+# Erzeugt die Bilder im GitHub-Profil (Hiarni/Hiarni) im Look von hiarni.com („Sand“), je einmal für helles und für
+# dunkles GitHub (Ordner hell/ und dunkel/; das README zeigt per prefers-color-scheme bzw. #gh-…-mode-only das passende).
+# Kopf mit Gimbo-Mann, Terminal mit Tipp-Effekt (dunkel wie auf der Website, für beide gleich), Abschnittsköpfe, Karten
+# im Stil der Website (Bühne mit Fenster), Kacheln der weiteren Apps und Knöpfe. Nur Python-Standardbibliothek, damit
+# die GitHub Action im Profil-Repo das neu bauen kann: Versionen, „+ N weitere“ und neue Repos kommen von GitHub.
+# Quelle: profil_bilder.py im Arbeitsordner GitHub-Profil, im Profil-Repo als scripts/bilder.py (Schriften in scripts/fonts).
 # Aufruf: python bilder.py [ZIELORDNER]   (Standard: assets)
-import json, os, random, sys, urllib.request
+import base64, json, os, random, sys, urllib.request
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import gimbo_mann  # Der Gimbo-Mann (Bild unten im Profil, Gruß im Terminal)
+HIER = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HIER)
+import gimbo_mann  # Der Gimbo-Mann (Figur, Sprüche, Laune nach der Uhrzeit in Wien)
 
-STACK = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Noto Sans', Helvetica, Arial, sans-serif"
+SANS = "Inter,'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif"
 MONO = "'JetBrains Mono','Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace"
 U = "https://github.com/Hiarni/"
 API = "https://api.github.com/"
 
-# Farben: dezent wie GitHub selbst (Flächen, Rahmen, Grautöne). Farbe bringen die App-Icons mit; Akzente auf einer Karte
-# nur in der Farbe ihrer App (KARTEN "farbe"), dazu das Violett des Gimbo-Manns im Terminal.
-FG, MUT, MUT2, WHITE = "#e6edf3", "#9198a1", "#6e7681", "#ffffff"
-LILA, TEAL, AMBER, SKY = "#a371f7", "#9198a1", "#9198a1", "#e6edf3"
-BG, BG2, BD, TRACK, NEU = "#151b23", "#1c2128", "#30363d", "#262c36", "#d29922"
-GV, GT = "#b69cff", "#5eead4"  # Farben des Gimbo-Manns (Körper hellviolett, Augen/Antenne türkis): gezielt im Terminal
+# Farben wie hiarni.com (Gimbo-Web/docs/assets/css/site.css): „hell“ = Sand, „dunkel“ = warme Nacht.
+THEMEN = {
+    "hell": dict(bg="#ece5d9", bg2="#e2d9ca", card="#fbf8f2", text="#221e1a", muted="#524b43", faint="#6f665b",
+                 grau="#8a8178", line="#46341e", l1=".09", l2=".18", green="#276b40", violet="#5b3fd6", pink="#c0306a",
+                 ink="#221e1a", inktext="#fbf8f2", schatten="#46341e", so=".10",
+                 plat={"Windows": "#33508f", "Android": "#276b40", "Fire TV": "#a5520c", "Android TV": "#276b40"}),
+    "dunkel": dict(bg="#1a1612", bg2="#221d18", card="#25201a", text="#f2ece3", muted="#c4bbb0", faint="#a0968a",
+                   grau="#9d9387", line="#fff0dc", l1=".07", l2=".15", green="#4ade80", violet="#a78bfa", pink="#f472b6",
+                   ink="#f2ece3", inktext="#1a1612", schatten="#000000", so=".35",
+                   plat={"Windows": "#8ab4ff", "Android": "#4ade80", "Fire TV": "#fbbf24", "Android TV": "#4ade80"}),
+}
+# Terminal und Bühne bleiben in beiden Fassungen dunkel (wie auf der Website)
+TBG, TBAR, TFG, TMUT, TMUT2, TGRUEN, TNEU = "#16141f", "#1d1a28", "#f2f3f7", "#aeb3c5", "#8b90a5", "#4ade80", "#fbbf24"
+GV, GT = "#b69cff", "#5eead4"  # Gimbo-Mann: Körper hellviolett, Augen türkis
 
 FEATURED = ["Gimbo-Bench", "Gimbo-Defragger", "Gimbo-Converter", "Gimbo-Stats", "Gimbo-Launcher", "Gimbo-Backup", "Gimbo-Wall"]  # Karten "Im Fokus"
-NUMMER1 = "Gimbo-Bench"  # steht ganz oben im Fokus als breiter Banner über den Karten (fürs Handy als normale Karte)
+NUMMER1 = "Gimbo-Bench"  # steht ganz oben im Fokus als breite Karte über den anderen
 SKIP = {"Hiarni", "winget-pkgs", ".github", "Gimbo-Bench-Results"}  # Profil-Repo, Spezial-Repos (Bench-Ergebnisse sind Daten, keine App) und reine Beitrags-Forks
 # Private Repos fehlen in den GitHub-Daten: ihre Karte und Terminalzeile erscheinen von selbst, sobald das Repo öffentlich
-# ist (nächster stündlicher Lauf). Lokale Vorschau vorher: Umgebungsvariable PROFIL_VORSCHAU=Gimbo-Bench (Version aus VORSCHAU_TAG).
+# ist. Lokale Vorschau vorher: Umgebungsvariable PROFIL_VORSCHAU=Gimbo-Bench (Version aus VORSCHAU_TAG).
 VORSCHAU_TAG = {"Gimbo-Bench": "1.0.1"}
 
 
@@ -37,12 +48,12 @@ def sichtbar(data, repo):
 
 
 def esc(s):
-    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
 def nb(s):
     """Feste Leerzeichen, damit Einrückung und Spalten im SVG erhalten bleiben."""
-    return esc(s).replace(" ", " ")
+    return esc(s).replace(" ", "\u00a0")
 
 
 def show(t):
@@ -51,31 +62,59 @@ def show(t):
 
 
 def text_w(s, size, bold=False):
-    """Ungefähre Textbreite für Segoe UI ohne Schriftdatei (reicht für Abzeichen und Legenden)."""
+    """Ungefähre Textbreite für Inter/Segoe UI (reicht für Knöpfe, Abzeichen und Umbrüche)."""
     w = 0
     for ch in s:
-        w += .30 if ch in "il.,·:;|!'ıj" else .62 if ch.isupper() else .56 if ch.isdigit() else .52
+        w += .28 if ch in "il.,·:;|!'ıjI" else .64 if ch.isupper() else .58 if ch.isdigit() else .53
     return w * size * (1.06 if bold else 1)
 
 
-def defs_bg(id_):
-    """Flache Fläche (ids wie früher: id_ Grund, id_p und id_t frühere Leuchtflecken, jetzt unsichtbar)."""
-    return (f'<linearGradient id="{id_}"><stop offset="0" stop-color="{BG}"/></linearGradient>'
-            f'<radialGradient id="{id_}p"><stop offset="0" stop-color="{BG}" stop-opacity="0"/></radialGradient>'
-            f'<radialGradient id="{id_}t"><stop offset="0" stop-color="{BG}" stop-opacity="0"/></radialGradient>')
+def mix(a, b, f):
+    """Farbe a zu Anteil f mit b gemischt (wie color-mix in srgb)."""
+    ca = [int(a[i:i + 2], 16) for i in (1, 3, 5)]
+    cb = [int(b[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(x * f + y * (1 - f)):02x}" for x, y in zip(ca, cb))
 
 
-def stars(w, h, n, seed):
-    """Früher funkelnde Sterne; im dezenten Stil keine mehr."""
-    return ""
+def jpg_groesse(path):
+    """Breite und Höhe einer JPEG-Datei (ohne PIL, die Action hat nur die Standardbibliothek)."""
+    b = open(path, "rb").read()
+    i = 2
+    while i < len(b):
+        if b[i] != 0xFF:
+            i += 1
+            continue
+        m, n = b[i + 1], int.from_bytes(b[i + 2:i + 4], "big")
+        if m in (0xC0, 0xC1, 0xC2):
+            return int.from_bytes(b[i + 7:i + 9], "big"), int.from_bytes(b[i + 5:i + 7], "big")
+        i += 2 + n
+    return 16, 10
 
 
-def chrome(x, y, w, title, rx=14):
-    return (f'<rect x="{x}" y="{y}" width="{w}" height="34" rx="{rx}" fill="{BG2}"/>'
-            f'<rect x="{x}" y="{y + 20}" width="{w}" height="14" fill="{BG2}"/>'
-            f'<line x1="{x}" y1="{y + 34}" x2="{x + w}" y2="{y + 34}" stroke="{BD}"/>'
-            + "".join(f'<circle cx="{x + 22 + i * 18}" cy="{y + 17}" r="5.5" fill="{BD}"/>' for i in range(3))
-            + f'<text x="{x + w / 2:.0f}" y="{y + 22}" text-anchor="middle" font-family="{MONO}" font-size="13" fill="{MUT2}" letter-spacing="1">{esc(title)}</text>')
+def b64file(path, mime):
+    return f"data:{mime};base64," + base64.b64encode(open(path, "rb").read()).decode()
+
+
+_SCHRIFT = {"r": ("Inter", 400, "inter_regular"), "b": ("Inter", 700, "inter_bold"),
+            "m": ("JetBrains Mono", 400, "jetbrains_mono_regular")}
+
+
+def schriften(*arten):
+    """Schriften der Website eingebettet (SVG als Bild darf nichts nachladen). Fehlt eine Datei, nimmt das System seine."""
+    css = ""
+    for a in arten:
+        fam, w, f = _SCHRIFT[a]
+        p = os.path.join(HIER, "fonts", f + ".woff2")
+        if os.path.exists(p):
+            css += f"@font-face{{font-family:'{fam}';font-weight:{w};src:url({b64file(p, 'font/woff2')}) format('woff2')}}"
+    return f"<style>{css}</style>" if css else ""
+
+
+def svg_datei(out, w, h, label, inhalt, defs=""):
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    open(out, "w", encoding="utf-8").write(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="{SANS}" '
+        f'role="img" aria-label="{esc(label)}">\n<defs>{defs}</defs>\n{inhalt}\n</svg>')
 
 
 # ---------- Daten von GitHub (nur lesen) ----------
@@ -119,7 +158,7 @@ def load(cache=None):
 
 
 def others(data):
-    """Öffentliche Repos ohne die beiden im Fokus. Eigene zuerst (neueste oben), dann Forks mit eigener Arbeit."""
+    """Öffentliche Repos ohne die im Fokus. Eigene zuerst (neueste oben), dann Forks mit eigener Arbeit."""
     rest = [r for r in data["repos"] if r["name"] not in FEATURED]
     rest.sort(key=lambda r: r["created_at"], reverse=True)
     rest.sort(key=lambda r: bool(r["fork"]))
@@ -150,8 +189,16 @@ def short_list(rest, room):
     return out
 
 
+def version(data, repo):
+    r = data["releases"].get(repo)
+    if not r and repo in vorschau_repos() and repo in VORSCHAU_TAG:
+        r = {"tag": VORSCHAU_TAG[repo]}
+    if not r:
+        return ""
+    return r["tag"] if r["tag"].startswith("v") else "v" + r["tag"]
+
+
 # Stack: Hauptsprache jedes eigenen Repos (GitHub erkennt sie selbst), häufigste zuerst, dazu feste Werkzeuge.
-# Eine neue Sprache (wie Rust mit Gimbo Stats) kommt beim nächsten täglichen Lauf von selbst dazu.
 STACK_NAMEN = {"C#": "C# · .NET · WPF", "Kotlin": "Kotlin · Jetpack Compose"}
 STACK_EXTRA = ["FFmpeg", "GitHub Actions"]
 
@@ -174,52 +221,82 @@ def stack_lines(data, room):
             lines.append(cur)
             cur, n, sep = [], 2, ""
         if sep:
-            cur.append((sep, MUT2))
-        cur.append((("  " if not cur else "") + item, FG))
+            cur.append((sep, TMUT2))
+        cur.append((("  " if not cur else "") + item, TFG))
         n += len(sep) + len(item)
     return lines + ([cur] if cur else [])
 
 
-# ---------- Terminal mit Tipp-Effekt ----------
+# ---------- Karten-Daten ----------
+# Je App: Kurzname (Dateien in assets/shots), Name, Text DE/EN, Plattform, Punkte (nur breite Karte).
+KARTEN = {
+    "Gimbo-Bench": dict(farbe="#f08232", key="gimbo-bench", name="Gimbo Bench", de="Misst, vergleicht und prüft deinen PC",
+                        en="Benchmarks, compares and stress-tests your PC", plat="Windows",
+                        feats=["Prozessor, Grafik, Speicher und Laufwerk", "Punkte, Vergleich, Stabilitätstest live"],
+                        titel="Wie schnell ist dein PC wirklich?", titel_en="How fast is your PC, really?"),
+    "Gimbo-Defragger": dict(farbe="#ecb828", key="defragger", name="Gimbo Defragger", de="Defragmentiert und pflegt Laufwerke",
+                            en="Defrags and maintains your drives", plat="Windows"),
+    "Gimbo-Converter": dict(farbe="#f05c60", key="converter", name="Gimbo Converter", de="Macht Mediatheken deutlich kleiner",
+                            en="Shrinks movie and TV libraries", plat="Windows"),
+    "Gimbo-Stats": dict(farbe="#3cbe64", key="gimbo-stats", name="Gimbo Stats", de="Schlanke Systemanzeige in der Taskleiste",
+                        en="Lean system monitor right in the taskbar", plat="Windows"),
+    "Gimbo-Launcher": dict(farbe="#966ef0", key="launcher", name="Gimbo Launcher", de="Ruhige Startseite für Fire TV",
+                           en="A calm home screen for Fire TV", plat="Fire TV"),
+    "Gimbo-Backup": dict(farbe="#468cf5", key="gimbo-backup", name="Gimbo Backup", de="Sichert Windows und deine Ordner",
+                         en="Backs up Windows and your folders", plat="Windows"),
+    "Gimbo-Wall": dict(farbe="#807cfc", key="gimbo-wall", name="Gimbo Wall", de="Firewall, die vorher fragt",
+                       en="A firewall that asks first", plat="Windows"),
+}
+
+
+# ---------- Terminal mit Tipp-Effekt (dunkel, für beide Fassungen gleich) ----------
 def hallo(handy=False):
-    """Letzter Befehl im Terminal: der Gimbo-Mann meldet sich, nachts schläft er."""
+    """Letzter Befehl im Terminal: der Gimbo-Mann meldet sich, nachts schläft er (er steht im Kopf darüber)."""
     if gimbo_mann.laune()[2] == "schlaf":
         if handy:
-            return ("gimbo --hallo", [[("  [-_-] zzz ", GV, 700), ("Pssst, i schlaf …", FG)],
-                                       [("            gleich da drunter.", MUT)]])
-        return ("gimbo --hallo", [[("  [-_-] zzz  ", GV, 700), ("Pssst … da Gimbo-Mann schlaft grad, gleich da drunter.", FG)],
-                                   [("             Shh … the Gimbo Man is asleep, right below.", MUT)]])
+            return ("gimbo --hallo", [[("  [-_-] zzz ", GV, 700), ("Pssst, i schlaf …", TFG)],
+                                       [("            da droben.", TMUT)]])
+        return ("gimbo --hallo", [[("  [-_-] zzz  ", GV, 700), ("Pssst … da Gimbo-Mann schlaft grad, da droben.", TFG)],
+                                   [("             Shh … the Gimbo Man is asleep, up there.", TMUT)]])
     if handy:
-        return ("gimbo --hallo", [[("  [°_°]/ ", GV, 700), ("Servus! I bin gleich", FG)],
-                                   [("         da drunter.", FG)]])
-    return ("gimbo --hallo", [[("  [°_°]/  ", GV, 700), ("Servus! I bin da Gimbo-Mann, gleich da drunter.", FG)],
-                               [("          Hi! I'm the Gimbo Man, right below.", MUT)]])
+        return ("gimbo --hallo", [[("  [°_°]/ ", GV, 700), ("Servus! I bin da", TFG)],
+                                   [("         droben, im Kopf.", TFG)]])
+    return ("gimbo --hallo", [[("  [°_°]/  ", GV, 700), ("Servus! I bin da Gimbo-Mann, da droben.", TFG)],
+                               [("          Hi! I'm the Gimbo Man, right up there.", TMUT)]])
 
 
-PROMPT = [("hiarni", GV), ("@", MUT2), ("austria", GT), (":~$ ", MUT2)]
+PROMPT = [("hiarni@austria", TGRUEN), (":~$ ", TMUT2)]
+PLAT_T = THEMEN["dunkel"]["plat"]
 
 
-def script_wide(data):
+def fokus_zeilen(data, shots, handy):
+    zeilen = []
+    for r in FEATURED:
+        if not sichtbar(data, r) or not os.path.exists(os.path.join(shots, KARTEN[r]["key"] + ".jpg")):
+            continue
+        k = KARTEN[r]
+        ic = os.path.join(shots, k["key"] + "-mini.png")
+        z = [("@icon", ic)] if os.path.exists(ic) else []
+        if handy:
+            z += [(k["name"].ljust(17), TFG, 700), (k["plat"].lower().ljust(9), PLAT_T[k["plat"]]), (version(data, r), TMUT2)]
+        else:
+            z += [(k["name"].ljust(18), TFG, 700), (k["plat"].lower().ljust(10), PLAT_T[k["plat"]]),
+                  (version(data, r).ljust(9), TMUT2), (k["de"], TMUT)]
+        zeilen.append(z)
+    return zeilen
+
+
+def script_wide(data, shots):
     rest = others(data)
-    news = [[("  " + de_date(v["date"]) + "   ", MUT), (k.ljust(17), SKY), (v["tag"].ljust(10), FG)]
-            + ([("vorab · pre-release", MUT2)] if v["pre"] else []) for k, v in newest(data)]
+    news = [[("  " + de_date(v["date"]) + "   ", TMUT), (k.ljust(18), TFG), (v["tag"].ljust(10), TMUT)]
+            + ([("vorab · pre-release", TMUT2)] if v["pre"] else []) for k, v in newest(data)]
     return [
         ("whoami", [
-            [("↳ ", MUT), ("Hiarni", WHITE, 700), (" · baut kleine Apps, die einfach funktionieren", FG)],
-            [("  ohne Werbung · ohne Konto · ohne Datensammeln · quelloffen und kostenlos", MUT)],
+            [("↳ ", TMUT), ("Hiarni", "#ffffff", 700), (" · baut kleine Apps, die einfach funktionieren", TFG)],
+            [("  ohne Werbung · ohne Konto · ohne Datensammeln · quelloffen und kostenlos", TMUT)],
         ]),
-        ("ls ~/projekte --fokus", ([
-            [("  Gimbo-Bench/       ", SKY, 700), ("Wie schnell ist dein PC wirklich?         ", FG), ("C# · DirectX", MUT), ("  ● neu", NEU)],
-        ] if sichtbar(data, "Gimbo-Bench") else []) + [
-            [("  Gimbo-Defragger/   ", SKY, 700), ("Laufwerke defragmentieren und pflegen     ", FG), ("C# · WPF", MUT)],
-            [("  Gimbo-Converter/   ", SKY, 700), ("Mediatheken deutlich kleiner machen       ", FG), ("C# · FFmpeg", MUT)],
-            [("  Gimbo-Stats/       ", SKY, 700), ("Systemanzeige direkt in der Taskleiste    ", FG), ("Rust · Win32", MUT)],
-            [("  Gimbo-Launcher/    ", SKY, 700), ("Ruhige Startseite für Fire TV             ", FG), ("Kotlin · Compose", MUT)],
-            [("  Gimbo-Backup/      ", SKY, 700), ("Windows und deine Ordner sichern          ", FG), ("C# · WPF", MUT)],
-        ] + ([
-            [("  Gimbo-Wall/        ", SKY, 700), ("Firewall, die vorher fragt                ", FG), ("C# · WPF", MUT), ("      ● neu", NEU)],
-        ] if sichtbar(data, "Gimbo-Wall") else []) + [
-            [(f"  + {len(rest)} weitere   ", MUT), (short_list(rest, 62), MUT2)],
+        ("gimbo --fokus", fokus_zeilen(data, shots, False) + [
+            [(f"  + {len(rest)} weitere   ", TMUT), (short_list(rest, 62), TMUT2)],
         ]),
         ("cat neu.md", [[("  ## zuletzt veröffentlicht · latest releases", GT)]] + news),
         ("cat stack.txt", stack_lines(data, 92)),
@@ -227,28 +304,16 @@ def script_wide(data):
     ]
 
 
-def script_phone(data):
+def script_phone(data, shots):
     rest = others(data)
-    news = [[("  " + de_date(v["date"])[:6] + "  ", MUT), (label(k).ljust(14), SKY), (v["tag"], FG)] for k, v in newest(data)]
+    news = [[("  " + de_date(v["date"])[:6] + "  ", TMUT), (label(k).ljust(14), TFG), (v["tag"], TMUT)] for k, v in newest(data)]
     return [
         ("whoami", [
-            [("↳ ", MUT), ("Hiarni", WHITE, 700), (" · baut kleine Apps,", FG)],
-            [("  die einfach funktionieren", FG)],
-            [("  ohne Werbung · ohne Konto · kostenlos", MUT)],
+            [("↳ ", TMUT), ("Hiarni", "#ffffff", 700), (" · baut kleine Apps,", TFG)],
+            [("  die einfach funktionieren", TFG)],
+            [("  ohne Werbung · ohne Konto · kostenlos", TMUT)],
         ]),
-        ("ls ~/projekte --fokus", ([
-            [("  Gimbo-Bench/      ", SKY, 700), ("C# · DirectX", MUT), (" ● neu", NEU)],
-        ] if sichtbar(data, "Gimbo-Bench") else []) + [
-            [("  Gimbo-Defragger/  ", SKY, 700), ("C# · WPF", MUT)],
-            [("  Gimbo-Converter/  ", SKY, 700), ("C# · FFmpeg", MUT)],
-            [("  Gimbo-Stats/      ", SKY, 700), ("Rust", MUT)],
-            [("  Gimbo-Launcher/   ", SKY, 700), ("Kotlin", MUT)],
-            [("  Gimbo-Backup/     ", SKY, 700), ("C# · WPF", MUT)],
-        ] + ([
-            [("  Gimbo-Wall/       ", SKY, 700), ("C# · WPF", MUT), ("     ● neu", NEU)],
-        ] if sichtbar(data, "Gimbo-Wall") else []) + [
-            [(f"  + {len(rest)} weitere", MUT)],
-        ]),
+        ("gimbo --fokus", fokus_zeilen(data, shots, True) + [[(f"  + {len(rest)} weitere", TMUT)]]),
         ("cat neu.md", news),
         hallo(handy=True),
     ]
@@ -278,14 +343,14 @@ def signatur(W, sy):
     yt, yp = sy + 17, sy + 13 - 4 * p
     out = []
     if t1:
-        out.append(f'<text x="{x:.1f}" y="{yt}" font-family="{MONO}" font-size="{fs}" fill="{MUT}">{t1}</text>')
+        out.append(f'<text x="{x:.1f}" y="{yt}" font-family="{MONO}" font-size="{fs}" fill="{TMUT2}">{t1}</text>')
         x += len(t1) * cw + 8
     a, b = INV_BEINE
     out.append(f'<g>{pixel(INVADER, x, yp, p, GV)}'
                f'<g>{pixel(a, x, yp + 6 * p, p, GV)}<animate attributeName="opacity" values="1;0" dur="1.2s" repeatCount="indefinite" calcMode="discrete"/></g>'
                f'<g opacity="0">{pixel(b, x, yp + 6 * p, p, GV)}<animate attributeName="opacity" values="0;1" dur="1.2s" repeatCount="indefinite" calcMode="discrete"/></g></g>')
     x += iw + 8
-    out.append(f'<text x="{x:.1f}" y="{yt}" font-family="{MONO}" font-size="{fs}" fill="{MUT}">{t2}</text>')
+    out.append(f'<text x="{x:.1f}" y="{yt}" font-family="{MONO}" font-size="{fs}" fill="{TMUT2}">{t2}</text>')
     x += len(t2) * cw + 7
     hx, hy = x + hw / 2, sy + 13.5
     out.append(f'<g transform="translate({hx:.1f} {hy:.1f})"><g>{pixel(HERZ, -hw / 2, -3 * p, p, HERZ_FARBE)}'
@@ -293,9 +358,15 @@ def signatur(W, sy):
     return "".join(out)
 
 
+def familien_farben():
+    """Farben der Gimbo-Familie (Streifen in der Titelleiste wie auf der Website)."""
+    return [a["col"] for a in profil_apps() if a.get("familie") and a.get("col")]
+
+
 def terminal(script, out, W, fs, lh, title, status_left):
     rnd = random.Random(4)
     lx = 22 if W < 700 else 26
+    bar = 40
 
     def spans(parts):
         res = []
@@ -305,7 +376,14 @@ def terminal(script, out, W, fs, lh, title, status_left):
             res.append(f'<tspan fill="{col}"{wt}>{nb(txt)}</tspan>')
         return "".join(res)
 
-    lines, y, t = [], 34 + int(lh * 1.3), 0.5
+    def zeile(parts, y, zeit):
+        if parts and parts[0][0] == "@icon":
+            ic = round(fs * 1.15)
+            return (f'<g display="none">{show(zeit)}<image href="{b64file(parts[0][1], "image/png")}" x="{lx + 14}" '
+                    f'y="{y - ic + 3}" width="{ic}" height="{ic}"/><text x="{lx + 14 + ic + 10}" y="{y}">{spans(parts[1:])}</text></g>')
+        return f'<text x="{lx}" y="{y}" display="none">{show(zeit)}{spans(parts)}</text>'
+
+    lines, y, t = [], bar + int(lh * 1.2), 0.5
     for cmd, outs in script:
         typed = []
         tc = t + 0.45
@@ -313,37 +391,42 @@ def terminal(script, out, W, fs, lh, title, status_left):
             tc += rnd.uniform(.045, .11)
             typed.append(f'<tspan display="none">{nb(ch)}{show(tc)}</tspan>')
         tend = tc + 0.35
-        cursor = (f'<tspan display="none" fill="{FG}" fill-opacity=".85">█{show(t)}'
+        cursor = (f'<tspan display="none" fill="{TFG}" fill-opacity=".85">█{show(t)}'
                   f'<set attributeName="display" to="none" begin="{tend:.2f}s" fill="freeze"/></tspan>')
         disp = ' display="none"' if t > 0 else ""
         lines.append(f'<text x="{lx}" y="{y}"{disp}>{show(t) if t > 0 else ""}{spans(PROMPT)}'
-                     f'<tspan fill="{FG}">{"".join(typed)}</tspan>{cursor}</text>')
+                     f'<tspan fill="{TFG}">{"".join(typed)}</tspan>{cursor}</text>')
         y += lh
         to = tend + 0.1
         for o in outs:
-            lines.append(f'<text x="{lx}" y="{y}" display="none">{show(to)}{spans(o)}</text>')
+            lines.append(zeile(o, y, to))
             y += lh
             to += 0.07
         y += round(lh * .48)
         t = to + 0.5
     lines.append(f'<text x="{lx}" y="{y}" display="none">{show(t)}{spans(PROMPT)}'
-                 f'<tspan fill="{FG}">█<animate attributeName="fill-opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.1s" repeatCount="indefinite"/></tspan></text>')
+                 f'<tspan fill="{TFG}">█<animate attributeName="fill-opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.1s" repeatCount="indefinite"/></tspan></text>')
     H = y + lh + 26
     sy = H - 26
+    farben = familien_farben() if W > 700 else []
+    streifen = "".join(f'<rect x="{W - 22 - (len(farben) - i) * 11 + 3}" y="{bar / 2 - 4}" width="8" height="8" rx="2" fill="{c}"/>'
+                       for i, c in enumerate(farben))
+    punkte = "".join(f'<circle cx="{22 + i * 20}" cy="{bar / 2}" r="6" fill="{c}"/>' for i, c in enumerate(("#ff5f57", "#febc2e", "#28c840")))
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Hiarni – Terminal">
-  <defs>{defs_bg("bg")}
-    <clipPath id="c"><rect width="{W}" height="{H}" rx="14"/></clipPath>
-  </defs>
+  <defs>{schriften("m")}<clipPath id="c"><rect width="{W}" height="{H}" rx="16"/></clipPath></defs>
   <g clip-path="url(#c)">
-    <rect width="{W}" height="{H}" fill="{BG}"/><rect width="{W}" height="{H}" fill="url(#bgp)" opacity=".45"/><rect width="{W}" height="{H}" fill="url(#bgt)" opacity=".45"/>
-    {chrome(0, 0, W, title)}
+    <rect width="{W}" height="{H}" fill="{TBG}"/>
+    <rect width="{W}" height="{bar}" fill="{TBAR}"/><line x1="0" y1="{bar}" x2="{W}" y2="{bar}" stroke="#fff" stroke-opacity=".06"/>
+    {punkte}
+    <text x="{W / 2:.0f}" y="{bar / 2 + 4.5}" text-anchor="middle" font-family="{MONO}" font-size="13" fill="{TMUT2}">{esc(title)}</text>
+    {streifen}
   </g>
-  <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="14" fill="none" stroke="{BD}"/>
+  <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16" fill="none" stroke="#fff" stroke-opacity=".07"/>
   <g font-family="{MONO}" font-size="{fs}" xml:space="preserve" style="white-space:pre">
     {chr(10).join("    " + l for l in lines).strip()}
   </g>
-  <line x1="0" y1="{sy}" x2="{W}" y2="{sy}" stroke="{BD}"/>
-  <g font-family="{MONO}" font-size="{11.5 if W > 700 else 12}" fill="{MUT2}">
+  <line x1="0" y1="{sy}" x2="{W}" y2="{sy}" stroke="#fff" stroke-opacity=".06"/>
+  <g font-family="{MONO}" font-size="{11.5 if W > 700 else 12}" fill="{TMUT2}">
     <text x="{lx}" y="{sy + 17}">{status_left}</text>
     <text x="{W - 22}" y="{sy + 17}" text-anchor="end"><tspan fill="{GT}">●</tspan> Deutsch · English</text>
   </g>
@@ -352,318 +435,201 @@ def terminal(script, out, W, fs, lh, title, status_left):
     open(out, "w", encoding="utf-8").write(svg)
 
 
-# ---------- Karten für Defragger und Converter (nebeneinander, mit Screenshot wie die Vorschaubilder der Repos) ----------
-CW, CH = 600, 572
-# Je App: Kurzname (Dateien in assets/shots), Name, Text DE/EN, zwei Punkte, Plattform, kleine Animation unten.
-# Reihenfolge = Reihenfolge der Karten (2 × 2, fürs Handy untereinander).
-KARTEN = {
-    "Gimbo-Bench": dict(farbe="#f08232", key="gimbo-bench", name="Gimbo Bench", de="Misst, vergleicht und prüft deinen PC",
-                        en="Benchmarks, compares and stress-tests your PC", plat="Windows", anim="bench",
-                        feats=["Prozessor, Grafik, Speicher und Laufwerk", "Punkte, Vergleich, Stabilitätstest live"],
-                        titel="Wie schnell ist dein PC wirklich?", titel_en="How fast is your PC, really?"),
-    "Gimbo-Defragger": dict(farbe="#ecb828", key="defragger", name="Gimbo Defragger", de="Defragmentiert und pflegt Laufwerke",
-                            en="Defrags and maintains your drives", plat="Windows", anim="defrag",
-                            feats=["HDD-Optimierung, Boot und MFT, SSD-TRIM", "SMART-Werte, Zeitplan und Berichte"]),
-    "Gimbo-Converter": dict(farbe="#f05c60", key="converter", name="Gimbo Converter", de="Macht Mediatheken deutlich kleiner",
-                            en="Shrinks movie and TV libraries", plat="Windows", anim="convert",
-                            feats=["HEVC oder AV1, mehrere PCs arbeiten mit", "Findet Doppelte, benennt Serien um"]),
-    "Gimbo-Stats": dict(farbe="#3cbe64", key="gimbo-stats", name="Gimbo Stats", de="Schlanke Systemanzeige in der Taskleiste",
-                          en="Lean system monitor right in the taskbar", plat="Windows", anim="stats",
-                          feats=["CPU, GPU, RAM, Netz und Akku auf einen Blick", "Detailfenster, Datenverkehr, SMART"]),
-    "Gimbo-Launcher": dict(farbe="#966ef0", key="launcher", name="Gimbo Launcher", de="Ruhige Startseite für Fire TV",
-                           en="A calm home screen for Fire TV", plat="Fire TV", anim="launcher",
-                           feats=["Uhr, Wetter und deine Apps als Kacheln", "Weiterschauen: Jellyfin, Plex, Emby, Kodi"]),
-    "Gimbo-Backup": dict(farbe="#468cf5", key="gimbo-backup", name="Gimbo Backup", de="Sichert Windows und deine Ordner",
-                         en="Backs up Windows and your folders", plat="Windows", anim="backup",
-                         feats=["System-Abbild im laufenden Windows", "Ordner spiegeln, Versionen, Zeitplan"]),
-    "Gimbo-Wall": dict(farbe="#807cfc", key="gimbo-wall", name="Gimbo Wall", de="Firewall, die vorher fragt",
-                       en="A firewall that asks first", plat="Windows", anim="wall",
-                       feats=["Blockiert Unbekanntes, fragt bei neuen Apps", "Live-Verkehr, Verbindungen und Statistik"]),
+# ---------- Kopf: Begrüßung wie auf hiarni.com, rechts der Gimbo-Mann mit Sprechblase ----------
+def raster(t, W, H, rx):
+    """Sandfläche mit dem feinen Raster der Website, das nach unten ausläuft."""
+    return (f'<pattern id="ra" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" '
+            f'stroke="{t["line"]}" stroke-opacity="{float(t["l1"]) * 1.4:.2f}"/></pattern>'
+            f'<linearGradient id="raf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/>'
+            f'<stop offset=".9" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+            f'<mask id="ram"><rect width="{W}" height="{H}" fill="url(#raf)"/></mask>'
+            f'<clipPath id="rac"><rect width="{W}" height="{H}" rx="{rx}"/></clipPath>',
+            f'<g clip-path="url(#rac)"><rect width="{W}" height="{H}" fill="{t["bg"]}"/>'
+            f'<rect width="{W}" height="{H}" fill="url(#ra)" mask="url(#ram)"/></g>'
+            f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="{rx}" fill="none" stroke="{t["line"]}" stroke-opacity="{t["l2"]}"/>')
+
+
+def blase(t, bx, by, bw, bh, fs, spitze, gruss_de, gruss_en, sprueche):
+    """Sprechblase wie auf der Website (Karte, Mono-Schrift, Gruß fett in Violett), vier Sprüche wechseln alle 5 s."""
+    T = 4 * 5.0
+    out = [f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="14" fill="{t["card"]}" stroke="{t["line"]}" stroke-opacity="{t["l2"]}"/>',
+           f'<path d="{spitze}" fill="{t["card"]}" stroke="{t["line"]}" stroke-opacity="{t["l2"]}"/>',
+           f'<text x="{bx + 18}" y="{by + 30}" font-family="{MONO}" font-size="{fs}" font-weight="700" fill="{t["violet"]}">{esc(gruss_de)}'
+           f'<tspan font-weight="400" fill="{t["faint"]}"> {esc(gruss_en)}</tspan></text>']
+    for i, (de, en) in enumerate(sprueche):
+        a, b = i / 4, (i + 1) / 4
+        vals, kt = ("1;0", f"0;{b}") if i == 0 else (("0;1", f"0;{a}") if i == 3 else ("0;1;0", f"0;{a};{b}"))
+        out.append(f'<g opacity="{0 if i else 1}"><animate attributeName="opacity" values="{vals}" keyTimes="{kt}" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/>'
+                   f'<text x="{bx + 18}" y="{by + 30 + fs * 1.9:.0f}" font-family="{MONO}" font-size="{fs}" fill="{t["text"]}">{esc(de)}</text>'
+                   f'<text x="{bx + 18}" y="{by + 30 + fs * 3.5:.0f}" font-family="{MONO}" font-size="{fs - 1}" fill="{t["faint"]}">{esc(en)}</text></g>')
+    return "".join(out)
+
+
+def kopf(t, data, out, handy=False):
+    gruss_de, gruss_en, art, _ = gimbo_mann.laune()
+    rnd = random.Random(gimbo_mann.wien().toordinal())  # jeden Tag andere Sprüche
+    sprueche = rnd.sample(gimbo_mann.SPRUECHE, 4)
+    n = len(profil_apps()) or len(data["repos"])
+    PX = gimbo_mann.PX
+    if handy:
+        W, H = 600, 560
+        fig_x, fig_y = W - 18 * PX - 26, H - 20 * PX - 34
+        bx, by, bw, bh, fs = 26, 362, 418, 118, 14
+        spitze = f"M{bx + bw - 1} {by + bh - 40} L{bx + bw + 16} {by + bh - 22} L{bx + bw - 1} {by + bh - 18}"
+        h1 = [("Kleine Apps,", t["text"], 128), ("die einfach", t["grau"], 176), ("funktionieren.", t["grau"], 224)]
+        lead = [f"{n} kostenlose Apps für Windows,", "Android und Fire TV. Quelloffen, ohne", "Werbung, Konto und Datensammeln."]
+        ly, hs = 268, 44
+    else:
+        W, H = 1000, 330
+        fig_x, fig_y = W - 18 * PX - 44, H - 20 * PX - 24
+        bx, by, bw, bh, fs = 548, 32, 414, 114, 13.5
+        spitze = f"M{bx + bw - 70} {by + bh - 1} L{bx + bw - 44} {by + bh + 18} L{bx + bw - 44} {by + bh - 1}"
+        h1 = [("Kleine Apps,", t["text"], 130), ("die einfach funktionieren.", t["grau"], 184)]
+        lead = [f"{n} kostenlose Apps für Windows, Android und Fire TV.", "Quelloffen, ohne Werbung, Konto und Datensammeln."]
+        ly, hs = 228, 46
+    defs, grund = raster(t, W, H, 22)
+    texte = (f'<circle cx="49" cy="{58 if handy else 62}" r="4.5" fill="{t["green"]}"/>'
+             f'<text x="62" y="{63 if handy else 67}" font-family="{MONO}" font-size="{15 if handy else 14}" fill="{t["green"]}">Hiarni · Österreich · Austria</text>'
+             + "".join(f'<text x="42" y="{y}" font-size="{hs}" font-weight="700" letter-spacing="{-hs * .04:.1f}" fill="{c}">{esc(s)}</text>' for s, c, y in h1)
+             + "".join(f'<text x="44" y="{ly + i * 25}" font-size="{18 if handy else 17}" fill="{t["muted"]}">{esc(s)}</text>' for i, s in enumerate(lead))
+             + f'<text x="44" y="{ly + len(lead) * 25 + 8}" font-size="{15 if handy else 14}" font-style="italic" fill="{t["faint"]}">Free open-source apps · no ads, no account, no tracking</text>')
+    schatten = f'<ellipse cx="{fig_x + 9 * PX}" cy="{fig_y + 20 * PX + 3}" rx="60" ry="7" fill="{t["schatten"]}" fill-opacity="{float(t["so"]) * 1.6:.2f}"/>'
+    inhalt = (grund + texte + blase(t, bx, by, bw, bh, fs, spitze, gruss_de, gruss_en, sprueche) + schatten
+              + gimbo_mann.figur(fig_x, fig_y, art))
+    svg_datei(out, W, H, f"Hiarni – Kleine Apps, die einfach funktionieren. Der Gimbo-Mann sagt: {gruss_de}", inhalt,
+              schriften("r", "b", "m") + defs)
+
+
+# ---------- Abschnittsköpfe: Nummer, Überschrift, Satz (wie die Abschnitte der Website) ----------
+ABSCHNITTE = {
+    "fokus": ("01", "Im Fokus", "Featured", "Die Apps, an denen gerade am meisten passiert.", "The apps getting the most love right now."),
+    "weitere": ("02", "Alle weiteren Apps", "More apps", "Jede macht eine Sache, und die ordentlich. Alle kostenlos, ohne Werbung und Konto.",
+                "Each does one thing, and does it well. All free, no ads, no account."),
+    "beitraege": ("03", "Beitragsgrafik", "Contributions", "Eine Schlange frisst sich durch meine Beiträge.", "A snake eats its way through my contributions."),
 }
-PLATTFORM = {"Windows": "#38bdf8", "Fire TV": "#fbbf24", "Android": "#4ade80"}
 
 
-def chips_for(data, repo):
-    plat = KARTEN[repo]["plat"] if repo in KARTEN else "Windows"
-    c = [(plat, MUT)]
-    r = data["releases"].get(repo)
-    if not r and repo in vorschau_repos() and repo in VORSCHAU_TAG:
-        r = {"tag": VORSCHAU_TAG[repo]}
-    if r:
-        c.append((r["tag"] if r["tag"].startswith("v") else "v" + r["tag"], MUT))
-    return c
+def abschnitt(t, key, out, handy=False):
+    nr, titel, titel_en, de, en = ABSCHNITTE[key]
+    if handy:
+        W, H, hs, ps = 600, 150, 38, 19
+        if text_w(de, ps) > W - 20:  # Satz am letzten passenden Wort umbrechen
+            w = de.split()
+            i = len(w)
+            while i > 1 and text_w(" ".join(w[:i]), ps) > W - 20:
+                i -= 1
+            zeilen = [" ".join(w[:i]), " ".join(w[i:])]
+        else:
+            zeilen = [de]
+        H += 26 * (len(zeilen) - 1)
+        inhalt = (f'<text x="2" y="26" font-family="{MONO}" font-size="16" fill="{t["faint"]}">{nr}</text>'
+                  f'<text x="0" y="72" font-size="{hs}" font-weight="700" letter-spacing="{-hs * .03:.1f}" fill="{t["text"]}">{esc(titel)}</text>'
+                  + "".join(f'<text x="1" y="{108 + i * 26}" font-size="{ps}" fill="{t["muted"]}">{esc(z)}</text>' for i, z in enumerate(zeilen))
+                  + f'<text x="1" y="{108 + len(zeilen) * 26 + 2}" font-size="{ps - 3}" font-style="italic" fill="{t["faint"]}">{esc(titel_en)} · {esc(en)}</text>')
+        H = 108 + len(zeilen) * 26 + 16
+    else:
+        W, H, hs = 1000, 160, 42
+        inhalt = (f'<text x="2" y="26" font-family="{MONO}" font-size="16" fill="{t["faint"]}">{nr}</text>'
+                  f'<text x="0" y="78" font-size="{hs}" font-weight="700" letter-spacing="{-hs * .03:.1f}" fill="{t["text"]}">{esc(titel)}'
+                  f'<tspan font-size="24" font-weight="400" letter-spacing="0" fill="{t["faint"]}" dx="14">· {esc(titel_en)}</tspan></text>'
+                  f'<text x="1" y="116" font-size="21" fill="{t["muted"]}">{esc(de)}</text>'
+                  f'<text x="1" y="145" font-size="17" font-style="italic" fill="{t["faint"]}">{esc(en)}</text>')
+    svg_datei(out, W, H, f"{nr} {titel} · {titel_en}", inhalt, schriften("r", "b", "m"))
 
 
-def b64file(path, mime):
-    import base64
-    return f"data:{mime};base64," + base64.b64encode(open(path, "rb").read()).decode()
+# ---------- Karten im Stil der Website: Bühne mit App-Fenster, Icon, Name, Plattform, Text, Knöpfe ----------
+CW, CH = 600, 460  # Karte (zwei nebeneinander)
+BW, BH = 1000, 384  # breite Karte für NUMMER1
 
 
-def mini_defrag(x0, y0, cols=28, p=""):
-    rows, cell, pitch = 3, 12, 15
-    rnd = random.Random(5)
-    # Farben wie die Kästchen-Karte im Defragger (Palette.cs, dunkles Design, ab 2.0.0: optimiert gelbgrün)
-    kinds = ["free"] * 26 + ["file"] * 28 + ["frag"] * 24 + ["big"] * 16 + ["dir"] * 3 + ["boot"] * 2 + ["sys"] * 2
-    g = KARTEN["Gimbo-Defragger"]["farbe"]  # dezent: Dateien grau, Fragmente rot, sortiert in Gold (Farbe der App)
-    col = {"free": TRACK, "file": "#484f58", "frag": "#e5534b", "big": "#545d68", "dir": "#636e7b", "boot": "#636e7b",
-           "sys": "#545d68", "opt": g}
-    init = [rnd.choice(kinds) for _ in range(cols * rows)]
-    final = sorted(["opt" if k == "frag" else k for k in init], key=["boot", "dir", "sys", "file", "opt", "big", "free"].index)
-    T, n, out = 9.0, cols * rows, []
-    for k in range(n):
-        r, c = divmod(k, cols)
-        ts = .8 + k / n * 5.5
-        ci, cf = col[init[k]], col[final[k]]
-        out.append(f'<rect x="{x0 + c * pitch}" y="{y0 + r * pitch}" width="{cell}" height="{cell}" rx="2" fill="{ci}">'
-                   f'<animate attributeName="fill" values="{ci};{ci};#eef1f8;{cf};{cf};{ci}" '
-                   f'keyTimes="0;{ts / T:.4f};{(ts + .1) / T:.4f};{(ts + .3) / T:.4f};{8.2 / T:.4f};1" dur="{T}s" repeatCount="indefinite"/></rect>')
-    return "".join(out)
+def buehne(p, k, repo, shot, x, y, w, h, wx, wy, ww):
+    """Dunkle Insel mit Schein in App-Farbe; das Fenster läuft rechts und unten hinaus (wie .buehne auf der Website)."""
+    return (f'<linearGradient id="{p}bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#191a27"/><stop offset="1" stop-color="#24223a"/></linearGradient>'
+            f'<radialGradient id="{p}gl" cx=".9" cy=".05" r=".65"><stop offset="0" stop-color="{k["farbe"]}" stop-opacity=".22"/><stop offset="1" stop-color="{k["farbe"]}" stop-opacity="0"/></radialGradient>'
+            f'<clipPath id="{p}bc"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16"/></clipPath>'
+            f'<filter id="{p}sh" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dy="16"/>'
+            f'<feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>',
+            f'<g clip-path="url(#{p}bc)"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#{p}bg)"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#{p}gl)"/>'
+            f'<g filter="url(#{p}sh)"><rect x="{wx}" y="{wy}" width="{ww}" height="{h * 2}" rx="12" fill="#161a38"/></g>'
+            f'<image href="{b64file(shot, "image/jpeg")}" x="{wx}" y="{wy + 30}" width="{ww}" height="{ww * jpg_groesse(shot)[1] / jpg_groesse(shot)[0]:.1f}"/>'
+            f'<rect x="{wx}" y="{wy}" width="{ww}" height="30" fill="#161a38"/>'
+            + "".join(f'<circle cx="{wx + 16 + i * 16}" cy="{wy + 15}" r="5" fill="{c}"/>' for i, c in enumerate(("#fb7185", "#fbbf24", "#5eead4")))
+            + f'<text x="{wx + min(ww, x + w - wx) / 2:.0f}" y="{wy + 19.5}" text-anchor="middle" font-family="{MONO}" font-size="12" fill="#7c84a8">~/{esc(repo)}</text>'
+            f'<rect x="{wx + .5}" y="{wy + .5}" width="{ww - 1}" height="{h * 2}" rx="12" fill="none" stroke="#fff" stroke-opacity=".15"/></g>')
 
 
-def mini_convert(x0, y0, w, p=""):
-    T, s, e, hold = 9.0, .8 / 9, 6.0 / 9, 8.2 / 9
-    return f'''<text x="{x0}" y="{y0 + 14}" font-family="{MONO}" font-size="16" fill="{FG}">Film (2019).mkv</text>
-  <text x="{x0 + w}" y="{y0 + 14}" text-anchor="end" font-family="{MONO}" font-size="15" fill="{MUT}">H.264 4K · 14,8 GB<animate attributeName="opacity" values="1;0;0;1" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>
-  <text x="{x0 + w}" y="{y0 + 14}" text-anchor="end" font-family="{MONO}" font-size="15" font-weight="700" fill="{FG}" opacity="0">✓ AV1 · 3,6 GB · −11,2 GB<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>
-  <rect x="{x0}" y="{y0 + 24}" width="{w}" height="7" rx="3.5" fill="{TRACK}"/>
-  <rect x="{x0}" y="{y0 + 24}" width="0" height="7" rx="3.5" fill="url(#{p}bar)"><animate attributeName="width" values="0;0;{w};{w};0" keyTimes="0;{s:.4f};{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite"/></rect>
-  <text x="{x0}" y="{y0 + 52}" font-family="{MONO}" font-size="14" fill="{MUT}">NVIDIA · AMD · Intel · CPU</text>'''
-
-
-def mini_stats(x0, y0, w, p=""):
-    """Die Leiste in der Taskleiste: Werte und 16 Kernbalken, die sich bewegen (wie strip.png)."""
-    rnd = random.Random(7)
-    h, bh = 50, 30  # Leiste, Balkenhöhe
-    bx, by = x0 + 92, y0 + 10
-    bars = []
-    for i in range(16):
-        vals = [rnd.uniform(.15, 1) for _ in range(5)]
-        vals.append(vals[0])
-        hs = ";".join(f"{v * bh:.1f}" for v in vals)
-        ys = ";".join(f"{by + bh - v * bh:.1f}" for v in vals)
-        bars.append(f'<rect x="{bx + i * 7}" y="{by + bh - vals[0] * bh:.1f}" width="5" height="{vals[0] * bh:.1f}" rx="1" fill="{KARTEN['Gimbo-Stats']['farbe']}">'
-                    f'<animate attributeName="height" values="{hs}" dur="4s" repeatCount="indefinite"/>'
-                    f'<animate attributeName="y" values="{ys}" dur="4s" repeatCount="indefinite"/></rect>')
-
-    def val(x, lab, v, col=FG):
-        return (f'<text x="{x}" y="{y0 + 21}" text-anchor="middle" font-size="12" fill="{MUT}">{lab}</text>'
-                f'<text x="{x}" y="{y0 + 41}" text-anchor="middle" font-size="17" font-weight="700" fill="{col}">{v}</text>')
-    return (f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="10" fill="{BG2}" stroke="{BD}"/>'
-            + val(x0 + 44, "CPU", "58 %")
-            + f'<rect x="{bx - 4}" y="{by - 2}" width="{16 * 7 + 6}" height="{bh + 4}" rx="3" fill="none" stroke="#fff" stroke-opacity=".18"/>'
-            + "".join(bars)
-            + val(x0 + 262, "GPU", "42°") + val(x0 + 346, "RAM", "27 %")
-            + f'<text x="{x0 + w - 16}" y="{y0 + 22}" text-anchor="end" font-size="14" fill="{FG}"><tspan fill="{MUT}">↓</tspan> 20,8 MB/s</text>'
-            + f'<text x="{x0 + w - 16}" y="{y0 + 41}" text-anchor="end" font-size="14" fill="{FG}"><tspan fill="{MUT}">↑</tspan> 843 KB/s</text>')
-
-
-def mini_launcher(x0, y0, w, p=""):
-    """Die großen Kacheln der Startseite (Mediathek, Videos, Musik), der weiße Fokus-Rahmen wandert wie mit der
-    Fernbedienung; rechts Uhr und Wetter."""
-    kacheln = [("Mediathek", "▣", "#5b7fe0", "#13245e"), ("Videos", "▶", "#8f322e", "#2c0b09"), ("Musik", "♪", "#2f6f48", "#07220f")]
-    gap, th = 10, 46
-    tw = (w - 150 - 2 * gap) / 3
+def knoepfe(t, k, x, y, fs=16, h=38):
+    """„↓ Laden“ in App-Farbe getönt und „Quellcode“ (die ganze Karte verlinkt aufs Repo)."""
     out = []
-    for i, (lab, g, c1, c2) in enumerate(kacheln):
-        x = x0 + i * (tw + gap)
-        out.append(f'<linearGradient id="{p}lk{i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c1}"/>'
-                   f'<stop offset="1" stop-color="{c2}"/></linearGradient>'
-                   f'<rect x="{x:.1f}" y="{y0}" width="{tw:.1f}" height="{th}" rx="9" fill="url(#{p}lk{i})"/>'
-                   f'<text x="{x + tw / 2:.1f}" y="{y0 + th / 2 + 5}" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">'
-                   f'<tspan font-size="13" fill-opacity=".85">{g}</tspan>  {lab}</text>')
-    xs = ";".join(f"{x0 - 3 + i * (tw + gap):.1f}" for i in [0, 1, 2, 1])
-    out.append(f'<rect x="{x0 - 3}" y="{y0 - 3}" width="{tw + 6:.1f}" height="{th + 6}" rx="11" fill="none" stroke="#fff" stroke-width="2.5">'
-               f'<animate attributeName="x" values="{xs}" dur="6s" repeatCount="indefinite" calcMode="discrete"/></rect>')
-    cx = x0 + w
-    out.append(f'<text x="{cx}" y="{y0 + 30}" text-anchor="end" font-size="34" font-weight="700" fill="#fff">10<tspan fill="{MUT}">:'
-               f'<animate attributeName="fill-opacity" values="1;1;.2;.2" keyTimes="0;.5;.5;1" dur="2s" repeatCount="indefinite"/></tspan>'
-               f'<tspan font-weight="300">30</tspan></text>'
-               f'<text x="{cx}" y="{y0 + 50}" text-anchor="end" font-size="14" fill="{MUT}">☀ 12° · Samstag</text>')
+    for lab, dl in (("↓ Laden", True), ("Quellcode", False)):
+        w = text_w(lab, fs, True) + 30
+        fill = mix(k["farbe"], t["card"], .16) if dl else t["card"]
+        rand, ro = (mix(k["farbe"], t["card"], .38), "1") if dl else (t["line"], t["l2"])
+        out.append(f'<rect x="{x}" y="{y}" width="{w:.0f}" height="{h}" rx="11" fill="{fill}" stroke="{rand}" stroke-opacity="{ro}"/>'
+                   f'<text x="{x + w / 2:.0f}" y="{y + h / 2 + fs * .36:.1f}" text-anchor="middle" font-size="{fs}" font-weight="700" fill="{t["text"]}">{lab}</text>')
+        x += w + 10
     return "".join(out)
 
 
-def mini_bench(x0, y0, w, p=""):
-    """Die vier Bereiche wie auf der Übersicht von Gimbo Bench: Balken laufen nacheinander voll, dann stehen die Punkte da.
-    Der Strich im Balken ist der Bezugs-PC (10 000), das Balkenende liegt bei 20 000."""
-    o = KARTEN["Gimbo-Bench"]["farbe"]
-    teile = [("Prozessor", o, 12810), ("Grafik", o, 14488), ("Speicher", o, 14027), ("Laufwerk", o, 22157)]
-    gap, T, hold = 16, 9.0, 8.2 / 9
-    cw = (w - 3 * gap) / 4
-    out = []
-    for i, (lab, col, pkt) in enumerate(teile):
-        x = x0 + i * (cw + gap)
-        s, e = (.6 + i * .9) / T, (.6 + i * .9 + 1.4) / T
-        bw = cw * min(pkt / 20000, 1)
-        zahl = f"{pkt:,}".replace(",", " ")
-        out.append(
-            f'<circle cx="{x + 4:.1f}" cy="{y0 + 9}" r="4" fill="{col}"/>'
-            f'<text x="{x + 14:.1f}" y="{y0 + 14}" font-size="14" fill="{MUT}">{lab}</text>'
-            f'<text x="{x:.1f}" y="{y0 + 39}" font-size="21" font-weight="700" fill="#fff" opacity="0">{zahl}'
-            f'<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>'
-            f'<text x="{x:.1f}" y="{y0 + 39}" font-size="21" font-weight="700" fill="{MUT2}">· · ·'
-            f'<animate attributeName="opacity" values="1;0;1;1" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>'
-            f'<rect x="{x:.1f}" y="{y0 + 48}" width="{cw:.1f}" height="6" rx="3" fill="{TRACK}"/>'
-            f'<rect x="{x:.1f}" y="{y0 + 48}" width="0" height="6" rx="3" fill="{col}">'
-            f'<animate attributeName="width" values="0;0;{bw:.1f};{bw:.1f};0" keyTimes="0;{s:.4f};{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite"/></rect>'
-            f'<rect x="{x + cw / 2 - .75:.1f}" y="{y0 + 45}" width="1.5" height="12" fill="#fff" fill-opacity=".75"/>')
-    return "".join(out)
+def meta(t, data, repo, k, x, y, fs):
+    v = version(data, repo)
+    return (f'<text x="{x}" y="{y}" font-size="{fs}" fill="{t["faint"]}"><tspan font-weight="700" fill="{t["plat"][k["plat"]]}">{esc(k["plat"])}</tspan>'
+            + (f' · {esc(v)}' if v else "") + '</text>')
 
 
-def mini_backup(x0, y0, w, p=""):
-    """Eine Sicherung läuft: Balken füllt sich, dann "erfolgreich" in Grün wie in der Aufgabenliste von Gimbo Backup."""
-    T, s, e, hold = 9.0, .8 / 9, 6.0 / 9, 8.2 / 9
-    gruen = "#57ab5a"
-    return f'''<text x="{x0}" y="{y0 + 14}" font-family="{MONO}" font-size="16" fill="{FG}">Windows-System → E:\\Backup</text>
-  <text x="{x0 + w}" y="{y0 + 14}" text-anchor="end" font-family="{MONO}" font-size="15" fill="{MUT}">nur Neues · 3,2 GB<animate attributeName="opacity" values="1;0;0;1" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>
-  <text x="{x0 + w}" y="{y0 + 14}" text-anchor="end" font-family="{MONO}" font-size="15" font-weight="700" fill="{gruen}" opacity="0">✓ erfolgreich<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>
-  <rect x="{x0}" y="{y0 + 24}" width="{w}" height="7" rx="3.5" fill="{TRACK}"/>
-  <rect x="{x0}" y="{y0 + 24}" width="0" height="7" rx="3.5" fill="url(#{p}bar)"><animate attributeName="width" values="0;0;{w};{w};0" keyTimes="0;{s:.4f};{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite"/></rect>
-  <text x="{x0}" y="{y0 + 52}" font-family="{MONO}" font-size="14" fill="{MUT}">Zeitplan · Echtzeit · USB-Platte</text>'''
-
-
-def mini_wall(x0, y0, w, p=""):
-    """Eine App will ins Netz: Pakete fliegen auf die Mauer zu, Gimbo Wall fragt, dann "blockiert" in Rot wie in der App.
-    Die Mauer steht in der App-Farbe (Indigo), dahinter kommt nichts an."""
-    T, e, hold = 9.0, 5.2 / 9, 8.2 / 9
-    rot, ind = "#e5534b", "#807cfc"
-    mx = x0 + w * .72  # Mauer
-    out = [f'<text x="{x0}" y="{y0 + 14}" font-family="{MONO}" font-size="16" fill="{FG}">notepad++.exe → 104.21.48.7</text>',
-           f'<text x="{x0 + w}" y="{y0 + 14}" text-anchor="end" font-family="{MONO}" font-size="15" fill="{MUT}">fragt …'
-           f'<animate attributeName="opacity" values="1;0;0;1" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>',
-           f'<text x="{x0 + w}" y="{y0 + 14}" text-anchor="end" font-family="{MONO}" font-size="15" font-weight="700" fill="{rot}" opacity="0">✕ blockiert'
-           f'<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;{e:.4f};{hold:.4f};1" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/></text>',
-           f'<rect x="{x0}" y="{y0 + 26}" width="{w}" height="3" rx="1.5" fill="{TRACK}"/>']
-    # Pakete: starten links, prallen an der Mauer ab und verblassen
-    for i in range(4):
-        b = i * 1.1
-        ziel = mx - 16
-        out.append(f'<rect x="{x0}" y="{y0 + 23}" width="10" height="9" rx="2" fill="{MUT}" opacity="0">'
-                   f'<animate attributeName="x" values="{x0};{x0};{ziel:.1f};{ziel - 6:.1f};{ziel - 6:.1f}" keyTimes="0;{b / T:.4f};{(b + 1.6) / T:.4f};{(b + 1.9) / T:.4f};1" dur="{T}s" repeatCount="indefinite"/>'
-                   f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{b / T:.4f};{(b + .1) / T:.4f};{(b + 1.6) / T:.4f};{(b + 2.1) / T:.4f};1" dur="{T}s" repeatCount="indefinite"/>'
-                   f'<animate attributeName="fill" values="{MUT};{MUT};{rot};{rot}" keyTimes="0;{(b + 1.55) / T:.4f};{(b + 1.6) / T:.4f};1" dur="{T}s" repeatCount="indefinite"/></rect>')
-    # Mauer aus Ziegeln (drei Reihen, versetzt)
-    for r in range(3):
-        for c in range(3 if r % 2 else 2):
-            bx = mx + (c * 15) - (7.5 if r % 2 else 0)
-            bw = 7 if r % 2 and c in (0, 2) else 13  # versetzte Reihe mit halben Ziegeln am Rand
-            if r % 2 and c == 0:
-                bx += 7.5 - 1
-            out.append(f'<rect x="{bx:.1f}" y="{y0 + 16 + r * 7.5:.1f}" width="{bw}" height="6" rx="1.2" fill="{ind}"/>')
-    out.append(f'<text x="{x0}" y="{y0 + 52}" font-family="{MONO}" font-size="14" fill="{MUT}">Fragen · Erlauben · Blockieren</text>')
-    return "".join(out)
-
-
-ANIM = {"wall": mini_wall, "defrag": lambda x, y, w, p: mini_defrag(x + 2, y + 4, 37, p), "convert": mini_convert,
-        "stats": mini_stats, "launcher": mini_launcher, "bench": mini_bench, "backup": mini_backup}
-
-
-CH_K = 520  # Höhe der kleinen Karte (Dreierreihe): ohne Punkteliste, Schrift größer, damit sie verkleinert lesbar bleibt
-
-
-def karte(data, repo, shots, p, klein=False):
-    """Eine Karte (600 breit, Höhe CH) als SVG-Gruppe: oben ein vergrößerter Ausschnitt der App im Fenster (blendet nach
-    unten aus), darunter Icon mit Name und Abzeichen, Text und kleine Animation. p = Präfix für die ids.
-    klein=True: für die Reihe mit drei Karten (wird stärker verkleinert), Höhe CH_K."""
+def karte(t, data, repo, shots, out):
     k = KARTEN[repo]
     shot, icon = os.path.join(shots, k["key"] + ".jpg"), os.path.join(shots, k["key"] + "-icon.png")
-    wx, wy, sw, sh = 20, 20, CW - 40, 236  # Fenster mit Screenshot (Ausschnitt passt genau in 560 × 202)
-    H = CH_K if klein else CH
-    rx, rand = (27, 3) if klein else (18, 2)  # Ecken und Rahmen nach dem Verkleinern gleich wie bei den großen Karten
-    if klein:
-        ix, iy, isz, nx, ny, nfs, cy, chh, cfs = 22, 270, 84, 120, 306, 40, 320, 32, 19
-    else:
-        ix, iy, isz, nx, ny, nfs, cy, chh, cfs = 22, 272, 66, 100, 299, 31, 311, 27, 15
-    cx, chip_svg = nx, []
-    for lab, col in chips_for(data, repo):
-        w = text_w(lab, cfs, True) + cfs * 1.45
-        chip_svg.append(f'<rect x="{cx:.0f}" y="{cy}" width="{w:.0f}" height="{chh}" rx="{chh / 2}" fill="{col}" fill-opacity=".14" stroke="{col}" stroke-opacity=".55"/>'
-                        f'<text x="{cx + w / 2:.0f}" y="{cy + chh / 2 + cfs * .37:.1f}" text-anchor="middle" font-size="{cfs}" font-weight="600" fill="{col}">{esc(lab)}</text>')
-        cx += w + 8
-    if klein:
-        texte = (f'<text x="24" y="400" font-size="27" fill="{FG}">{esc(k["de"])}</text>'
-                 f'<text x="24" y="432" font-size="21" fill="{MUT}">{esc(k["en"])}</text>')
-        anim = ANIM[k["anim"]](24, 452, CW - 48, p)
-    else:
-        feat = "".join(f'<text x="24" y="{446 + i * 26}"><tspan fill="{k['farbe']}">›</tspan> {esc(f)}</text>' for i, f in enumerate(k["feats"]))
-        texte = (f'<text x="24" y="382" font-size="22" fill="{FG}">{esc(k["de"])}</text>'
-                 f'<text x="24" y="408" font-size="17" fill="{MUT}">{esc(k["en"])}</text>'
-                 f'<g font-family="{MONO}" font-size="16" fill="{MUT}">{feat}</g>')
-        anim = ANIM[k["anim"]](24, 496, CW - 48, p)
-    defs = f"""{defs_bg(p + "bg")}
-    <clipPath id="{p}c"><rect x="1" y="1" width="{CW - 2}" height="{H - 2}" rx="{rx}"/></clipPath>
-    <clipPath id="{p}w"><rect x="{wx}" y="{wy}" width="{sw}" height="{sh}" rx="12"/></clipPath>
-    <linearGradient id="{p}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG}" stop-opacity="0"/><stop offset="1" stop-color="{BG}" stop-opacity=".95"/></linearGradient>
-    <filter id="{p}s" x="-10%" y="-10%" width="120%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="10"/><feOffset dy="8"/>
-      <feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <linearGradient id="{p}bar" x1="0" x2="1"><stop offset="0" stop-color="{k['farbe']}" stop-opacity=".7"/><stop offset="1" stop-color="{k['farbe']}"/></linearGradient>"""
-    body = f"""<g clip-path="url(#{p}c)">
-    <rect width="{CW}" height="{H}" fill="url(#{p}bg)"/><rect width="{CW}" height="{H}" fill="url(#{p}bgp)"/><rect width="{CW}" height="{H}" fill="url(#{p}bgt)"/>
-    {stars(CW, H, 12, sum(map(ord, repo)) + 3)}
-    <g filter="url(#{p}s)"><rect x="{wx}" y="{wy}" width="{sw}" height="{sh}" rx="12" fill="{BG2}"/></g>
-    <g clip-path="url(#{p}w)">
-      <image href="{b64file(shot, 'image/jpeg')}" x="{wx}" y="{wy + 34}" width="{sw}" height="{sh - 34}" preserveAspectRatio="xMidYMin slice"/>
-      <rect x="{wx}" y="{wy + sh - 56}" width="{sw}" height="56" fill="url(#{p}f)"/>
-      {chrome(wx, wy, sw, "~/" + repo, 0)}
-    </g>
-    <rect x="{wx + .5}" y="{wy + .5}" width="{sw - 1}" height="{sh - 1}" rx="12" fill="none" stroke="#fff" stroke-opacity=".08"/>
-  </g>
-  <rect x="1" y="1" width="{CW - 2}" height="{H - 2}" rx="{rx}" fill="none" stroke="{BD}" stroke-width="{rand}"/>
-  <image href="{b64file(icon, 'image/png')}" x="{ix}" y="{iy}" width="{isz}" height="{isz}"/>
-  <text x="{nx}" y="{ny}" font-size="{nfs}" font-weight="700" fill="#fff">{esc(k["name"])}</text>
-  {"".join(chip_svg)}
-  {texte}
-  {anim}"""
-    return defs, body
+    d, b = buehne("k", k, repo, shot, 12, 12, CW - 24, 236, 56, 40, 610)
+    inhalt = (f'<rect x="1" y="1" width="{CW - 2}" height="{CH - 2}" rx="22" fill="{t["card"]}" stroke="{t["line"]}" stroke-opacity="{t["l2"]}" stroke-width="1.5"/>'
+              + b
+              + f'<rect x="24" y="204" width="92" height="92" rx="25" fill="{t["card"]}"/>'
+              f'<image href="{b64file(icon, "image/png")}" x="30" y="210" width="80" height="80"/>'
+              f'<text x="130" y="284" font-size="26" font-weight="700" letter-spacing="-.5" fill="{t["text"]}">{esc(k["name"])}</text>'
+              + meta(t, data, repo, k, 131, 310, 16)
+              + f'<text x="28" y="352" font-size="19.5" fill="{t["text"]}">{esc(k["de"])}</text>'
+              f'<text x="28" y="378" font-size="15.5" font-style="italic" fill="{t["faint"]}">{esc(k["en"])}</text>'
+              + knoepfe(t, k, 28, 400))
+    svg_datei(out, CW, CH, f'{k["name"]} – {k["de"]}', inhalt, schriften("r", "b", "m") + d)
 
 
-BW, BH = 1000, 364  # breiter Banner für NUMMER1 (so breit wie das Terminal)
-
-
-def banner(data, repo, shots, p):
-    """Breiter Banner (BW × BH) als SVG-Gruppe: links Icon, Name, Abzeichen, Frage, Punkte und die Balken-Animation,
-    rechts die App im Fenster (Übersicht mit Gesamtwert), Rahmen und Farben wie die Karten."""
+def karte_breit(t, data, repo, shots, out):
     k = KARTEN[repo]
     shot = os.path.join(shots, k["key"] + "-breit.jpg")
     if not os.path.exists(shot):
         shot = os.path.join(shots, k["key"] + ".jpg")
     icon = os.path.join(shots, k["key"] + "-icon.png")
-    wx, wy, ww, wh = 500, 22, BW - 522, BH - 44
-    sw = 1.6  # Rahmenstärke wie bei den verkleinerten Karten
-    cx, chip_svg = 124, []
-    for lab, col in [("Neu · New", NEU)] + chips_for(data, repo):
-        w = text_w(lab, 14, True) + 20
-        chip_svg.append(f'<rect x="{cx:.0f}" y="84" width="{w:.0f}" height="25" rx="12.5" fill="{col}" fill-opacity=".14" stroke="{col}" stroke-opacity=".55"/>'
-                        f'<text x="{cx + w / 2:.0f}" y="101" text-anchor="middle" font-size="14" font-weight="600" fill="{col}">{esc(lab)}</text>')
-        cx += w + 7
-    feat = "".join(f'<text x="28" y="{232 + i * 23}"><tspan fill="{k['farbe']}">›</tspan> {esc(f)}</text>' for i, f in enumerate(k["feats"]))
-    defs = f"""{defs_bg(p + "bg")}
-    <clipPath id="{p}c"><rect x="1" y="1" width="{BW - 2}" height="{BH - 2}" rx="15"/></clipPath>
-    <clipPath id="{p}w"><rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="11"/></clipPath>
-    <linearGradient id="{p}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG}" stop-opacity="0"/><stop offset="1" stop-color="{BG}" stop-opacity=".95"/></linearGradient>
-    <radialGradient id="{p}g" cx=".74" cy=".5" r=".45"><stop offset="0" stop-color="{BG}" stop-opacity="0"/><stop offset="1" stop-color="{BG}" stop-opacity="0"/></radialGradient>
-    <filter id="{p}s" x="-10%" y="-10%" width="120%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="10"/><feOffset dy="8"/>
-      <feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>"""
-    body = f"""<g clip-path="url(#{p}c)">
-    <rect width="{BW}" height="{BH}" fill="url(#{p}bg)"/><rect width="{BW}" height="{BH}" fill="url(#{p}bgp)"/><rect width="{BW}" height="{BH}" fill="url(#{p}bgt)"/>
-    <rect width="{BW}" height="{BH}" fill="url(#{p}g)"/>
-    {stars(BW, BH, 16, sum(map(ord, repo)) + 11)}
-    <g filter="url(#{p}s)"><rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="11" fill="{BG2}"/></g>
-    <g clip-path="url(#{p}w)">
-      <image href="{b64file(shot, 'image/jpeg')}" x="{wx}" y="{wy + 34}" width="{ww}" height="{wh - 34}" preserveAspectRatio="xMidYMin slice"/>
-      <rect x="{wx}" y="{wy + wh - 50}" width="{ww}" height="50" fill="url(#{p}f)"/>
-      {chrome(wx, wy, ww, "~/" + repo, 0)}
-    </g>
-    <rect x="{wx + .5}" y="{wy + .5}" width="{ww - 1}" height="{wh - 1}" rx="11" fill="none" stroke="#fff" stroke-opacity=".08"/>
-  </g>
-  <rect x="1" y="1" width="{BW - 2}" height="{BH - 2}" rx="15" fill="none" stroke="{BD}" stroke-width="{sw}"/>
-  <image href="{b64file(icon, 'image/png')}" x="26" y="28" width="84" height="84"/>
-  <text x="124" y="68" font-size="40" font-weight="700" fill="#fff">{esc(k["name"])}</text>
-  {"".join(chip_svg)}
-  <text x="28" y="166" font-size="26" font-weight="600" fill="{FG}">{esc(k["titel"])}</text>
-  <text x="28" y="194" font-size="18" fill="{MUT}">{esc(k["titel_en"])}</text>
-  <g font-family="{MONO}" font-size="15" fill="{MUT}">{feat}</g>
-  {mini_bench(28, 284, 444, p)}"""
-    return defs, body
+    d, b = buehne("b", k, repo, shot, 456, 12, BW - 468, BH - 24, 494, 44, 620)
+    neu = "Neu · New"
+    nw = text_w(neu, 13, True) + 22
+    feat = "".join(f'<text x="34" y="{266 + i * 24}"><tspan fill="{k["farbe"]}">›</tspan> {esc(f)}</text>' for i, f in enumerate(k["feats"]))
+    inhalt = (f'<rect x="1" y="1" width="{BW - 2}" height="{BH - 2}" rx="22" fill="{t["card"]}" stroke="{t["line"]}" stroke-opacity="{t["l2"]}" stroke-width="1.5"/>'
+              + b
+              + f'<image href="{b64file(icon, "image/png")}" x="30" y="30" width="84" height="84"/>'
+              f'<text x="130" y="72" font-size="34" font-weight="700" letter-spacing="-1.2" fill="{t["text"]}">{esc(k["name"])}</text>'
+              f'<rect x="131" y="86" width="{nw:.0f}" height="24" rx="12" fill="{mix(k["farbe"], t["card"], .16)}" stroke="{mix(k["farbe"], t["card"], .45)}"/>'
+              f'<text x="{131 + nw / 2:.0f}" y="102.5" text-anchor="middle" font-size="13" font-weight="700" fill="{t["text"]}">{neu}</text>'
+              + meta(t, data, repo, k, 131 + nw + 12, 103, 15)
+              + f'<text x="32" y="168" font-size="23" font-weight="700" letter-spacing="-.5" fill="{t["text"]}">{esc(k["titel"])}</text>'
+              f'<text x="32" y="194" font-size="15.5" font-style="italic" fill="{t["faint"]}">{esc(k["titel_en"])}</text>'
+              f'<text x="32" y="234" font-size="17.5" fill="{t["muted"]}">{esc(k["de"])}</text>'
+              f'<g font-family="{MONO}" font-size="14" fill="{t["muted"]}">{feat}</g>'
+              + knoepfe(t, k, 32, 322))
+    svg_datei(out, BW, BH, f'{k["name"]} – {k["de"]}', inhalt, schriften("r", "b", "m") + d)
+
+
+def einzeln(data, shots, target):
+    """Jede Karte als eigenes Bild je Fassung (hell|dunkel/karten/<Repo>.svg), NUMMER1 als breite Karte (-breit.svg).
+    Gibt die sichtbaren Repos in Reihenfolge zurück."""
+    repos = [r for r in KARTEN if os.path.exists(os.path.join(shots, KARTEN[r]["key"] + ".jpg")) and sichtbar(data, r)]
+    for name, t in THEMEN.items():
+        for r in repos:
+            if r == NUMMER1:
+                karte_breit(t, data, r, shots, os.path.join(target, name, "karten", r + "-breit.svg"))
+            else:
+                karte(t, data, r, shots, os.path.join(target, name, "karten", r + ".svg"))
+    return repos
 
 
 # Weitere Apps unter den Karten als Kacheln (Icon, Name, Kurztext), je Kachel ein eigenes Bild mit eigenem Link.
@@ -727,52 +693,42 @@ def neue_eintraege(data, shots, bekannt):
 KW, KH = 272, 60  # Kachelgröße: feste Breite, drei nebeneinander auf breiter Spalte, sonst zwei oder eine je Reihe
 
 
-def einzeln(data, shots, target):
-    """Jede Karte als eigenes Bild (karten/<Repo>.svg), damit jede im README auf ihr Repo verlinkt; NUMMER1 zusätzlich als
-    breiter Banner (karten/<Repo>-breit.svg). Gibt die sichtbaren Repos in Reihenfolge zurück."""
-    out = os.path.join(target, "karten")
-    os.makedirs(out, exist_ok=True)
-    repos = [r for r in KARTEN if os.path.exists(os.path.join(shots, KARTEN[r]["key"] + ".jpg")) and sichtbar(data, r)]
-
-    def svg(w, h, label, part):
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="{STACK}" '
-                f'role="img" aria-label="{esc(label)}">\n  <defs>{part[0]}</defs>\n  {part[1]}\n</svg>')
-    for i, r in enumerate(repos):
-        k = KARTEN[r]
-        open(os.path.join(out, r + ".svg"), "w", encoding="utf-8").write(svg(CW, CH, f'{k["name"]} – {k["de"]}', karte(data, r, shots, f"k{i}")))
-    if NUMMER1 in repos:
-        k = KARTEN[NUMMER1]
-        open(os.path.join(out, NUMMER1 + "-breit.svg"), "w", encoding="utf-8").write(svg(BW, BH, f'{k["name"]} – {k["de"]}', banner(data, NUMMER1, shots, "b")))
-    return repos
-
-
 def kacheln(data, shots, target):
-    """Kacheln der weiteren Apps (karten/k-<Repo>.svg) im Stil der Knöpfe darunter. Gibt die Einträge in Reihenfolge zurück."""
-    out = os.path.join(target, "karten")
-    os.makedirs(out, exist_ok=True)
+    """Kacheln der weiteren Apps (hell|dunkel/karten/k-<Repo>.svg): Karte mit Streifen in App-Farbe, Icon, Name,
+    Kurztext. Gibt die Einträge in Reihenfolge zurück."""
     liste = [a for a in profil_apps() if a["repo"] not in KARTEN and sichtbar(data, a["repo"])]
     liste += neue_eintraege(data, shots, {a["repo"] for a in profil_apps()} | set(KARTEN))
     for a in liste:
         icon = os.path.join(shots, "k-" + a["repo"] + ".png")
-        if os.path.exists(icon):
-            bild = f'<image x="12" y="{(KH - 40) // 2}" width="40" height="40" href="{b64file(icon, 'image/png')}"/>'
-        else:  # ohne Icon: Anfangsbuchstaben wie auf der Website
-            kurz = "".join(w[0] for w in a["name"].split()[:2]).upper()
-            bild = (f'<rect x="12" y="{(KH - 40) // 2}" width="40" height="40" rx="10" fill="{BG2}" stroke="{BD}"/>'
-                    f'<text x="32" y="{KH // 2 + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="{MUT}">{esc(kurz)}</text>')
-        s = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {KW} {KH}" width="{KW}" height="{KH}" font-family="{STACK}" role="img" aria-label="{esc(a['name'])}: {esc(a['kurz'])}">
-  <rect x="1" y="1" width="{KW - 2}" height="{KH - 2}" rx="14" fill="{BG}" stroke="{BD}" stroke-width="1.5"/>
-  {bild}
-  <text x="64" y="{KH // 2 - 3}" font-size="15.5" font-weight="600" fill="{FG}">{esc(a['name'])}</text>
-  <text x="64" y="{KH // 2 + 16}" font-size="12.5" fill="{MUT}">{esc(a['kurz'])}</text>
-</svg>"""
-        open(os.path.join(out, "k-" + a["repo"] + ".svg"), "w", encoding="utf-8").write(s)
+        col = a.get("col") or "#8a8178"
+        for name, t in THEMEN.items():
+            if os.path.exists(icon):
+                bild = f'<image x="16" y="{(KH - 38) // 2}" width="38" height="38" href="{b64file(icon, "image/png")}"/>'
+            else:  # ohne Icon: Anfangsbuchstaben in App-Farbe wie auf der Website
+                kurz = "".join(w[0] for w in a["name"].split()[:2]).upper()
+                bild = (f'<rect x="16" y="{(KH - 38) // 2}" width="38" height="38" rx="10" fill="{col}"/>'
+                        f'<text x="35" y="{KH // 2 + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">{esc(kurz)}</text>')
+            inhalt = (f'<clipPath id="c"><rect x="1" y="1" width="{KW - 2}" height="{KH - 2}" rx="14"/></clipPath>'
+                      f'<g clip-path="url(#c)"><rect width="{KW}" height="{KH}" fill="{t["card"]}"/><rect width="4" height="{KH}" fill="{col}"/></g>'
+                      f'<rect x="1" y="1" width="{KW - 2}" height="{KH - 2}" rx="14" fill="none" stroke="{t["line"]}" stroke-opacity="{t["l2"]}" stroke-width="1.5"/>'
+                      f'{bild}<text x="66" y="{KH // 2 - 3}" font-size="15.5" font-weight="700" fill="{t["text"]}">{esc(a["name"])}</text>'
+                      f'<text x="66" y="{KH // 2 + 16}" font-size="12.5" fill="{t["faint"]}">{esc(a["kurz"])}</text>')
+            svg_datei(os.path.join(target, name, "karten", "k-" + a["repo"] + ".svg"), KW, KH, f'{a["name"]}: {a["kurz"]}', inhalt)
     return liste
+
+
+def bild_md(pfad, alt, breite=None, hoehe=None, prefix="assets/"):
+    """Ein Bild je Fassung, GitHub blendet das jeweils andere aus (#gh-…-mode-only). Anders als <picture> bleibt so der
+    Link drumherum erhalten (aus <picture> in einem Link zieht GitHub das Bild heraus und verlinkt es auf sich selbst)."""
+    gr = (f' width="{breite}"' if breite else "") + (f' height="{hoehe}"' if hoehe else "")
+    alt = esc(alt)
+    return (f'<img src="{prefix}hell/{pfad}#gh-light-mode-only"{gr} alt="{alt}">'
+            f'<img src="{prefix}dunkel/{pfad}#gh-dark-mode-only"{gr} alt="{alt}">')
 
 
 def kacheln_md(liste, prefix):
     """README-Block der Kacheln (zwischen <!-- kacheln --> und <!-- /kacheln -->, den die Action bei neuen Repos neu schreibt)."""
-    zeilen = [f'<a href="{U}{a["repo"]}"><img src="{prefix}karten/k-{a["repo"]}.svg" width="{KW}" alt="{esc(a["alt"]).replace(chr(34), "&quot;")}"></a>'
+    zeilen = [f'<a href="{U}{a["repo"]}">{bild_md("karten/k-" + a["repo"] + ".svg", a["alt"], KW, prefix=prefix)}</a>'
               for a in liste]
     return "<!-- kacheln -->\n" + "\n".join(zeilen) + "\n<!-- /kacheln -->"
 
@@ -791,91 +747,74 @@ def readme_kacheln(readme, liste, prefix="assets/"):
     return neu != alt
 
 
-def entdecken(data, out):
-    """Knopf "Alle Projekte · All projects" im Stil des Unterstützen-Knopfs: zwei Augen schauen sich um und blinzeln
-    (selbst gezeichnet, keine Emoji, sieht überall gleich aus), dazu die Zahl der öffentlichen Repos (zählt neue mit)."""
-    n = len(data["repos"])
-    chip = f"{n} Repos"
-    cw = text_w(chip, 13, True) + 20
-    t1, t2 = "Alle Projekte", "· All projects"
-    xm = 62 + text_w(t1, 16, True) + 8
-    W, H = round(xm + text_w(t2, 15) + 18 + cw + 12), 46
-    cx = W - 12 - cw
-    # Pupillen: geradeaus, links, rechts, kurz nach oben rechts (wie ein Blick über die Seite), dann wieder geradeaus
-    px = "0;0;-3.2;-3.2;3.2;3.2;2.4;0;0"
-    py = "0;0;0;0;0;0;-2;0;0"
-    kt = "0;.12;.2;.38;.46;.62;.7;.8;1"
+# ---------- Knöpfe wie auf der Website: hiarni.com dunkel gefüllt, die anderen hell mit Rand ----------
+def knopf(t, out, label, voll, symbol, teile, rechts=None, x=52):
+    """teile: [(Text, Größe, fett, Farbe)], rechts: (Text, Chip?) am Ende. Breite ergibt sich aus dem Text."""
+    H = 46
+    txt = []
+    for s, fs, fett, col in teile:
+        txt.append(f'<text x="{x:.0f}" y="29" font-size="{fs}" font-weight="{700 if fett else 400}" fill="{col}">{esc(s)}</text>')
+        x += text_w(s, fs, fett) + 7
+    chip = ""
+    if rechts:
+        s, als_chip = rechts
+        cw = text_w(s, 13, True) + (20 if als_chip else 0)
+        cx = x + 6
+        if als_chip:
+            chip = (f'<rect x="{cx:.0f}" y="11" width="{cw:.0f}" height="24" rx="12" fill="{t["bg2"]}"/>'
+                    f'<text x="{cx + cw / 2:.0f}" y="27.5" text-anchor="middle" font-size="13" font-weight="700" fill="{t["faint"]}">{esc(s)}</text>')
+        else:
+            chip = f'<text x="{cx:.0f}" y="28.5" font-size="13" font-weight="700" fill="{t["faint"]}">{esc(s)}</text>'
+        x = cx + cw + 4
+    W = round(x + 14)
+    grund = (f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="13" fill="{t["ink"]}"/>' if voll else
+             f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="13" fill="{t["card"]}" stroke="{t["line"]}" stroke-opacity="{t["l2"]}" stroke-width="1.5"/>')
+    svg_datei(out, W, H, label, grund + symbol + "".join(txt) + chip)
+
+
+def knoepfe_alle(t, data, ziel):
+    globus = (f'<g transform="translate(30 23)" fill="none" stroke="{t["inktext"]}" stroke-width="1.6">'
+              f'<circle r="9"/><path d="M-9 0 H9 M-7.6 -4.8 H7.6 M-7.6 4.8 H7.6"/>'
+              f'<ellipse rx="4" ry="9"><animate attributeName="rx" values="9;0.6;9" dur="3.2s" repeatCount="indefinite"/></ellipse></g>')
+    knopf(t, os.path.join(ziel, "website.svg"), "Website hiarni.com", True, globus,
+          [("hiarni.com", 16, True, t["inktext"]), ("· Website", 15, False, mix(t["inktext"], t["ink"], .7))])
+    # Augen schauen sich um und blinzeln (selbst gezeichnet, keine Emoji)
+    px, py, kt = "0;0;-3.2;-3.2;3.2;3.2;2.4;0;0", "0;0;0;0;0;0;-2;0;0", "0;.12;.2;.38;.46;.62;.7;.8;1"
+
     def auge(x):
         return (f'<g transform="translate({x} 23)"><g>'
                 f'<animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 .1;1 1;1 1" keyTimes="0;.86;.89;.92;1" dur="6s" repeatCount="indefinite"/>'
-                f'<ellipse rx="8.2" ry="9.6" fill="#f8fafc"/>'
-                f'<circle r="4.3" fill="#0c0f27"><animate attributeName="cx" values="{px}" keyTimes="{kt}" dur="6s" repeatCount="indefinite"/>'
-                f'<animate attributeName="cy" values="{py}" keyTimes="{kt}" dur="6s" repeatCount="indefinite"/></circle>'
-                f'<circle r="1.4" cx="1.3" cy="-1.6" fill="#fff"><animate attributeName="cx" values="{";".join(f"{float(v) + 1.3:.1f}" for v in px.split(";"))}" keyTimes="{kt}" dur="6s" repeatCount="indefinite"/>'
-                f'<animate attributeName="cy" values="{";".join(f"{float(v) - 1.6:.1f}" for v in py.split(";"))}" keyTimes="{kt}" dur="6s" repeatCount="indefinite"/></circle>'
-                f'</g></g>')
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{STACK}" role="img" aria-label="Alle Projekte · All projects · {chip}">
-  
-  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{H / 2 - 1}" fill="#212830"/>
-  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{H / 2 - 1}" fill="none" stroke="{BD}" stroke-width="1.5"/>
-  {auge(25)}{auge(43)}
-  <text x="62" y="29" font-size="16" font-weight="600" fill="{FG}">{t1}</text>
-  <text x="{xm:.0f}" y="29" font-size="15" fill="{MUT}">{t2}</text>
-  <rect x="{cx:.0f}" y="11" width="{cw:.0f}" height="24" rx="12" fill="{TRACK}" stroke="{BD}"/>
-  <text x="{cx + cw / 2:.0f}" y="27.5" text-anchor="middle" font-size="13" font-weight="700" fill="{MUT}">{chip}</text>
-</svg>"""
-    open(out, "w", encoding="utf-8").write(svg)
-
-
-def spenden(out):
-    """Kleiner Knopf "Unterstützen · Support" im Stil der Karten (verlinkt im README auf PayPal)."""
-    W, H, TOP = 300, 46, 0  # steht neben "Alle Projekte", gleiche Höhe (TOP: Luft nach oben, falls er allein steht)
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {-TOP} {W} {H + TOP}" width="{W}" height="{H + TOP}" font-family="{STACK}" role="img" aria-label="Unterstützen · Support">
-  
-  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{H / 2 - 1}" fill="#212830"/>
-  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{H / 2 - 1}" fill="none" stroke="{BD}" stroke-width="1.5"/>
-  <g transform="translate(30 24)"><path d="M0 8 l-8.5-8.2 a5.2 5.2 0 0 1 8.5-6.3 a5.2 5.2 0 0 1 8.5 6.3 z" fill="#db61a2">
-    <animateTransform attributeName="transform" type="scale" values="1;1.14;1;1" keyTimes="0;.12;.24;1" dur="2.4s" repeatCount="indefinite"/></path></g>
-  <text x="50" y="29" font-size="16" font-weight="600" fill="{FG}">Unterstützen</text>
-  <text x="151" y="29" font-size="15" fill="{MUT}">· Support</text>
-  <text x="{W - 20}" y="29" text-anchor="end" font-size="13" font-weight="700" fill="{MUT}">PayPal</text>
-</svg>'''
-    open(out, "w", encoding="utf-8").write(svg)
-
-
-def website(out):
-    """Knopf "Website · hiarni.com" im Stil des Unterstützen-Knopfs: ein Globus, dessen Längengrad sich dreht."""
-    t1, t2 = "Website", "hiarni.com"
-    xm = 50 + text_w(t1, 16, True) + 8
-    W, H = round(xm + text_w(t2, 15) + 22), 46
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{STACK}" role="img" aria-label="Website hiarni.com">
-  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{H / 2 - 1}" fill="#212830"/>
-  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{H / 2 - 1}" fill="none" stroke="{BD}" stroke-width="1.5"/>
-  <g transform="translate(30 23)" fill="none" stroke="#58a6ff" stroke-width="1.6">
-    <circle r="9"/><path d="M-9 0 H9 M-7.6 -4.8 H7.6 M-7.6 4.8 H7.6"/>
-    <ellipse rx="4" ry="9"><animate attributeName="rx" values="9;0.6;9" dur="3.2s" repeatCount="indefinite"/></ellipse>
-  </g>
-  <text x="50" y="29" font-size="16" font-weight="600" fill="{FG}">{t1}</text>
-  <text x="{xm}" y="29" font-size="15" fill="{MUT}">{t2}</text>
-</svg>'''
-    open(out, "w", encoding="utf-8").write(svg)
+                f'<ellipse rx="8.2" ry="9.6" fill="#ffffff" stroke="{t["line"]}" stroke-opacity="{t["l2"]}"/>'
+                f'<circle r="4.3" fill="#1d1a28"><animate attributeName="cx" values="{px}" keyTimes="{kt}" dur="6s" repeatCount="indefinite"/>'
+                f'<animate attributeName="cy" values="{py}" keyTimes="{kt}" dur="6s" repeatCount="indefinite"/></circle></g></g>')
+    n = len(data["repos"])
+    knopf(t, os.path.join(ziel, "entdecken.svg"), f"Alle Projekte · All projects · {n} Repos", False, auge(23) + auge(41),
+          [("Alle Projekte", 16, True, t["text"]), ("· All projects", 15, False, t["faint"])], (f"{n} Repos", True), x=62)
+    herz = (f'<g transform="translate(30 24)"><path d="M0 8 l-8.5-8.2 a5.2 5.2 0 0 1 8.5-6.3 a5.2 5.2 0 0 1 8.5 6.3 z" fill="{t["pink"]}">'
+            f'<animateTransform attributeName="transform" type="scale" values="1;1.14;1;1" keyTimes="0;.12;.24;1" dur="2.4s" repeatCount="indefinite"/></path></g>')
+    knopf(t, os.path.join(ziel, "spenden.svg"), "Unterstützen · Support (PayPal)", False, herz,
+          [("Unterstützen", 16, True, t["text"]), ("· Support", 15, False, t["faint"])], ("PayPal", False))
 
 
 def build(target, cache=None):
     os.makedirs(target, exist_ok=True)
     data = load(cache)
-    terminal(script_wide(data), os.path.join(target, "terminal.svg"), 1000, 15.5, 25,
-             "~/hiarni — pwsh — 120×30", "UTF-8   pwsh   Österreich · Austria")
-    terminal(script_phone(data), os.path.join(target, "terminal-handy.svg"), 540, 17.5, 27,
-             "~/hiarni", "Österreich")
-    spenden(os.path.join(target, "spenden.svg"))
-    website(os.path.join(target, "website.svg"))
-    entdecken(data, os.path.join(target, "entdecken.svg"))
-    shots = os.path.join(target, "shots")  # Screenshots und Icons für die Karten
-    einzeln(data, shots, target)  # Karten einzeln, jede mit eigenem Link (ersetzt das frühere Sammelbild fokus.svg)
+    shots = os.path.join(target, "shots")  # Screenshots und Icons für Karten und Terminal
+    terminal(script_wide(data, shots), os.path.join(target, "terminal.svg"), 1000, 15.5, 26,
+             "hiarni@austria: ~/gimbo", "UTF-8   pwsh   Österreich · Austria")
+    terminal(script_phone(data, shots), os.path.join(target, "terminal-handy.svg"), 540, 17.5, 28,
+             "~/gimbo", "Österreich")
+    for name, t in THEMEN.items():
+        ziel = os.path.join(target, name)
+        os.makedirs(ziel, exist_ok=True)
+        kopf(t, data, os.path.join(ziel, "kopf.svg"))
+        kopf(t, data, os.path.join(ziel, "kopf-handy.svg"), handy=True)
+        for key in ABSCHNITTE:
+            abschnitt(t, key, os.path.join(ziel, f"abschnitt-{key}.svg"))
+            abschnitt(t, key, os.path.join(ziel, f"abschnitt-{key}-handy.svg"), handy=True)
+        knoepfe_alle(t, data, ziel)
+    einzeln(data, shots, target)
     data["kacheln"] = kacheln(data, shots, target)
-    gimbo_mann.bild(os.path.join(target, "gimbo.svg"))
-    gimbo_mann.bild(os.path.join(target, "gimbo-handy.svg"), handy=True)
     return data
 
 

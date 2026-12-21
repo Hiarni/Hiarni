@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 313 46" width="313" height="46" font-family="Inter,'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" role="img" aria-label="Unterstützen · Support (PayPal)">
+<defs></defs>
+<rect x="1" y="1" width="311" height="44" rx="13" fill="#25201a" stroke="#fff0dc" stroke-opacity=".15" stroke-width="1.5"/><g transform="translate(30 24)"><path d="M0 8 l-8.5-8.2 a5.2 5.2 0 0 1 8.5-6.3 a5.2 5.2 0 0 1 8.5 6.3 z" fill="#f472b6"><animateTransform attributeName="transform" type="scale" values="1;1.14;1;1" keyTimes="0;.12;.24;1" dur="2.4s" repeatCount="indefinite"/></path></g><text x="52" y="29" font-size="16" font-weight="700" fill="#f2ece3">Unterstützen</text><text x="169" y="29" font-size="15" font-weight="400" fill="#a0968a">· Support</text><text x="251" y="28.5" font-size="13" font-weight="700" fill="#a0968a">PayPal</text>
+</svg>
