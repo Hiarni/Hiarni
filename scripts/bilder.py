@@ -616,6 +616,28 @@ def buehne_pc_handy(p, k, repo, shot, handy, x, y, w, h):
     return d, b + teil
 
 
+def buehne_panels(p, k, bilder, x, y, w, h):
+    """Zwei schwebende Fenster nebeneinander (z. B. Popups aus dem Infobereich), unten aus der Bühne laufend."""
+    pw, gap = 210, 22
+    d = (f'<linearGradient id="{p}bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#191a27"/><stop offset="1" stop-color="#24223a"/></linearGradient>'
+         f'<radialGradient id="{p}gl" cx=".9" cy=".05" r=".65"><stop offset="0" stop-color="{k["farbe"]}" stop-opacity=".22"/><stop offset="1" stop-color="{k["farbe"]}" stop-opacity="0"/></radialGradient>'
+         f'<clipPath id="{p}bc"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16"/></clipPath>'
+         f'<filter id="{p}sh" x="-30%" y="-20%" width="160%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="12"/><feOffset dy="12"/>'
+         f'<feComponentTransfer><feFuncA type="linear" slope=".6"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>')
+    b = (f'<g clip-path="url(#{p}bc)"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#{p}bg)"/>'
+         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#{p}gl)"/>')
+    px = x + w - 30 - len(bilder) * pw - (len(bilder) - 1) * gap
+    for i, bild in enumerate(bilder):
+        iw, ih = jpg_groesse(bild)
+        bx, by = px + i * (pw + gap), y + 26 + i * 18
+        bh = pw * ih / iw
+        d += f'<clipPath id="{p}pc{i}"><rect x="{bx}" y="{by}" width="{pw}" height="{bh:.1f}" rx="12"/></clipPath>'
+        b += (f'<g filter="url(#{p}sh)"><rect x="{bx}" y="{by}" width="{pw}" height="{bh:.1f}" rx="12" fill="#1c1c1c"/></g>'
+              f'<image href="{b64file(bild, "image/jpeg")}" x="{bx}" y="{by}" width="{pw}" height="{bh:.1f}" clip-path="url(#{p}pc{i})"/>'
+              f'<rect x="{bx + .5}" y="{by + .5}" width="{pw - 1}" height="{bh - 1:.1f}" rx="12" fill="none" stroke="#fff" stroke-opacity=".16"/>')
+    return d, b + "</g>"
+
+
 def knoepfe(t, k, x, y, fs=16, h=38):
     """„↓ Laden“ in App-Farbe getönt und „Quellcode“ (die ganze Karte verlinkt aufs Repo)."""
     out = []
@@ -640,6 +662,8 @@ def karte(t, data, repo, shots, out):
     shot, icon = os.path.join(shots, k["key"] + ".jpg"), os.path.join(shots, k["key"] + "-icon.png")
     if k["plat"] == "Fire TV":
         d, b = buehne_tv("k", k, shot, 12, 12, CW - 24, 236)
+    elif os.path.exists(os.path.join(shots, k["key"] + "-panel1.jpg")):
+        d, b = buehne_panels("k", k, [os.path.join(shots, k["key"] + f"-panel{i}.jpg") for i in (1, 2)], 12, 12, CW - 24, 236)
     elif os.path.exists(os.path.join(shots, k["key"] + "-handy.jpg")):
         d, b = buehne_pc_handy("k", k, repo, shot, os.path.join(shots, k["key"] + "-handy.jpg"), 12, 12, CW - 24, 236)
     else:
