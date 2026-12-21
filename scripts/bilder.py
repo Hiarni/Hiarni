@@ -707,6 +707,10 @@ def kuerzen(text, platz=196, size=12.5):
     return " ".join(w) + " …"
 
 
+# Neue Repos, die (noch) nicht auf der Website stehen: Kurztext und Farbe von Hand, sonst aus der Beschreibung
+NEU = {"Materialmanager": ("Filament, Modelle und Drucker", "#f2a33a")}
+
+
 def neue_eintraege(data, shots, bekannt):
     """Öffentliche Repos ohne Eintrag in apps.json: Kachel aus der Beschreibung (deutscher Teil) und dem Repo-Icon."""
     neu = []
@@ -728,7 +732,8 @@ def neue_eintraege(data, shots, bekannt):
                     open(icon, "wb").write(png)
             except Exception:
                 pass
-        neu.append({"repo": r["name"], "name": name, "kurz": kuerzen(de) if de else "",
+        kurz, col = NEU.get(r["name"], (kuerzen(de) if de else "", None))
+        neu.append({"repo": r["name"], "name": name, "kurz": kurz, "col": col,
                     "alt": f"{name} – {de}" + (f" · {en}" if en else "")})
     return neu
 
