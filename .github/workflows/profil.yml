@@ -30,6 +30,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   terminal:
+    concurrency:
+      group: profil-terminal  # Zeitplan, Push und Anstoß vom PC nie gleichzeitig: sonst scheitert der zweite Push
+      cancel-in-progress: false
     permissions:
       contents: write
     runs-on: ubuntu-latest
