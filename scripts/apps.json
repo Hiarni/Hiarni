@@ -182,5 +182,13 @@
   "col": "#a07be6",
   "kurz": "Jellyfin auf dem Fernseher",
   "alt": "Ephyro – Deine Jellyfin-Mediathek auf dem Fernseher: flüssig und schnell · Your Jellyfin library on the TV: smooth and fast"
+ },
+ {
+  "repo": "Materialmanager",
+  "name": "Materialmanager",
+  "familie": false,
+  "col": "#f2a33a",
+  "kurz": "Filament, Modelle und Drucker",
+  "alt": "Materialmanager – Filament, Modelle und Bambu-Lab-Drucker an einem Ort, komplett lokal, ohne Konto · Filament, models and Bambu Lab printers in one place, fully local, no account"
  }
 ]
