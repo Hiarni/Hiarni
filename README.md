@@ -35,6 +35,7 @@
 <a href="https://github.com/Hiarni/GMod-Server-Sounds"><img src="assets/karten/k-GMod-Server-Sounds.svg" width="272" alt="ServerSounds für GMod – Spielt Sounddateien vom GMod-Server für alle Spieler gleichzeitig · Plays sound files from a GMod server for all players at once"></a>
 <a href="https://github.com/Hiarni/GUI-for-IPBan"><img src="assets/karten/k-GUI-for-IPBan.svg" width="272" alt="GUI für IPBan – Oberfläche für IPBan unter Windows, ohne XML von Hand · A Windows front end for IPBan, no hand-edited XML"></a>
 <a href="https://github.com/Hiarni/Ephyro"><img src="assets/karten/k-Ephyro.svg" width="272" alt="Ephyro – Deine Jellyfin-Mediathek auf dem Fernseher: flüssig und schnell · Your Jellyfin library on the TV: smooth and fast"></a>
+<a href="https://github.com/Hiarni/Gimbo-Updater"><img src="assets/karten/k-Gimbo-Updater.svg" width="272" alt="Gimbo Updater – Hält alle Gimbo-Apps aktuell: findet sie, sucht nach Updates und installiert signierte Versionen aus dem Infobereich · Keeps every Gimbo app up to date: finds them, checks for updates and installs signed versions from the notification area"></a>
 <!-- /kacheln --><br>
 <sub>alle kostenlos, ohne Werbung und ohne Konto · <i>all free, no ads, no account</i></sub></p>
 
