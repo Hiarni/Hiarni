@@ -576,6 +576,27 @@ def buehne(p, k, repo, shot, x, y, w, h, wx, wy, ww):
             f'<rect x="{wx + .5}" y="{wy + .5}" width="{ww - 1}" height="{h * 2}" rx="12" fill="none" stroke="#fff" stroke-opacity=".15"/></g>')
 
 
+def buehne_tv(p, k, shot, x, y, w, h):
+    """Wie buehne(), aber für Fernseh-Apps: der ganze Bildschirm in einem dunklen Rahmen, rechts in der Bühne."""
+    iw, ih = jpg_groesse(shot)
+    rand = 7
+    sh = h - 54  # Bildhöhe
+    sw = sh * iw / ih
+    tx, ty = x + w - 26 - sw - 2 * rand, y + 16
+    return (f'<linearGradient id="{p}bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#191a27"/><stop offset="1" stop-color="#24223a"/></linearGradient>'
+            f'<radialGradient id="{p}gl" cx=".9" cy=".05" r=".65"><stop offset="0" stop-color="{k["farbe"]}" stop-opacity=".22"/><stop offset="1" stop-color="{k["farbe"]}" stop-opacity="0"/></radialGradient>'
+            f'<clipPath id="{p}bc"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16"/></clipPath>'
+            f'<clipPath id="{p}sc"><rect x="{tx + rand:.1f}" y="{ty + rand:.1f}" width="{sw:.1f}" height="{sh:.1f}" rx="5"/></clipPath>'
+            f'<filter id="{p}sh" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="12"/><feOffset dy="12"/>'
+            f'<feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>',
+            f'<g clip-path="url(#{p}bc)"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#{p}bg)"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#{p}gl)"/>'
+            f'<rect x="{tx + sw / 2 + rand - 34:.1f}" y="{ty + sh + 2 * rand - 2:.1f}" width="68" height="14" rx="3" fill="#10111c"/>'
+            f'<g filter="url(#{p}sh)"><rect x="{tx:.1f}" y="{ty:.1f}" width="{sw + 2 * rand:.1f}" height="{sh + 2 * rand:.1f}" rx="10" fill="#0c0d16"/></g>'
+            f'<image href="{b64file(shot, "image/jpeg")}" x="{tx + rand:.1f}" y="{ty + rand:.1f}" width="{sw:.1f}" height="{sh:.1f}" clip-path="url(#{p}sc)"/>'
+            f'<rect x="{tx + .5:.1f}" y="{ty + .5:.1f}" width="{sw + 2 * rand - 1:.1f}" height="{sh + 2 * rand - 1:.1f}" rx="10" fill="none" stroke="#fff" stroke-opacity=".14"/></g>')
+
+
 def knoepfe(t, k, x, y, fs=16, h=38):
     """„↓ Laden“ in App-Farbe getönt und „Quellcode“ (die ganze Karte verlinkt aufs Repo)."""
     out = []
@@ -598,7 +619,10 @@ def meta(t, data, repo, k, x, y, fs):
 def karte(t, data, repo, shots, out):
     k = KARTEN[repo]
     shot, icon = os.path.join(shots, k["key"] + ".jpg"), os.path.join(shots, k["key"] + "-icon.png")
-    d, b = buehne("k", k, repo, shot, 12, 12, CW - 24, 236, 56, 40, 610)
+    if k["plat"] == "Fire TV":
+        d, b = buehne_tv("k", k, shot, 12, 12, CW - 24, 236)
+    else:
+        d, b = buehne("k", k, repo, shot, 12, 12, CW - 24, 236, 56, 40, 610)
     inhalt = (f'<rect x="1" y="1" width="{CW - 2}" height="{CH - 2}" rx="22" fill="{t["card"]}" stroke="{t["line"]}" stroke-opacity="{t["l2"]}" stroke-width="1.5"/>'
               + b
               + f'<rect x="24" y="204" width="92" height="92" rx="25" fill="{t["card"]}"/>'
@@ -761,53 +785,56 @@ def readme_kacheln(readme, liste, prefix="assets/"):
     return neu != alt
 
 
-# ---------- Knöpfe wie auf der Website: hiarni.com dunkel gefüllt, die anderen hell mit Rand ----------
-def knopf(t, out, label, voll, symbol, teile, rechts=None, x=52):
-    """teile: [(Text, Größe, fett, Farbe)], rechts: (Text, Chip?) am Ende. Breite ergibt sich aus dem Text."""
-    H = 46
-    txt = []
-    for s, fs, fett, col in teile:
-        txt.append(f'<text x="{x:.0f}" y="29" font-size="{fs}" font-weight="{700 if fett else 400}" fill="{col}">{esc(s)}</text>')
-        x += text_w(s, fs, fett) + 7
-    chip = ""
-    if rechts:
-        s, als_chip = rechts
-        cw = text_w(s, 13, True) + (20 if als_chip else 0)
-        cx = x + 6
-        if als_chip:
-            chip = (f'<rect x="{cx:.0f}" y="11" width="{cw:.0f}" height="24" rx="12" fill="{t["bg2"]}"/>'
-                    f'<text x="{cx + cw / 2:.0f}" y="27.5" text-anchor="middle" font-size="13" font-weight="700" fill="{t["faint"]}">{esc(s)}</text>')
-        else:
-            chip = f'<text x="{cx:.0f}" y="28.5" font-size="13" font-weight="700" fill="{t["faint"]}">{esc(s)}</text>'
-        x = cx + cw + 4
-    W = round(x + 14)
-    grund = (f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="13" fill="{t["ink"]}"/>' if voll else
-             f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="13" fill="{t["card"]}" stroke="{t["line"]}" stroke-opacity="{t["l2"]}" stroke-width="1.5"/>')
-    svg_datei(out, W, H, label, grund + symbol + "".join(txt) + chip)
+# ---------- Drei gleich große Karten am Ende: hiarni.com dunkel, Alle Projekte und Unterstützen hell (User-Wahl 2026-12-21) ----------
+KNW, KNH = 328, 92
 
 
-def knoepfe_alle(t, data, ziel):
-    globus = (f'<g transform="translate(30 23)" fill="none" stroke="{t["inktext"]}" stroke-width="1.6">'
-              f'<circle r="9"/><path d="M-9 0 H9 M-7.6 -4.8 H7.6 M-7.6 4.8 H7.6"/>'
-              f'<ellipse rx="4" ry="9"><animate attributeName="rx" values="9;0.6;9" dur="3.2s" repeatCount="indefinite"/></ellipse></g>')
-    knopf(t, os.path.join(ziel, "website.svg"), "Website hiarni.com", True, globus,
-          [("hiarni.com", 16, True, t["inktext"]), ("· Website", 15, False, mix(t["inktext"], t["ink"], .7))])
-    # Augen schauen sich um und blinzeln (selbst gezeichnet, keine Emoji)
+def sym_globus(cx, cy, col, s=1):
+    return (f'<g transform="translate({cx} {cy}) scale({s})" fill="none" stroke="{col}" stroke-width="1.6">'
+            f'<circle r="9"/><path d="M-9 0 H9 M-7.6 -4.8 H7.6 M-7.6 4.8 H7.6"/>'
+            f'<ellipse rx="4" ry="9"><animate attributeName="rx" values="9;0.6;9" dur="3.2s" repeatCount="indefinite"/></ellipse></g>')
+
+
+def sym_augen(t, cx, cy, s=1):
+    """Augen schauen sich um und blinzeln (selbst gezeichnet, keine Emoji)."""
     px, py, kt = "0;0;-3.2;-3.2;3.2;3.2;2.4;0;0", "0;0;0;0;0;0;-2;0;0", "0;.12;.2;.38;.46;.62;.7;.8;1"
 
     def auge(x):
-        return (f'<g transform="translate({x} 23)"><g>'
+        return (f'<g transform="translate({x} 0)"><g>'
                 f'<animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 .1;1 1;1 1" keyTimes="0;.86;.89;.92;1" dur="6s" repeatCount="indefinite"/>'
                 f'<ellipse rx="8.2" ry="9.6" fill="#ffffff" stroke="{t["line"]}" stroke-opacity="{t["l2"]}"/>'
                 f'<circle r="4.3" fill="#1d1a28"><animate attributeName="cx" values="{px}" keyTimes="{kt}" dur="6s" repeatCount="indefinite"/>'
                 f'<animate attributeName="cy" values="{py}" keyTimes="{kt}" dur="6s" repeatCount="indefinite"/></circle></g></g>')
-    n = len(data["repos"])
-    knopf(t, os.path.join(ziel, "entdecken.svg"), f"Alle Projekte · All projects · {n} Repos", False, auge(23) + auge(41),
-          [("Alle Projekte", 16, True, t["text"]), ("· All projects", 15, False, t["faint"])], (f"{n} Repos", True), x=62)
-    herz = (f'<g transform="translate(30 24)"><path d="M0 8 l-8.5-8.2 a5.2 5.2 0 0 1 8.5-6.3 a5.2 5.2 0 0 1 8.5 6.3 z" fill="{t["pink"]}">'
+    return f'<g transform="translate({cx} {cy}) scale({s})">{auge(-9)}{auge(9)}</g>'
+
+
+def sym_herz(t, cx, cy, s=1):
+    return (f'<g transform="translate({cx} {cy + 1}) scale({s})"><path d="M0 8 l-8.5-8.2 a5.2 5.2 0 0 1 8.5-6.3 a5.2 5.2 0 0 1 8.5 6.3 z" fill="{t["pink"]}">'
             f'<animateTransform attributeName="transform" type="scale" values="1;1.14;1;1" keyTimes="0;.12;.24;1" dur="2.4s" repeatCount="indefinite"/></path></g>')
-    knopf(t, os.path.join(ziel, "spenden.svg"), "Unterstützen · Support (PayPal)", False, herz,
-          [("Unterstützen", 16, True, t["text"]), ("· Support", 15, False, t["faint"])], ("PayPal", False))
+
+
+def knopfkarte(t, out, label, titel, unter, symbol, voll):
+    W, H = KNW, KNH
+    grund = (f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="{t["ink"]}"/>' if voll else
+             f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="{t["card"]}" stroke="{t["line"]}" stroke-opacity="{t["l2"]}" stroke-width="1.5"/>')
+    kreis = mix(t["inktext"], t["ink"], .14) if voll else t["bg2"]
+    tc, uc = (t["inktext"], mix(t["inktext"], t["ink"], .66)) if voll else (t["text"], t["faint"])
+    inhalt = (grund + f'<circle cx="50" cy="{H / 2}" r="26" fill="{kreis}"/>' + symbol
+              + f'<text x="92" y="{H / 2 - 4}" font-size="19" font-weight="700" fill="{tc}">{esc(titel)}</text>'
+              f'<text x="92" y="{H / 2 + 18}" font-size="13.5" fill="{uc}">{esc(unter)}</text>'
+              f'<text x="{W - 24}" y="{H / 2 + 7}" text-anchor="end" font-size="20" fill="{uc}">→</text>')
+    svg_datei(out, W, H, label, inhalt)
+
+
+def knoepfe_alle(t, data, ziel):
+    m = KNH / 2
+    knopfkarte(t, os.path.join(ziel, "website.svg"), "Website hiarni.com", "hiarni.com", "Website mit allen Apps",
+               sym_globus(50, m, t["inktext"], 1.15), True)
+    n = len(data["repos"])
+    knopfkarte(t, os.path.join(ziel, "entdecken.svg"), f"Alle Projekte · All projects · {n} Repos", "Alle Projekte",
+               f"{n} Repos auf GitHub", sym_augen(t, 50, m, 1.15), False)
+    knopfkarte(t, os.path.join(ziel, "spenden.svg"), "Unterstützen · Support (PayPal)", "Unterstützen",
+               "Ein Kaffee über PayPal", sym_herz(t, 50, m, 1.15), False)
 
 
 def build(target, cache=None):

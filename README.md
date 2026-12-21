@@ -42,6 +42,6 @@
 <!-- /kacheln -->
 </p>
 
-<p align="center"><a href="https://hiarni.com"><img src="assets/website.svg" height="46" alt="Website hiarni.com"></a>
-<a href="https://github.com/Hiarni?tab=repositories"><img src="assets/entdecken.svg" height="46" alt="Alle Projekte von Hiarni ansehen · All projects and repositories"></a>
-<a href="https://paypal.me/Hiarnix"><img src="assets/spenden.svg" height="46" alt="Hiarni unterstützen · Support (PayPal)"></a></p>
+<p align="center"><a href="https://hiarni.com"><img src="assets/website.svg" width="32%" alt="Website hiarni.com"></a>
+<a href="https://github.com/Hiarni?tab=repositories"><img src="assets/entdecken.svg" width="32%" alt="Alle Projekte von Hiarni ansehen · All projects and repositories"></a>
+<a href="https://paypal.me/Hiarnix"><img src="assets/spenden.svg" width="32%" alt="Hiarni unterstützen · Support (PayPal)"></a></p>
