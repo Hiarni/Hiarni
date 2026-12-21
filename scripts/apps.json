@@ -52,7 +52,7 @@
   "name": "Gimbo Wall",
   "familie": true,
   "col": "#807cfc",
-  "kurz": "Firewall, die fragt, bevor ein …",
+  "kurz": "Firewall, die vorher fragt",
   "alt": "Gimbo Wall – Firewall, die fragt, bevor ein Programm ins Internet geht · A firewall that asks before an app goes online"
  },
  {

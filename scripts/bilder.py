@@ -50,7 +50,7 @@ def setze_terminal(name):
     PROMPT = [("hiarni@austria", TGRUEN), (":~$ ", TMUT2)]
     PLAT_T = THEMEN[f["plat"]]["plat"]
 
-FEATURED = ["Gimbo-Bench", "Gimbo-Defragger", "Gimbo-Converter", "Gimbo-Stats", "Gimbo-Launcher", "Gimbo-Backup", "Gimbo-Wall"]  # Karten "Im Fokus"
+FEATURED = ["Gimbo-Bench", "Gimbo-Defragger", "Gimbo-Converter", "Gimbo-Stats", "Gimbo-Launcher", "Gimbo-Backup", "Gimbo-Air"]  # Karten "Im Fokus"
 NUMMER1 = "Gimbo-Bench"  # steht ganz oben im Fokus als breite Karte über den anderen
 SKIP = {"Hiarni", "winget-pkgs", ".github", "Gimbo-Bench-Results"}  # Profil-Repo, Spezial-Repos (Bench-Ergebnisse sind Daten, keine App) und reine Beitrags-Forks
 # Private Repos fehlen in den GitHub-Daten: ihre Karte und Terminalzeile erscheinen von selbst, sobald das Repo öffentlich
@@ -311,8 +311,8 @@ KARTEN = {
                            en="A calm home screen for Fire TV", plat="Fire TV"),
     "Gimbo-Backup": dict(farbe="#468cf5", key="gimbo-backup", name="Gimbo Backup", de="Sichert Windows und deine Ordner",
                          en="Backs up Windows and your folders", plat="Windows"),
-    "Gimbo-Wall": dict(farbe="#807cfc", key="gimbo-wall", name="Gimbo Wall", de="Firewall, die vorher fragt",
-                       en="A firewall that asks first", plat="Windows"),
+    "Gimbo-Air": dict(farbe="#3cb0d2", key="gimbo-air", name="Gimbo Air", de="Ein Ordner am PC und am Handy, gleich",
+                      en="One folder, the same on PC and phone", plat="Windows · Android"),
 }
 
 
@@ -599,6 +599,23 @@ def buehne_tv(p, k, shot, x, y, w, h):
             f'<rect x="{tx + .5:.1f}" y="{ty + .5:.1f}" width="{sw + 2 * rand - 1:.1f}" height="{sh + 2 * rand - 1:.1f}" rx="10" fill="none" stroke="#fff" stroke-opacity=".14"/></g>')
 
 
+def buehne_pc_handy(p, k, repo, shot, handy, x, y, w, h):
+    """PC-Fenster wie in buehne(), rechts davor ein Handy, das unten aus der Bühne läuft (für Apps auf PC und Handy)."""
+    d, b = buehne(p, k, repo, shot, x, y, w, h, x + 44, y + 28, 400)
+    iw, ih = jpg_groesse(handy)
+    hw = 150
+    hh = hw * ih / iw
+    hx, hy = x + w - 34 - hw, y + 22
+    d += (f'<clipPath id="{p}hc"><rect x="{hx:.1f}" y="{hy:.1f}" width="{hw}" height="{hh:.1f}" rx="16"/></clipPath>'
+          f'<filter id="{p}hs" x="-30%" y="-20%" width="160%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="10"/><feOffset dy="10"/>'
+          f'<feComponentTransfer><feFuncA type="linear" slope=".6"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>')
+    rand = 6
+    teil = (f'<g clip-path="url(#{p}bc)"><g filter="url(#{p}hs)"><rect x="{hx - rand:.1f}" y="{hy - rand:.1f}" width="{hw + 2 * rand}" height="{hh + 2 * rand:.1f}" rx="22" fill="#0c0d16"/></g>'
+            f'<image href="{b64file(handy, "image/jpeg")}" x="{hx:.1f}" y="{hy:.1f}" width="{hw}" height="{hh:.1f}" clip-path="url(#{p}hc)"/>'
+            f'<rect x="{hx - rand + .5:.1f}" y="{hy - rand + .5:.1f}" width="{hw + 2 * rand - 1}" height="{hh + 2 * rand - 1:.1f}" rx="22" fill="none" stroke="#fff" stroke-opacity=".16"/></g>')
+    return d, b + teil
+
+
 def knoepfe(t, k, x, y, fs=16, h=38):
     """„↓ Laden“ in App-Farbe getönt und „Quellcode“ (die ganze Karte verlinkt aufs Repo)."""
     out = []
@@ -614,8 +631,8 @@ def knoepfe(t, k, x, y, fs=16, h=38):
 
 def meta(t, data, repo, k, x, y, fs):
     v = version(data, repo)
-    return (f'<text x="{x}" y="{y}" font-size="{fs}" fill="{t["faint"]}"><tspan font-weight="700" fill="{t["plat"][k["plat"]]}">{esc(k["plat"])}</tspan>'
-            + (f' · {esc(v)}' if v else "") + '</text>')
+    plat = " · ".join(f'<tspan font-weight="700" fill="{t["plat"][p]}">{esc(p)}</tspan>' for p in k["plat"].split(" · "))
+    return f'<text x="{x}" y="{y}" font-size="{fs}" fill="{t["faint"]}">{plat}' + (f' · {esc(v)}' if v else "") + '</text>'
 
 
 def karte(t, data, repo, shots, out):
@@ -623,6 +640,8 @@ def karte(t, data, repo, shots, out):
     shot, icon = os.path.join(shots, k["key"] + ".jpg"), os.path.join(shots, k["key"] + "-icon.png")
     if k["plat"] == "Fire TV":
         d, b = buehne_tv("k", k, shot, 12, 12, CW - 24, 236)
+    elif os.path.exists(os.path.join(shots, k["key"] + "-handy.jpg")):
+        d, b = buehne_pc_handy("k", k, repo, shot, os.path.join(shots, k["key"] + "-handy.jpg"), 12, 12, CW - 24, 236)
     else:
         d, b = buehne("k", k, repo, shot, 12, 12, CW - 24, 236, 56, 40, 610)
     inhalt = (f'<rect x="1" y="1" width="{CW - 2}" height="{CH - 2}" rx="22" fill="{t["card"]}" stroke="{t["line"]}" stroke-opacity="{t["l2"]}" stroke-width="1.5"/>'

@@ -14,7 +14,7 @@
 <a href="https://github.com/Hiarni/Gimbo-Stats"><img src="assets/karten/Gimbo-Stats.svg" width="49%" alt="Gimbo Stats – CPU, GPU, RAM und Netzwerk in der Windows-Taskleiste · taskbar system monitor"></a>
 <a href="https://github.com/Hiarni/Gimbo-Launcher"><img src="assets/karten/Gimbo-Launcher.svg" width="49%" alt="Gimbo Launcher – Startseite für Amazon Fire TV mit Uhr, Wetter und Kacheln · Fire TV launcher"></a>
 <a href="https://github.com/Hiarni/Gimbo-Backup"><img src="assets/karten/Gimbo-Backup.svg" width="49%" alt="Gimbo Backup – Backup für Windows: System-Abbild und Ordner-Abgleich mit Zeitplan · free backup software"></a>
-<a href="https://github.com/Hiarni/Gimbo-Wall"><img src="assets/karten/Gimbo-Wall.svg" width="49%" alt="Gimbo Wall – Firewall für Windows: fragt, bevor ein Programm ins Internet geht · outbound firewall"></a></p>
+<a href="https://github.com/Hiarni/Gimbo-Air"><img src="assets/karten/Gimbo-Air.svg" width="49%" alt="Gimbo Air – ein Ordner am PC und am Android-Handy, im WLAN abgeglichen, ohne Cloud und Konto · sync PC and phone over Wi-Fi"></a></p>
 
 <picture>
   <source media="(max-width: 700px)" srcset="assets/abschnitt-weitere-handy.svg">
@@ -24,9 +24,9 @@
 <p align="center">
 <!-- kacheln -->
 <a href="https://github.com/Hiarni/Gimbo-Covery"><img src="assets/karten/k-Gimbo-Covery.svg" width="272" alt="Gimbo Covery – Holt gelöschte Dateien zurück: von Festplatten, USB-Sticks, Speicherkarten und Android-Handys · Brings back deleted files: from hard disks, USB sticks, memory cards and Android phones"></a>
+<a href="https://github.com/Hiarni/Gimbo-Wall"><img src="assets/karten/k-Gimbo-Wall.svg" width="272" alt="Gimbo Wall – Firewall, die fragt, bevor ein Programm ins Internet geht · A firewall that asks before an app goes online"></a>
 <a href="https://github.com/Hiarni/Gimbo-Locker"><img src="assets/karten/k-Gimbo-Locker.svg" width="272" alt="Gimbo Locker – Sperrt BitLocker-Laufwerke mit einem Klick · Locks BitLocker drives with one click"></a>
 <a href="https://github.com/Hiarni/Gimbo-Audioman"><img src="assets/karten/k-Gimbo-Audioman.svg" width="272" alt="Gimbo Audioman – Räumt Musiksammlungen auf: Tags, Cover, Namen und Formate · Tidies up music collections: tags, covers, names and formats"></a>
-<a href="https://github.com/Hiarni/Gimbo-Air"><img src="assets/karten/k-Gimbo-Air.svg" width="272" alt="Gimbo Air – Ein Ordner am PC und am Handy, immer gleich, nur im eigenen WLAN · One folder on PC and phone, always in sync, only on your own Wi-Fi"></a>
 <a href="https://github.com/Hiarni/Gimbo-Calendar"><img src="assets/karten/k-Gimbo-Calendar.svg" width="272" alt="Gimbo Calendar – Termine, Schichten, Aufgaben und Notizen an einem Ort, alles lokal · Events, shifts, tasks and notes in one place, all local"></a>
 <a href="https://github.com/Hiarni/Gimbo-Gallery"><img src="assets/karten/k-Gimbo-Gallery.svg" width="272" alt="Gimbo Gallery – Foto- und Videogalerie mit Editor, ohne Cloud · Photo and video gallery with an editor, no cloud"></a>
 <a href="https://github.com/Hiarni/Gimbo-Auth"><img src="assets/karten/k-Gimbo-Auth.svg" width="272" alt="Gimbo Auth – Zwei-Faktor-Codes für Android, verschlüsselt und offline · Two-factor codes for Android, encrypted and offline"></a>
