@@ -112,6 +112,13 @@
   "alt": "Gimbo Viewer – Bilder, Videos und Musik in einem schlanken, sehr schnellen Fenster · Pictures, videos and music in one lean, very fast window"
  },
  {
+  "repo": "Gimbo-Updater",
+  "name": "Gimbo Updater",
+  "familie": true,
+  "kurz": "Hält alle Gimbo-Apps aktuell",
+  "alt": "Gimbo Updater – Hält alle Gimbo-Apps auf dem PC aktuell, still aus dem Infobereich · Keeps every Gimbo app on your PC up to date, quietly from the tray"
+ },
+ {
   "repo": "WiFi-Disabler",
   "name": "WiFi Disabler",
   "familie": false,
