@@ -13,6 +13,7 @@ on:
 jobs:
   schlange:
     if: github.event_name != 'schedule' || github.event.schedule == '23 4 * * *'
+    timeout-minutes: 10
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -33,6 +34,7 @@ jobs:
     concurrency:
       group: profil-terminal  # Zeitplan, Push und Anstoß vom PC nie gleichzeitig: sonst scheitert der zweite Push
       cancel-in-progress: false
+    timeout-minutes: 10  # ein Lauf braucht unter einer Minute; hängt er, hält er sonst bis zu 6 Stunden die nächsten auf
     permissions:
       contents: write
     runs-on: ubuntu-latest
