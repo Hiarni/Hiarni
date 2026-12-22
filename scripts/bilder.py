@@ -503,7 +503,7 @@ def terminal(script, out, W, fs, lh, title, status_left, thema=None):
     {chr(10).join("    " + l for l in lines).strip()}
   </g>
   <line x1="0" y1="{sy}" x2="{W}" y2="{sy}" stroke="{TRAND}" stroke-opacity="{TRO}"/>
-  <g font-family="{MONO}" font-size="{11.5 if W > 700 else 12}" fill="{TMUT2}">
+  <g font-family="{MONO}" font-size="12" fill="{TMUT2}">
     <text x="{lx}" y="{sy + 17}">{status_left}</text>
     <text x="{W - 22}" y="{sy + 17}" text-anchor="end"><tspan fill="{GT}">●</tspan> Deutsch · English</text>
   </g>
@@ -537,16 +537,17 @@ def gimbo_oben(t, W):
     gruss_de, gruss_en, art, _ = gimbo_mann.laune()
     rnd = random.Random(gimbo_mann.wien().toordinal())  # jeden Tag andere Sprüche
     sprueche = rnd.sample(gimbo_mann.SPRUECHE, 4)
-    z = .7  # Figur verkleinert (18 × 20 Pixel zu je 8 → 101 × 112)
-    fw, fh = 18 * gimbo_mann.PX * z, 20 * gimbo_mann.PX * z
-    oben = 118
-    fx, fy = W - 34 - fw, oben - fh + 14  # Füße stehen ein Stück auf dem Terminal
-    fs = 13.5 if W > 700 else 13
-    bw, bh = (414, 98) if W > 700 else (394, 96)
+    # Figur in ganzen Bildschirmpixeln (4 bzw. 5 px je Figurpixel) und auf ganzen Koordinaten, sonst wird sie unscharf
+    z = .5 if W > 700 else .625
+    fw, fh = round(18 * gimbo_mann.PX * z), round(20 * gimbo_mann.PX * z)
+    oben = 104 if W > 700 else 112
+    fx, fy = W - 30 - fw, oben - fh + 12  # Füße stehen ein Stück auf dem Terminal
+    fs = 13 if W > 700 else 13
+    bw, bh = (392, 92) if W > 700 else (380, 94)
     bx, by = fx - 14 - bw, 6
     spitze = f"M{bx + bw - 1} {by + bh - 38} L{bx + bw + 16} {by + bh - 20} L{bx + bw - 1} {by + bh - 16}"
     teil = (blase(t, bx, by, bw, bh, fs, spitze, gruss_de, gruss_en, sprueche)
-            + f'<g transform="translate({fx:.1f} {fy:.1f}) scale({z})">{gimbo_mann.figur(0, 0, art)}</g>')
+            + f'<g transform="translate({fx} {fy}) scale({z})">{gimbo_mann.figur(0, 0, art)}</g>')
     return oben, teil, gruss_de
 
 
@@ -589,6 +590,7 @@ def abschnitt(t, key, out, handy=False):
 
 
 # ---------- Karten im Stil der Website: Bühne mit App-Fenster, Icon, Name, Plattform, Text, Knöpfe ----------
+TERM_W = 846  # Breite des Terminals = Breite der README-Spalte auf GitHub (Desktop)
 CW, CH = 600, 460  # Karte (zwei nebeneinander)
 BW, BH = 1000, 384  # breite Karte für NUMMER1
 
@@ -929,7 +931,8 @@ def build(target, cache=None):
             ziel = os.path.join(roh, name)
             os.makedirs(ziel, exist_ok=True)
             setze_terminal("dunkel" if TERMINAL_STIL == "dunkel" else "sand-" + name)
-            terminal(script_wide(data, shots), os.path.join(ziel, "terminal.svg"), 1000, 15.5, 26,
+            # 846 breit = so breit zeigt GitHub die README am Desktop: 1:1, Schrift 14 px wie auf der Website, nichts wird verkleinert
+            terminal(script_wide(data, shots), os.path.join(ziel, "terminal.svg"), TERM_W, 14, 24,
                      "hiarni@austria: ~/gimbo", "UTF-8   pwsh   Österreich · Austria", t)
             terminal(script_phone(data, shots), os.path.join(ziel, "terminal-handy.svg"), 540, 17.5, 28,
                      "~/gimbo", "Österreich", t)
