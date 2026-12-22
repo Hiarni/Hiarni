@@ -1,5 +1,7 @@
 {
  "neueste": [
+  "Gimbo-Backup",
+  "Gimbo-Bench",
   "Gimbo-Updater",
   "Materialmanager",
   "Ephyro",
@@ -10,8 +12,6 @@
   "Gimbo-Gallery",
   "Gimbo-Converter",
   "Gimbo-Stats",
-  "Gimbo-Backup",
-  "Gimbo-Bench",
   "Gimbo-Launcher",
   "Gimbo-Viewer",
   "Gimbo-Covery",
@@ -119,29 +119,29 @@
   },
   "Gimbo-Backup": {
    "neu": {
-    "tag": "v2.8.1",
-    "date": "2026-12-21",
-    "zeit": "2026-12-21T21:37:41Z",
+    "tag": "v3.0.0",
+    "date": "2026-12-22",
+    "zeit": "2026-12-22T19:16:07Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v2.8.1",
-    "zeit": "2026-12-21T21:37:41Z"
+    "tag": "v3.0.0",
+    "zeit": "2026-12-22T19:16:07Z"
    },
-   "commit": "2026-12-21T21:16:06Z"
+   "commit": "2026-12-22T18:48:35Z"
   },
   "Gimbo-Bench": {
    "neu": {
-    "tag": "v1.9.7",
-    "date": "2026-12-21",
-    "zeit": "2026-12-21T21:29:41Z",
+    "tag": "v2.0.0",
+    "date": "2026-12-22",
+    "zeit": "2026-12-22T18:59:25Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.9.7",
-    "zeit": "2026-12-21T21:29:41Z"
+    "tag": "v2.0.0",
+    "zeit": "2026-12-22T18:59:25Z"
    },
-   "commit": "2026-12-21T21:22:24Z"
+   "commit": "2026-12-22T18:36:48Z"
   },
   "Gimbo-Calendar": {
    "neu": {
@@ -167,7 +167,7 @@
     "tag": "v4.0.6",
     "zeit": "2026-12-21T22:23:58Z"
    },
-   "commit": "2026-12-21T21:47:32Z"
+   "commit": "2026-12-22T19:03:36Z"
   },
   "Gimbo-Covery": {
    "neu": {
@@ -219,7 +219,7 @@
     "tag": "v1.6.3",
     "zeit": "2026-12-21T23:24:08Z"
    },
-   "commit": "2026-12-21T23:09:26Z"
+   "commit": "2026-12-22T19:10:15Z"
   },
   "Gimbo-Launcher": {
    "neu": {
