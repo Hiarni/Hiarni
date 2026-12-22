@@ -196,24 +196,41 @@ def get(path):
     return json.loads(urllib.request.urlopen(req, timeout=30).read().decode("utf-8"))
 
 
+def wien_tag(iso):
+    """Tag in Wiener Zeit wie auf hiarni.com, nicht in UTC: ein Release um 0:45 Uhr in Wien zählt schon zum neuen Tag."""
+    import datetime
+    return gimbo_mann.wien(datetime.datetime.strptime(iso[:19], "%Y-%m-%dT%H:%M:%S")).strftime("%Y-%m-%d")
+
+
 def load(cache=None):
     """Öffentliche Repos und ihr neuestes Release. Mit Zwischenspeicher, falls GitHub gerade nicht antwortet."""
     try:
         repos = [r for r in get("users/Hiarni/repos?per_page=100&type=owner")
                  if r["name"] not in SKIP and not r.get("archived") and not r.get("private")]
-        rel = {}
+        rel, stabil, commit = {}, {}, {}
         for r in repos:
             for x in get(f"repos/Hiarni/{r['name']}/releases?per_page=5"):
-                if not x.get("draft"):
-                    rel[r["name"]] = {"tag": x["tag_name"], "date": (x.get("published_at") or x["created_at"])[:10],
-                                      "pre": bool(x.get("prerelease"))}
+                if x.get("draft"):
+                    continue
+                zeit = x.get("published_at") or x["created_at"]
+                if r["name"] not in rel:
+                    rel[r["name"]] = {"tag": x["tag_name"], "date": wien_tag(zeit), "zeit": zeit, "pre": bool(x.get("prerelease"))}
+                if not x.get("prerelease"):
+                    stabil[r["name"]] = {"tag": x["tag_name"], "zeit": zeit}
                     break
+            try:  # letzter eigener Commit auf dem Hauptzweig (für „gerade in Arbeit“ auf hiarni.com; Bots wie Dependabot zählen nicht)
+                c = get(f"repos/Hiarni/{r['name']}/commits?per_page=1&author=Hiarni")
+                if c:
+                    commit[r["name"]] = c[0]["commit"]["committer"]["date"]
+            except Exception:
+                pass  # leeres Repo (409) oder kurz nicht erreichbar: ohne Commit-Zeit
         for r in repos:  # umbenannte Apps schon unter neuem Namen zeigen (GitHub leitet alte Namen weiter, nicht neue)
             if r["name"] in NEUER_NAME:
-                if r["name"] in rel:
-                    rel[NEUER_NAME[r["name"]]] = rel.pop(r["name"])
+                for d in (rel, stabil, commit):
+                    if r["name"] in d:
+                        d[NEUER_NAME[r["name"]]] = d.pop(r["name"])
                 r["name"] = NEUER_NAME[r["name"]]
-        data = {"repos": repos, "releases": rel}
+        data = {"repos": repos, "releases": rel, "stabil": stabil, "commit": commit}
         if cache:
             json.dump(data, open(cache, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     except Exception as e:
@@ -233,8 +250,23 @@ def others(data):
 
 
 def newest(data, n=3):
-    rel = sorted(data["releases"].items(), key=lambda kv: kv[1]["date"], reverse=True)
+    """Die n zuletzt erschienenen Releases nach genauer Uhrzeit (am selben Tag zählt, welches später kam).
+    hiarni.com nimmt über stand.json genau diese Reihenfolge."""
+    rel = sorted(data["releases"].items(), key=lambda kv: (kv[1].get("zeit") or kv[1]["date"], kv[0]), reverse=True)
     return rel[:n]
+
+
+def stand_json(data, pfad):
+    """Gemeinsame Quelle für hiarni.com (github.php holt nur diese Datei, ohne API-Limit): je Repo neuestes Release
+    (auch Vorab), neueste stabile Version und letzter eigener Commit, dazu die Reihenfolge von „zuletzt veröffentlicht“.
+    Ohne Erzeugungszeit, damit die Action nur bei echten Änderungen committet."""
+    namen = [r["name"] for r in data["repos"]]
+    out = {"neueste": [k for k, _ in newest(data, len(namen))],
+           "repos": {k: {"neu": data["releases"].get(k), "stabil": data.get("stabil", {}).get(k),
+                         "commit": data.get("commit", {}).get(k)} for k in sorted(namen)}}
+    text = json.dumps(out, ensure_ascii=False, indent=1) + "\n"
+    with open(pfad, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
 
 
 def label(name):
@@ -916,6 +948,7 @@ def build(target, cache=None):
 if __name__ == "__main__":
     ziel = sys.argv[1] if len(sys.argv) > 1 else "assets"
     d = build(ziel)
+    stand_json(d, os.path.join(ziel, "stand.json"))
     print("Bilder:", len(others(d)), "weitere Repos,", len(d["releases"]), "Releases ->", ziel)
     # Kachel-Block im README (Action: README.md liegt neben dem Zielordner), damit neue Repos von selbst erscheinen
     if readme_kacheln(os.path.join(os.path.dirname(os.path.abspath(ziel)), "README.md"), d["kacheln"]):
