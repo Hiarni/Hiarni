@@ -1,5 +1,6 @@
 {
  "neueste": [
+  "Gimbo-Gallery",
   "Gimbo-Defragger",
   "Gimbo-Viewer",
   "Gimbo-Stats",
@@ -12,7 +13,6 @@
   "Gimbo-Backup",
   "Gimbo-Updater",
   "Ephyro",
-  "Gimbo-Gallery",
   "Gimbo-Launcher",
   "Gimbo-Covery",
   "GUI-for-IPBan",
@@ -197,14 +197,14 @@
   },
   "Gimbo-Gallery": {
    "neu": {
-    "tag": "v2.33.1",
-    "date": "2026-12-21",
-    "zeit": "2026-12-21T22:24:04Z",
+    "tag": "v2.50.1",
+    "date": "2026-12-22",
+    "zeit": "2026-12-22T20:20:06Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v2.33.1",
-    "zeit": "2026-12-21T22:24:04Z"
+    "tag": "v2.50.1",
+    "zeit": "2026-12-22T20:20:06Z"
    },
    "commit": "2026-12-22T20:05:55Z"
   },
