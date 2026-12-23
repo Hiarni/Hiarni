@@ -1,8 +1,8 @@
 {
  "neueste": [
-  "Gimbo-Viewer",
-  "Gimbo-Launcher",
   "Ephyro",
+  "Gimbo-Launcher",
+  "Gimbo-Viewer",
   "Gimbo-Converter",
   "Gimbo-Gallery",
   "Gimbo-Home",
@@ -28,16 +28,16 @@
  "repos": {
   "Ephyro": {
    "neu": {
-    "tag": "v1.0.1",
+    "tag": "v1.0.2",
     "date": "2026-12-23",
-    "zeit": "2026-12-23T17:00:32Z",
+    "zeit": "2026-12-23T17:55:00Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.0.1",
-    "zeit": "2026-12-23T17:00:32Z"
+    "tag": "v1.0.2",
+    "zeit": "2026-12-23T17:55:00Z"
    },
-   "commit": "2026-12-23T16:50:14Z"
+   "commit": "2026-12-23T17:42:17Z"
   },
   "FACommands": {
    "neu": {
@@ -223,16 +223,16 @@
   },
   "Gimbo-Launcher": {
    "neu": {
-    "tag": "v2.2.0",
+    "tag": "v2.3.0",
     "date": "2026-12-23",
-    "zeit": "2026-12-23T17:11:13Z",
+    "zeit": "2026-12-23T17:39:04Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v2.2.0",
-    "zeit": "2026-12-23T17:11:13Z"
+    "tag": "v2.3.0",
+    "zeit": "2026-12-23T17:39:04Z"
    },
-   "commit": "2026-12-23T17:03:40Z"
+   "commit": "2026-12-23T17:33:27Z"
   },
   "Gimbo-Locker": {
    "neu": {
