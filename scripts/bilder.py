@@ -806,6 +806,40 @@ def buehne_tiefsee(p, shots, key, x, y, w, h):
     return defs, bild
 
 
+# ---------- Trenner zwischen der Ephyro-Karte und den Gimbo-Karten (User-Wahl 2026-12-23) ----------
+def trenner(t, out, handy=False):
+    """Aus der Tiefsee zu den Pixeln: Ephyro-Qualle, ihre Welle wird zu den Farben der Gimbo-Familie, rechts winkt der
+    Gimbo-Mann. Die Breite der Farbpunkte folgt der Zahl der Apps."""
+    farben = familien_farben()
+    de, en = "Aus der Gimbo-Familie", "From the Gimbo family"
+    if handy:
+        W, H, y, qx, qy, x_a, fs, fe, ty, ey, rand = 600, 150, 86, 56, 74, 106, 30, 19, 56, 126, 112
+    else:
+        W, H, y, qx, qy, x_a, fs, fe, ty, ey, rand = TERM_W, 104, 66, 58, 50, 112, 18, 13, 41, 94, 128
+    px = 4  # ein Figur-Pixel = 4 ganze Bildpunkte, damit die Kanten scharf bleiben
+    x0 = W - rand - len(farben) * 13  # hier beginnen die Farbpunkte
+
+    def welle(phase, amp):
+        punkte = [(x, y + math.sin(x / 26 + phase) * amp * min(1, (x0 - 8 - x) / 160)) for x in range(x_a, x0 - 7, 6)]
+        return "M" + "L".join(f"{a:.0f} {b:.1f}" for a, b in punkte)
+    xt = (x_a + W - rand) / 2 if handy else (x_a + 6 + x0) / 2
+    arme = "".join(f'<path d="{fangarm([(ax + math.sin(i / 14 * 7 + ax) * 3.4 * (.3 + i / 14), -5 + 40 * i / 14) for i in range(15)], 3.4)}" fill="#a78bfa" fill-opacity=".75"/>'
+                   for ax in (-20, -7, 7, 20))
+    defs = (f'<style>@media (prefers-reduced-motion:no-preference){{.q{{animation:t 4s ease-in-out infinite alternate}}}}'
+            f'@keyframes t{{from{{transform:translateY(4px)}}to{{transform:translateY(-4px)}}}}</style>'
+            f'<linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="0" y1="-36" x2="0" y2="-4"><stop offset="0" stop-color="#f9a8d4"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>'
+            f'<linearGradient id="w" gradientUnits="userSpaceOnUse" x1="{x_a}" x2="{x0}" y1="0" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="{farben[0]}"/></linearGradient>')
+    inhalt = (f'<path d="{welle(0, 7)}" fill="none" stroke="url(#w)" stroke-width="2.5" stroke-linecap="round"/>'
+              f'<path d="{welle(1.7, 5)}" fill="none" stroke="url(#w)" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>'
+              + "".join(f'<rect x="{x0 + i * 13}" y="{y - 4}" width="8" height="8" rx="2" fill="{c}"/>' for i, c in enumerate(farben))
+              + f'<g class="q"><g transform="translate({qx} {qy}) rotate(9)">{arme}<path d="{GLOCKE}" fill="url(#gl)"/>'
+              f'<path d="M-6,-28L10,-19L-6,-10Z" fill="#3b0764" stroke="#3b0764" stroke-width="3" stroke-linejoin="round"/></g></g>'
+              f'<g transform="translate({W - 100} {H - 8 - 20 * px - (14 if handy else 0)}) scale({px / gimbo_mann.PX})">{gimbo_mann.figur(0, 0, "winken")}</g>'
+              f'<text x="{xt:.0f}" y="{ty}" text-anchor="middle" font-size="{fs}" font-weight="700" letter-spacing="-.4" fill="{t["text"]}">{de}</text>'
+              f'<text x="{xt:.0f}" y="{ey}" text-anchor="middle" font-size="{fe}" font-style="italic" fill="{t["faint"]}">{en}</text>')
+    svg_datei(out, W, H, f"{de} · {en}", inhalt, schriften("r", "b") + defs)
+
+
 def karte_breit(t, data, repo, shots, out):
     k = KARTEN[repo]
     icon = os.path.join(shots, k["key"] + "-icon.png")
@@ -1028,6 +1062,8 @@ def build(target, cache=None):
             for key in ABSCHNITTE:
                 abschnitt(t, key, os.path.join(ziel, f"abschnitt-{key}.svg"))
                 abschnitt(t, key, os.path.join(ziel, f"abschnitt-{key}-handy.svg"), handy=True)
+            trenner(t, os.path.join(ziel, "trenner.svg"))
+            trenner(t, os.path.join(ziel, "trenner-handy.svg"), handy=True)
             knoepfe_alle(t, data, ziel)
         einzeln(data, shots, roh)
         data["kacheln"] = kacheln(data, shots, roh)
