@@ -1,5 +1,7 @@
 {
  "neueste": [
+  "Gimbo-Viewer",
+  "Gimbo-Launcher",
   "Ephyro",
   "Gimbo-Converter",
   "Gimbo-Gallery",
@@ -7,13 +9,11 @@
   "Gimbo-Backup",
   "Gimbo-Calendar",
   "Gimbo-Wall",
-  "Gimbo-Viewer",
   "Gimbo-Bench",
   "Gimbo-Updater",
   "Gimbo-Stats",
   "Materialmanager",
   "Gimbo-Defragger",
-  "Gimbo-Launcher",
   "Gimbo-Covery",
   "GUI-for-IPBan",
   "Gimbo-Locker",
@@ -223,16 +223,16 @@
   },
   "Gimbo-Launcher": {
    "neu": {
-    "tag": "v2.1.10",
-    "date": "2026-12-21",
-    "zeit": "2026-12-21T21:28:00Z",
+    "tag": "v2.2.0",
+    "date": "2026-12-23",
+    "zeit": "2026-12-23T17:11:13Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v2.1.10",
-    "zeit": "2026-12-21T21:28:00Z"
+    "tag": "v2.2.0",
+    "zeit": "2026-12-23T17:11:13Z"
    },
-   "commit": "2026-12-21T21:39:08Z"
+   "commit": "2026-12-23T17:03:40Z"
   },
   "Gimbo-Locker": {
    "neu": {
@@ -275,14 +275,14 @@
   },
   "Gimbo-Viewer": {
    "neu": {
-    "tag": "v1.6.0",
+    "tag": "v1.6.1",
     "date": "2026-12-23",
-    "zeit": "2026-12-22T23:23:28Z",
+    "zeit": "2026-12-23T17:11:19Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.6.0",
-    "zeit": "2026-12-22T23:23:28Z"
+    "tag": "v1.6.1",
+    "zeit": "2026-12-23T17:11:19Z"
    },
    "commit": "2026-12-23T17:03:13Z"
   },
