@@ -6,7 +6,7 @@
 # die GitHub Action im Profil-Repo das neu bauen kann: Versionen, „+ N weitere“ und neue Repos kommen von GitHub.
 # Quelle: profil_bilder.py im Arbeitsordner GitHub-Profil, im Profil-Repo als scripts/bilder.py (Schriften in scripts/fonts).
 # Aufruf: python bilder.py [ZIELORDNER]   (Standard: assets)
-import base64, json, os, random, re, shutil, sys, tempfile, urllib.request
+import math, base64, json, os, random, re, shutil, sys, tempfile, urllib.request
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
@@ -50,8 +50,8 @@ def setze_terminal(name):
     PROMPT = [("hiarni@austria", TGRUEN), (":~$ ", TMUT2)]
     PLAT_T = THEMEN[f["plat"]]["plat"]
 
-FEATURED = ["Gimbo-Bench", "Gimbo-Defragger", "Gimbo-Converter", "Gimbo-Stats", "Gimbo-Launcher", "Gimbo-Backup", "Gimbo-Air"]  # Karten "Im Fokus"
-NUMMER1 = "Gimbo-Bench"  # steht ganz oben im Fokus als breite Karte über den anderen
+FEATURED = ["Ephyro", "Gimbo-Converter", "Gimbo-Backup", "Gimbo-Defragger", "Gimbo-Stats", "Gimbo-Air", "Gimbo-Launcher"]  # Karten "Im Fokus"
+NUMMER1 = "Ephyro"  # steht ganz oben im Fokus als breite Karte über den anderen
 SKIP = {"Hiarni", "winget-pkgs", ".github", "Gimbo-Bench-Results"}  # Profil-Repo, Spezial-Repos (Bench-Ergebnisse sind Daten, keine App) und reine Beitrags-Forks
 # Private Repos fehlen in den GitHub-Daten: ihre Karte und Terminalzeile erscheinen von selbst, sobald das Repo öffentlich
 # ist. Lokale Vorschau vorher: Umgebungsvariable PROFIL_VORSCHAU=Gimbo-Bench (Version aus VORSCHAU_TAG).
@@ -328,23 +328,23 @@ def stack_lines(data, room):
 
 # ---------- Karten-Daten ----------
 # Je App: Kurzname (Dateien in assets/shots), Name, Text DE/EN, Plattform, Punkte (nur breite Karte).
-KARTEN = {
-    "Gimbo-Bench": dict(farbe="#f08232", key="gimbo-bench", name="Gimbo Bench", de="Misst, vergleicht und prüft deinen PC",
-                        en="Benchmarks, compares and stress-tests your PC", plat="Windows",
-                        feats=["Prozessor, Grafik, Speicher und Laufwerk", "Punkte, Vergleich, Stabilitätstest live"],
-                        titel="Wie schnell ist dein PC wirklich?", titel_en="How fast is your PC, really?"),
-    "Gimbo-Defragger": dict(farbe="#ecb828", key="defragger", name="Gimbo Defragger", de="Defragmentiert und pflegt Laufwerke",
-                            en="Defrags and maintains your drives", plat="Windows"),
+KARTEN = {  # Reihenfolge = Reihenfolge im Profil: NUMMER1 breit, danach immer zwei nebeneinander
+    "Ephyro": dict(farbe="#a07be6", key="ephyro", name="Ephyro", de="Flüssig, schnell und ganz nach Wunsch",
+                   en="Smooth, fast and set up your way", plat="Android TV · Fire TV",
+                   feats=["Filme, Serien, Musik und Live-TV", "Ohne Werbung, Konto und Tracking"],
+                   titel="Dein Jellyfin am Fernseher", titel_en="Your Jellyfin on the TV"),
     "Gimbo-Converter": dict(farbe="#f05c60", key="converter", name="Gimbo Converter", de="Macht Mediatheken deutlich kleiner",
                             en="Shrinks movie and TV libraries", plat="Windows"),
-    "Gimbo-Stats": dict(farbe="#3cbe64", key="gimbo-stats", name="Gimbo Stats", de="Schlanke Systemanzeige in der Taskleiste",
-                        en="Lean system monitor right in the taskbar", plat="Windows"),
-    "Gimbo-Launcher": dict(farbe="#966ef0", key="launcher", name="Gimbo Launcher", de="Ruhige Startseite für Fire TV",
-                           en="A calm home screen for Fire TV", plat="Fire TV"),
     "Gimbo-Backup": dict(farbe="#468cf5", key="gimbo-backup", name="Gimbo Backup", de="Sichert Windows und deine Ordner",
                          en="Backs up Windows and your folders", plat="Windows"),
+    "Gimbo-Defragger": dict(farbe="#ecb828", key="defragger", name="Gimbo Defragger", de="Defragmentiert und pflegt Laufwerke",
+                            en="Defrags and maintains your drives", plat="Windows"),
+    "Gimbo-Stats": dict(farbe="#3cbe64", key="gimbo-stats", name="Gimbo Stats", de="Schlanke Systemanzeige in der Taskleiste",
+                        en="Lean system monitor right in the taskbar", plat="Windows"),
     "Gimbo-Air": dict(farbe="#3cb0d2", key="gimbo-air", name="Gimbo Air", de="Ein Ordner am PC und am Handy, gleich",
                       en="One folder, the same on PC and phone", plat="Windows · Android"),
+    "Gimbo-Launcher": dict(farbe="#966ef0", key="launcher", name="Gimbo Launcher", de="Ruhige Startseite für Fire TV",
+                           en="A calm home screen for Fire TV", plat="Fire TV"),
 }
 
 
@@ -714,13 +714,102 @@ def karte(t, data, repo, shots, out):
     svg_datei(out, CW, CH, f'{k["name"]} – {k["de"]}', inhalt, schriften("r", "b", "m") + d)
 
 
+# ---------- Tiefsee-Bühne für Ephyro: die Qualle aus dem Logo trägt den Fernseher (Formen wie im README-Banner von Ephyro) ----------
+GLOCKE = "M-36,-4C-36,-46 36,-46 36,-4Q27,-9 18,-4Q9,-9 0,-4Q-9,-9 -18,-4Q-27,-9 -36,-4Z"
+
+
+def fangarm(punkte, dicke):
+    """Nach unten dünner werdender Arm als eine Fläche (Pfad) entlang der Punkte."""
+    li, re_ = [], []
+    n = len(punkte) - 1
+    for i, (x, y) in enumerate(punkte):
+        (ax, ay), (bx, by) = punkte[max(0, i - 1)], punkte[min(n, i + 1)]
+        d = math.hypot(bx - ax, by - ay) or 1
+        w = dicke * (1 - i / n * .82) / 2
+        li.append((x - (by - ay) / d * w, y + (bx - ax) / d * w))
+        re_.append((x + (by - ay) / d * w, y - (bx - ax) / d * w))
+    return "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in li + re_[::-1]) + "Z"
+
+
+def buehne_tiefsee(p, shots, key, x, y, w, h):
+    """Tiefsee mit Lichtstrahlen; hinten zwei Ansichten, vorne die Startseite im Griff der Qualle. Kleine Quallen und
+    Schwebeteilchen treiben langsam (CSS, steht still bei „Bewegung reduzieren“); Fernseher und Schrift bewegen sich nicht."""
+    rnd = random.Random(5)
+    cx = x + w / 2
+    s = 2.7
+    gy = y + 104  # Nullpunkt der Glocke
+    bw = 380
+    bh = round(bw * 9 / 16)
+    bx, by = round(cx - bw / 2), y + 126
+    arme_hinten = [fangarm([(cx + dx * s + math.sin(i / 24 * 7 + ph) * 4 * (.25 + i / 24), gy - 14 + 70 * i / 24) for i in range(25)], 8)
+                   for dx, ph in ((-13, 0), (-6, 1.3), (6, 2.6), (13, 3.9))]
+    vorne = []
+    for q in (-1, 1):
+        pts = []
+        for i in range(61):
+            u = i / 60
+            e = min(1, u / .42)
+            k = e * e * (3 - 2 * e)
+            pts.append((cx + q * (20 * s + (bw / 2 - 20 * s + 3) * k) + math.sin(u * 13 + q) * 5 * u, gy - 15 + 262 * u))
+        vorne.append(fangarm(pts, 9))
+
+    def strahl(sx, br, op):
+        return f'<path d="M{x + sx} {y}h{br}L{x + sx + br * 3 + 90} {y + h}h{-br * 2}Z" fill="url(#{p}st)" opacity="{op}"/>'
+
+    def qualle(qx, qy, qs, op, nr):
+        arme = "".join(f'<path d="{fangarm([(ax + math.sin(i / 14 * 7 + ax) * 3.4 * (.3 + i / 14), -5 + 46 * i / 14) for i in range(15)], 3.2)}" fill="#c4b5fd" fill-opacity=".6"/>' for ax in (-16, 0, 16))
+        return (f'<g class="{p}q{nr}"><g transform="translate({qx} {qy}) scale({qs}) rotate({(-9, 11, -6)[nr]})" opacity="{op}">{arme}'
+                f'<path d="{GLOCKE}" fill="url(#{p}gl)"/></g></g>')
+
+    def schirm(datei, sx, sy, sw, nr, dreh=0, matt=0):
+        sh = round(sw * 9 / 16)
+        tr = f' transform="rotate({dreh} {sx + sw / 2} {sy + sh / 2})"' if dreh else ""
+        r_ = round(sw * .022, 1)
+        return (f'<clipPath id="{p}s{nr}"><rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="{r_}"/></clipPath>',
+                f'<g{tr}><rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="{r_}" fill="#8c6eff" filter="url(#{p}hof)" opacity="{.4 if matt else .75}"/>'
+                f'<image href="{b64file(os.path.join(shots, datei), "image/jpeg")}" x="{sx}" y="{sy}" width="{sw}" height="{sh}" preserveAspectRatio="xMidYMid slice" clip-path="url(#{p}s{nr})"/>'
+                + (f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="{r_}" fill="#070a18" fill-opacity="{matt}"/>' if matt else "")
+                + f'<rect x="{sx + .5}" y="{sy + .5}" width="{sw - 1}" height="{sh - 1}" rx="{r_}" fill="none" stroke="#d6ccff" stroke-opacity=".32"/></g>')
+
+    c1, s1 = schirm(key + "-hinten1.jpg", x - 4, y + 170, 270, 1, -5, .25)
+    c2, s2 = schirm(key + "-hinten2.jpg", x + w - 266, y + 174, 270, 2, 5, .25)
+    c3, s3 = schirm(key + ".jpg", bx, by, bw, 3)
+    teilchen = "".join(f'<circle class="{p}p{i % 3}" cx="{x + rnd.uniform(6, w - 6):.0f}" cy="{y + rnd.uniform(6, h - 6):.0f}" r="{rnd.uniform(.6, 1.7):.1f}" fill="#d7ddff" fill-opacity="{rnd.uniform(.25, .7):.2f}"/>'
+                       for i in range(34))
+    defs = (f'<style>@media (prefers-reduced-motion:no-preference){{'
+            + "".join(f'.{p}q{i}{{animation:{p}t {d}s ease-in-out {v}s infinite alternate}}' for i, (d, v) in enumerate(((5, 0), (6.5, -3), (7.5, -5))))
+            + "".join(f'.{p}p{i}{{animation:{p}f {d}s ease-in-out {v}s infinite alternate}}' for i, (d, v) in enumerate(((4, 0), (5.5, -2), (7, -4))))
+            + f'.{p}h{{animation:{p}g 4s ease-in-out infinite alternate}}}}'
+            f'@keyframes {p}t{{from{{transform:translateY(5px)}}to{{transform:translateY(-7px)}}}}'
+            f'@keyframes {p}f{{from{{transform:translateY(4px);opacity:.35}}to{{transform:translateY(-8px);opacity:1}}}}'
+            f'@keyframes {p}g{{from{{opacity:.55}}to{{opacity:1}}}}</style>'
+            f'<linearGradient id="{p}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33307c"/><stop offset=".5" stop-color="#1a1a4c"/><stop offset="1" stop-color="#080b1c"/></linearGradient>'
+            f'<linearGradient id="{p}st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8b0ff" stop-opacity=".55"/><stop offset=".9" stop-color="#a8b0ff" stop-opacity="0"/></linearGradient>'
+            f'<linearGradient id="{p}gl" gradientUnits="userSpaceOnUse" x1="0" y1="-36" x2="0" y2="-4"><stop offset="0" stop-color="#f9a8d4"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>'
+            f'<radialGradient id="{p}gz" gradientUnits="userSpaceOnUse" cx="-12" cy="-31" r="24"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+            f'<radialGradient id="{p}sn"><stop offset="0" stop-color="#d08cff" stop-opacity=".6"/><stop offset=".45" stop-color="#966eff" stop-opacity=".24"/><stop offset="1" stop-color="#7864ff" stop-opacity="0"/></radialGradient>'
+            f'<linearGradient id="{p}ar" gradientUnits="userSpaceOnUse" x1="0" y1="{gy - 15}" x2="0" y2="{gy + 247}"><stop offset="0" stop-color="#cfc2ff"/><stop offset=".55" stop-color="#b9a5fd" stop-opacity=".95"/><stop offset="1" stop-color="#a78bfa" stop-opacity=".1"/></linearGradient>'
+            f'<filter id="{p}hof" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="13"/></filter>'
+            f'<filter id="{p}gw" x="-30%" y="-20%" width="160%" height="140%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+            f'<clipPath id="{p}bc"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16"/></clipPath>' + c1 + c2 + c3)
+    glocke = (f'<g transform="translate({cx} {gy}) scale({s})"><path d="{GLOCKE}" fill="url(#{p}gl)"/><path d="{GLOCKE}" fill="url(#{p}gz)"/>'
+              f'<path d="M-6,-28L10,-19L-6,-10Z" fill="#3b0764" stroke="#3b0764" stroke-width="3" stroke-linejoin="round"/></g>')
+    bild = (f'<g clip-path="url(#{p}bc)"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#{p}bg)"/>'
+            + strahl(20, 26, .5) + strahl(130, 14, .7) + strahl(250, 34, .35) + strahl(390, 18, .6)
+            + teilchen + qualle(x + 58, y + 62, .62, .7, 0) + qualle(x + w - 62, y + 78, .74, .75, 1) + qualle(x + 122, y + 116, .34, .5, 2)
+            + f'<circle class="{p}h" cx="{cx}" cy="{gy - 50}" r="190" fill="url(#{p}sn)"/>'
+            + s1 + s2
+            + f'<g filter="url(#{p}gw)" fill="#a78bfa" fill-opacity=".9">' + "".join(f'<path d="{a}"/>' for a in arme_hinten) + "</g>"
+            + s3
+            + f'<g filter="url(#{p}gw)" fill="url(#{p}ar)">' + "".join(f'<path d="{a}"/>' for a in vorne) + "</g>"
+            + f'<g filter="url(#{p}gw)">{glocke}</g></g>')
+    return defs, bild
+
+
 def karte_breit(t, data, repo, shots, out):
     k = KARTEN[repo]
-    shot = os.path.join(shots, k["key"] + "-breit.jpg")
-    if not os.path.exists(shot):
-        shot = os.path.join(shots, k["key"] + ".jpg")
     icon = os.path.join(shots, k["key"] + "-icon.png")
-    d, b = buehne("b", k, repo, shot, 456, 12, BW - 468, BH - 24, 494, 44, 620)
+    d, b = buehne_tiefsee("b", shots, k["key"], 456, 12, BW - 468, BH - 24)
     neu = "Neu · New"
     nw = text_w(neu, 13, True) + 22
     feat = "".join(f'<text x="34" y="{266 + i * 24}"><tspan fill="{k["farbe"]}">›</tspan> {esc(f)}</text>' for i, f in enumerate(k["feats"]))

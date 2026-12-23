@@ -8,13 +8,13 @@
   <img src="assets/abschnitt-fokus.svg" width="100%" alt="01 Im Fokus · Featured">
 </picture>
 
-<p align="center"><a href="https://github.com/Hiarni/Gimbo-Bench"><img src="assets/karten/Gimbo-Bench-breit.svg" width="99%" alt="Gimbo Bench – PC-Benchmark für Windows: CPU, Grafik, Speicher, Laufwerk und Stabilität · PC benchmark"></a>
-<a href="https://github.com/Hiarni/Gimbo-Defragger"><img src="assets/karten/Gimbo-Defragger.svg" width="49%" alt="Gimbo Defragger – Defragmentierer für Windows: HDD-Optimierung, SSD-TRIM, SMART · free disk defragmenter"></a>
+<p align="center"><a href="https://github.com/Hiarni/Ephyro"><img src="assets/karten/Ephyro-breit.svg" width="99%" alt="Ephyro – Jellyfin-App für Android TV, Google TV und Fire TV: flüssig, schnell, ohne Werbung und Tracking · Jellyfin client for Android TV and Fire TV"></a>
 <a href="https://github.com/Hiarni/Gimbo-Converter"><img src="assets/karten/Gimbo-Converter.svg" width="49%" alt="Gimbo Converter – macht Film- und Serienbibliotheken kleiner, mit HEVC und AV1 · video converter for Plex"></a>
-<a href="https://github.com/Hiarni/Gimbo-Stats"><img src="assets/karten/Gimbo-Stats.svg" width="49%" alt="Gimbo Stats – CPU, GPU, RAM und Netzwerk in der Windows-Taskleiste · taskbar system monitor"></a>
-<a href="https://github.com/Hiarni/Gimbo-Launcher"><img src="assets/karten/Gimbo-Launcher.svg" width="49%" alt="Gimbo Launcher – Startseite für Amazon Fire TV mit Uhr, Wetter und Kacheln · Fire TV launcher"></a>
 <a href="https://github.com/Hiarni/Gimbo-Backup"><img src="assets/karten/Gimbo-Backup.svg" width="49%" alt="Gimbo Backup – Backup für Windows: System-Abbild und Ordner-Abgleich mit Zeitplan · free backup software"></a>
-<a href="https://github.com/Hiarni/Gimbo-Air"><img src="assets/karten/Gimbo-Air.svg" width="49%" alt="Gimbo Air – ein Ordner am PC und am Android-Handy, im WLAN abgeglichen, ohne Cloud und Konto · sync PC and phone over Wi-Fi"></a></p>
+<a href="https://github.com/Hiarni/Gimbo-Defragger"><img src="assets/karten/Gimbo-Defragger.svg" width="49%" alt="Gimbo Defragger – Defragmentierer für Windows: HDD-Optimierung, SSD-TRIM, SMART · free disk defragmenter"></a>
+<a href="https://github.com/Hiarni/Gimbo-Stats"><img src="assets/karten/Gimbo-Stats.svg" width="49%" alt="Gimbo Stats – CPU, GPU, RAM und Netzwerk in der Windows-Taskleiste · taskbar system monitor"></a>
+<a href="https://github.com/Hiarni/Gimbo-Air"><img src="assets/karten/Gimbo-Air.svg" width="49%" alt="Gimbo Air – ein Ordner am PC und am Android-Handy, im WLAN abgeglichen, ohne Cloud und Konto · sync PC and phone over Wi-Fi"></a>
+<a href="https://github.com/Hiarni/Gimbo-Launcher"><img src="assets/karten/Gimbo-Launcher.svg" width="49%" alt="Gimbo Launcher – Startseite für Amazon Fire TV mit Uhr, Wetter und Kacheln · Fire TV launcher"></a></p>
 
 <picture>
   <source media="(max-width: 700px)" srcset="assets/abschnitt-weitere-handy.svg">
@@ -23,6 +23,7 @@
 
 <p align="center">
 <!-- kacheln -->
+<a href="https://github.com/Hiarni/Gimbo-Bench"><img src="assets/karten/k-Gimbo-Bench.svg" width="272" alt="Gimbo Bench – Misst, vergleicht und prüft deinen PC auf Stabilität · Measures, compares and stress-tests your PC"></a>
 <a href="https://github.com/Hiarni/Gimbo-Covery"><img src="assets/karten/k-Gimbo-Covery.svg" width="272" alt="Gimbo Covery – Holt gelöschte Dateien zurück: von Festplatten, USB-Sticks, Speicherkarten und Android-Handys · Brings back deleted files: from hard disks, USB sticks, memory cards and Android phones"></a>
 <a href="https://github.com/Hiarni/Gimbo-Wall"><img src="assets/karten/k-Gimbo-Wall.svg" width="272" alt="Gimbo Wall – Firewall, die fragt, bevor ein Programm ins Internet geht · A firewall that asks before an app goes online"></a>
 <a href="https://github.com/Hiarni/Gimbo-Locker"><img src="assets/karten/k-Gimbo-Locker.svg" width="272" alt="Gimbo Locker – Sperrt BitLocker-Laufwerke mit einem Klick · Locks BitLocker drives with one click"></a>
@@ -38,7 +39,6 @@
 <a href="https://github.com/Hiarni/FACommands"><img src="assets/karten/k-FACommands.svg" width="272" alt="FACommands – Spaß- und Admin-Befehle für Terraria-Server mit TShock · Fun and admin commands for Terraria servers running TShock"></a>
 <a href="https://github.com/Hiarni/GMod-Server-Sounds"><img src="assets/karten/k-GMod-Server-Sounds.svg" width="272" alt="ServerSounds für GMod – Spielt Sounddateien vom GMod-Server für alle Spieler gleichzeitig · Plays sound files from a GMod server for all players at once"></a>
 <a href="https://github.com/Hiarni/GUI-for-IPBan"><img src="assets/karten/k-GUI-for-IPBan.svg" width="272" alt="GUI für IPBan – Oberfläche für IPBan unter Windows, ohne XML von Hand · A Windows front end for IPBan, no hand-edited XML"></a>
-<a href="https://github.com/Hiarni/Ephyro"><img src="assets/karten/k-Ephyro.svg" width="272" alt="Ephyro – Deine Jellyfin-Mediathek auf dem Fernseher: flüssig und schnell · Your Jellyfin library on the TV: smooth and fast"></a>
 <a href="https://github.com/Hiarni/Materialmanager"><img src="assets/karten/k-Materialmanager.svg" width="272" alt="Materialmanager – Filament, Modelle und Bambu-Lab-Drucker an einem Ort, komplett lokal, ohne Konto · Filament, models and Bambu Lab printers in one place, fully local, no account"></a>
 <!-- /kacheln -->
 </p>
