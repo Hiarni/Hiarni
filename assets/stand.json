@@ -1,17 +1,17 @@
 {
  "neueste": [
+  "Gimbo-Gallery",
+  "Gimbo-Home",
+  "Gimbo-Backup",
+  "Gimbo-Calendar",
+  "Gimbo-Wall",
+  "Gimbo-Viewer",
+  "Gimbo-Bench",
   "Gimbo-Updater",
   "Gimbo-Stats",
   "Materialmanager",
-  "Gimbo-Gallery",
   "Gimbo-Defragger",
-  "Gimbo-Viewer",
-  "Gimbo-Calendar",
   "Gimbo-Converter",
-  "Gimbo-Bench",
-  "Gimbo-Wall",
-  "Gimbo-Home",
-  "Gimbo-Backup",
   "Ephyro",
   "Gimbo-Launcher",
   "Gimbo-Covery",
@@ -119,42 +119,42 @@
   },
   "Gimbo-Backup": {
    "neu": {
-    "tag": "v3.0.0",
-    "date": "2026-12-22",
-    "zeit": "2026-12-22T19:16:07Z",
+    "tag": "v3.0.1",
+    "date": "2026-12-23",
+    "zeit": "2026-12-22T23:30:39Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v3.0.0",
-    "zeit": "2026-12-22T19:16:07Z"
+    "tag": "v3.0.1",
+    "zeit": "2026-12-22T23:30:39Z"
    },
    "commit": "2026-12-22T23:07:20Z"
   },
   "Gimbo-Bench": {
    "neu": {
-    "tag": "v2.1.0",
-    "date": "2026-12-22",
-    "zeit": "2026-12-22T19:36:23Z",
+    "tag": "v2.1.1",
+    "date": "2026-12-23",
+    "zeit": "2026-12-22T23:21:18Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v2.1.0",
-    "zeit": "2026-12-22T19:36:23Z"
+    "tag": "v2.1.1",
+    "zeit": "2026-12-22T23:21:18Z"
    },
    "commit": "2026-12-22T23:11:58Z"
   },
   "Gimbo-Calendar": {
    "neu": {
-    "tag": "v2.50.0",
-    "date": "2026-12-22",
-    "zeit": "2026-12-22T19:44:55Z",
+    "tag": "v2.50.1",
+    "date": "2026-12-23",
+    "zeit": "2026-12-22T23:29:34Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v2.50.0",
-    "zeit": "2026-12-22T19:44:55Z"
+    "tag": "v2.50.1",
+    "zeit": "2026-12-22T23:29:34Z"
    },
-   "commit": "2026-12-22T23:13:24Z"
+   "commit": "2026-12-22T23:35:27Z"
   },
   "Gimbo-Converter": {
    "neu": {
@@ -167,7 +167,7 @@
     "tag": "v4.2.0",
     "zeit": "2026-12-22T19:44:45Z"
    },
-   "commit": "2026-12-22T19:03:36Z"
+   "commit": "2026-12-23T00:04:01Z"
   },
   "Gimbo-Covery": {
    "neu": {
@@ -197,29 +197,29 @@
   },
   "Gimbo-Gallery": {
    "neu": {
-    "tag": "v2.50.1",
-    "date": "2026-12-22",
-    "zeit": "2026-12-22T20:20:06Z",
+    "tag": "v2.50.2",
+    "date": "2026-12-23",
+    "zeit": "2026-12-23T00:15:48Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v2.50.1",
-    "zeit": "2026-12-22T20:20:06Z"
+    "tag": "v2.50.2",
+    "zeit": "2026-12-23T00:15:48Z"
    },
-   "commit": "2026-12-22T20:05:55Z"
+   "commit": "2026-12-23T00:00:16Z"
   },
   "Gimbo-Home": {
    "neu": {
-    "tag": "v1.9.0",
-    "date": "2026-12-22",
-    "zeit": "2026-12-22T19:24:16Z",
+    "tag": "v1.9.1",
+    "date": "2026-12-23",
+    "zeit": "2026-12-22T23:36:45Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.9.0",
-    "zeit": "2026-12-22T19:24:16Z"
+    "tag": "v1.9.1",
+    "zeit": "2026-12-22T23:36:45Z"
    },
-   "commit": "2026-12-22T19:10:15Z"
+   "commit": "2026-12-22T23:23:22Z"
   },
   "Gimbo-Launcher": {
    "neu": {
@@ -275,29 +275,29 @@
   },
   "Gimbo-Viewer": {
    "neu": {
-    "tag": "v1.5.0",
-    "date": "2026-12-22",
-    "zeit": "2026-12-22T19:48:35Z",
+    "tag": "v1.6.0",
+    "date": "2026-12-23",
+    "zeit": "2026-12-22T23:23:28Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.5.0",
-    "zeit": "2026-12-22T19:48:35Z"
+    "tag": "v1.6.0",
+    "zeit": "2026-12-22T23:23:28Z"
    },
    "commit": "2026-12-22T23:12:22Z"
   },
   "Gimbo-Wall": {
    "neu": {
-    "tag": "v3.3.1",
-    "date": "2026-12-22",
-    "zeit": "2026-12-22T19:30:47Z",
+    "tag": "v3.3.2",
+    "date": "2026-12-23",
+    "zeit": "2026-12-22T23:26:50Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v3.3.1",
-    "zeit": "2026-12-22T19:30:47Z"
+    "tag": "v3.3.2",
+    "zeit": "2026-12-22T23:26:50Z"
    },
-   "commit": "2026-12-22T19:25:48Z"
+   "commit": "2026-12-22T23:20:22Z"
   },
   "Materialmanager": {
    "neu": {
