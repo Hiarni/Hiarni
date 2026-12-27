@@ -1,5 +1,6 @@
 {
  "neueste": [
+  "Gimbo-Calendar",
   "Materialmanager",
   "Rainmeter-Sonder",
   "Gimbo-Air",
@@ -15,7 +16,6 @@
   "Gimbo-Converter",
   "Gimbo-Gallery",
   "Gimbo-Backup",
-  "Gimbo-Calendar",
   "Gimbo-Wall",
   "Gimbo-Updater",
   "Gimbo-Defragger",
@@ -131,14 +131,14 @@
   },
   "Gimbo-Calendar": {
    "neu": {
-    "tag": "v2.50.1",
-    "date": "2026-12-23",
-    "zeit": "2026-12-22T23:29:34Z",
+    "tag": "v2.51.0",
+    "date": "2026-12-27",
+    "zeit": "2026-12-27T15:30:47Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v2.50.1",
-    "zeit": "2026-12-22T23:29:34Z"
+    "tag": "v2.51.0",
+    "zeit": "2026-12-27T15:30:47Z"
    },
    "commit": "2026-12-27T15:17:10Z"
   },
