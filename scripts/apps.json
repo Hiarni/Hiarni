@@ -16,14 +16,6 @@
   "alt": "Gimbo Converter – Macht Film- und Serienbibliotheken kleiner, ohne sichtbaren Qualitätsverlust · Shrinks movie and TV libraries without visible quality loss"
  },
  {
-  "repo": "Gimbo-Bench",
-  "name": "Gimbo Bench",
-  "familie": true,
-  "col": "#f08232",
-  "kurz": "Misst und vergleicht deinen PC",
-  "alt": "Gimbo Bench – Misst, vergleicht und prüft deinen PC auf Stabilität · Measures, compares and stress-tests your PC"
- },
- {
   "repo": "Gimbo-Stats",
   "name": "Gimbo Stats",
   "familie": true,

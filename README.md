@@ -27,7 +27,6 @@
 
 <p align="center">
 <!-- kacheln -->
-<a href="https://github.com/Hiarni/Gimbo-Bench"><img src="assets/karten/k-Gimbo-Bench.svg" width="272" alt="Gimbo Bench – Misst, vergleicht und prüft deinen PC auf Stabilität · Measures, compares and stress-tests your PC"></a>
 <a href="https://github.com/Hiarni/Gimbo-Covery"><img src="assets/karten/k-Gimbo-Covery.svg" width="272" alt="Gimbo Covery – Holt gelöschte Dateien zurück: von Festplatten, USB-Sticks, Speicherkarten und Android-Handys · Brings back deleted files: from hard disks, USB sticks, memory cards and Android phones"></a>
 <a href="https://github.com/Hiarni/Gimbo-Wall"><img src="assets/karten/k-Gimbo-Wall.svg" width="272" alt="Gimbo Wall – Firewall, die fragt, bevor ein Programm ins Internet geht · A firewall that asks before an app goes online"></a>
 <a href="https://github.com/Hiarni/Gimbo-Locker"><img src="assets/karten/k-Gimbo-Locker.svg" width="272" alt="Gimbo Locker – Sperrt BitLocker-Laufwerke mit einem Klick · Locks BitLocker drives with one click"></a>

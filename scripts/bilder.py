@@ -52,10 +52,10 @@ def setze_terminal(name):
 
 FEATURED = ["Ephyro", "Gimbo-Converter", "Gimbo-Backup", "Gimbo-Defragger", "Gimbo-Stats", "Gimbo-Air", "Gimbo-Launcher"]  # Karten "Im Fokus"
 NUMMER1 = "Ephyro"  # steht ganz oben im Fokus als breite Karte über den anderen
-SKIP = {"Hiarni", "winget-pkgs", ".github", "Gimbo-Bench-Results"}  # Profil-Repo, Spezial-Repos (Bench-Ergebnisse sind Daten, keine App) und reine Beitrags-Forks
+SKIP = {"Hiarni", "winget-pkgs", ".github", "Gimbo-Bench", "Gimbo-Bench-Results"}  # Profil-Repo, Spezial-Repos, reine Beitrags-Forks; Gimbo Bench ist raus (User-Wunsch 2026-12-27)
 # Private Repos fehlen in den GitHub-Daten: ihre Karte und Terminalzeile erscheinen von selbst, sobald das Repo öffentlich
-# ist. Lokale Vorschau vorher: Umgebungsvariable PROFIL_VORSCHAU=Gimbo-Bench (Version aus VORSCHAU_TAG).
-VORSCHAU_TAG = {"Gimbo-Bench": "1.0.1"}
+# ist. Lokale Vorschau vorher: Umgebungsvariable PROFIL_VORSCHAU=<Repo> (Version aus VORSCHAU_TAG).
+VORSCHAU_TAG = {}  # Repo: Version
 
 
 def vorschau_repos():
