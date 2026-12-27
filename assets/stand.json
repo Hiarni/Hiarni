@@ -1,5 +1,6 @@
 {
  "neueste": [
+  "Gimbo-Auth",
   "Gimbo-Launcher",
   "Ephyro",
   "Gimbo-Viewer",
@@ -17,7 +18,6 @@
   "GUI-for-IPBan",
   "Gimbo-Locker",
   "Rainmeter-Sonder",
-  "Gimbo-Auth",
   "Gimbo-Air",
   "GMod-Server-Sounds",
   "Gimbo-Audioman",
@@ -105,16 +105,16 @@
   },
   "Gimbo-Auth": {
    "neu": {
-    "tag": "v0.1.8",
-    "date": "2026-12-21",
-    "zeit": "2026-12-21T20:51:08Z",
+    "tag": "v0.1.9",
+    "date": "2026-12-27",
+    "zeit": "2026-12-27T10:12:18Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v0.1.8",
-    "zeit": "2026-12-21T20:51:08Z"
+    "tag": "v0.1.9",
+    "zeit": "2026-12-27T10:12:18Z"
    },
-   "commit": "2026-12-21T20:44:23Z"
+   "commit": "2026-12-27T10:01:16Z"
   },
   "Gimbo-Backup": {
    "neu": {
@@ -209,16 +209,16 @@
   },
   "Gimbo-Launcher": {
    "neu": {
-    "tag": "v2.4.0",
+    "tag": "v2.4.1",
     "date": "2026-12-27",
-    "zeit": "2026-12-27T08:24:47Z",
+    "zeit": "2026-12-27T10:07:18Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v2.4.0",
-    "zeit": "2026-12-27T08:24:47Z"
+    "tag": "v2.4.1",
+    "zeit": "2026-12-27T10:07:18Z"
    },
-   "commit": "2026-12-27T08:18:52Z"
+   "commit": "2026-12-27T09:55:59Z"
   },
   "Gimbo-Locker": {
    "neu": {
