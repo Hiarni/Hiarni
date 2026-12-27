@@ -9,7 +9,6 @@
   "Gimbo-Backup",
   "Gimbo-Calendar",
   "Gimbo-Wall",
-  "Gimbo-Bench",
   "Gimbo-Updater",
   "Gimbo-Stats",
   "Materialmanager",
@@ -129,19 +128,6 @@
     "zeit": "2026-12-22T23:30:39Z"
    },
    "commit": "2026-12-22T23:07:20Z"
-  },
-  "Gimbo-Bench": {
-   "neu": {
-    "tag": "v2.1.1",
-    "date": "2026-12-23",
-    "zeit": "2026-12-22T23:21:18Z",
-    "pre": false
-   },
-   "stabil": {
-    "tag": "v2.1.1",
-    "zeit": "2026-12-22T23:21:18Z"
-   },
-   "commit": "2026-12-22T23:11:58Z"
   },
   "Gimbo-Calendar": {
    "neu": {
