@@ -1,5 +1,10 @@
 {
  "neueste": [
+  "Materialmanager",
+  "Rainmeter-Sonder",
+  "Gimbo-Air",
+  "Gimbo-Locker",
+  "WiFi-Disabler",
   "Gimbo-Home",
   "GUI-for-IPBan",
   "Gimbo-Stats",
@@ -13,15 +18,10 @@
   "Gimbo-Calendar",
   "Gimbo-Wall",
   "Gimbo-Updater",
-  "Materialmanager",
   "Gimbo-Defragger",
   "Gimbo-Covery",
-  "Gimbo-Locker",
-  "Rainmeter-Sonder",
-  "Gimbo-Air",
   "GMod-Server-Sounds",
   "Gimbo-Audioman",
-  "WiFi-Disabler",
   "FACommands"
  ],
  "repos": {
@@ -79,14 +79,14 @@
   },
   "Gimbo-Air": {
    "neu": {
-    "tag": "v1.4.0",
-    "date": "2026-12-21",
-    "zeit": "2026-12-21T07:47:54Z",
+    "tag": "v1.5.0",
+    "date": "2026-12-27",
+    "zeit": "2026-12-27T12:23:22Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.4.0",
-    "zeit": "2026-12-21T07:47:54Z"
+    "tag": "v1.5.0",
+    "zeit": "2026-12-27T12:23:22Z"
    },
    "commit": "2026-12-27T12:15:50Z"
   },
@@ -222,16 +222,16 @@
   },
   "Gimbo-Locker": {
    "neu": {
-    "tag": "v1.2.3",
-    "date": "2026-12-21",
-    "zeit": "2026-12-21T20:51:44Z",
+    "tag": "v1.3.0",
+    "date": "2026-12-27",
+    "zeit": "2026-12-27T12:21:59Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.2.3",
-    "zeit": "2026-12-21T20:51:44Z"
+    "tag": "v1.3.0",
+    "zeit": "2026-12-27T12:21:59Z"
    },
-   "commit": "2026-12-21T20:49:26Z"
+   "commit": "2026-12-27T12:18:23Z"
   },
   "Gimbo-Stats": {
    "neu": {
@@ -257,7 +257,7 @@
     "tag": "v1.2.2",
     "zeit": "2026-12-22T23:11:50Z"
    },
-   "commit": "2026-12-22T23:03:54Z"
+   "commit": "2026-12-27T12:33:51Z"
   },
   "Gimbo-Viewer": {
    "neu": {
@@ -287,40 +287,40 @@
   },
   "Materialmanager": {
    "neu": {
-    "tag": "v1.0.1",
-    "date": "2026-12-22",
-    "zeit": "2026-12-22T22:56:20Z",
+    "tag": "v1.1.0",
+    "date": "2026-12-27",
+    "zeit": "2026-12-27T12:46:03Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.0.1",
-    "zeit": "2026-12-22T22:56:20Z"
+    "tag": "v1.1.0",
+    "zeit": "2026-12-27T12:46:03Z"
    },
-   "commit": "2026-12-22T22:50:35Z"
+   "commit": "2026-12-27T12:40:26Z"
   },
   "Rainmeter-Sonder": {
    "neu": {
-    "tag": "v26.12.17",
-    "date": "2026-12-21",
-    "zeit": "2026-12-21T20:51:21Z",
+    "tag": "v26.12.27",
+    "date": "2026-12-27",
+    "zeit": "2026-12-27T12:30:11Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v26.12.17",
-    "zeit": "2026-12-21T20:51:21Z"
+    "tag": "v26.12.27",
+    "zeit": "2026-12-27T12:30:11Z"
    },
-   "commit": "2026-12-21T20:50:42Z"
+   "commit": "2026-12-27T12:28:01Z"
   },
   "WiFi-Disabler": {
    "neu": {
-    "tag": "v1.2.0",
-    "date": "2026-12-14",
-    "zeit": "2026-12-14T08:02:59Z",
+    "tag": "v1.2.1",
+    "date": "2026-12-27",
+    "zeit": "2026-12-27T12:20:36Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.2.0",
-    "zeit": "2026-12-14T08:02:59Z"
+    "tag": "v1.2.1",
+    "zeit": "2026-12-27T12:20:36Z"
    },
    "commit": "2026-12-27T12:16:05Z"
   }
