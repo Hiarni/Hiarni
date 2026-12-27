@@ -2,7 +2,7 @@
 # Lebt nach österreichischer Uhrzeit (morgens Kaffee, mittags "Mahlzeit!", nachts schläft er) und hat jeden Tag andere
 # Sprüche. Nur Standardbibliothek: die Action im Profil-Repo baut das Bild stündlich neu (Commit nur bei Änderung).
 # Aufruf zum Testen: python gimbo_mann.py [ZIELDATEI] [STUNDE] [--handy]
-import datetime, random, sys
+import datetime, os, random, sys
 
 MONO = "'JetBrains Mono','Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace"
 STACK = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Noto Sans', Helvetica, Arial, sans-serif"
@@ -48,7 +48,6 @@ SPRUECHE = [  # (Deutsch, English)
     ("Fire TV an, Füße hoch.", "Fire TV on, feet up."),
     ("Bugs? Hab ich zum Frühstück gegessen.", "Bugs? Had them for breakfast."),
     ("Kaffee rein, Code raus.", "Coffee in, code out."),
-    ("Die Schlange frisst meine Commits!", "The snake is eating my commits!"),
     ("Läuft bei mir. Mit 7200 U/min.", "Running smoothly. At 7200 rpm."),
     ("Zweisprachig, weil ich's kann.", "Bilingual, because I can."),
     ("Ordnung ist das halbe Laufwerk.", "Tidy drive, happy life."),
@@ -79,10 +78,13 @@ def wien(now_utc=None):
         return d - datetime.timedelta(days=(d.weekday() + 1) % 7)
     beginn = letzter_sonntag(now.year, 3).replace(hour=1)
     ende = letzter_sonntag(now.year, 10).replace(hour=1)
-    return now + datetime.timedelta(hours=2 if beginn <= now < ende else 1)
+    ort = now + datetime.timedelta(hours=2 if beginn <= now < ende else 1)
+    if os.environ.get("PROFIL_STUNDE") and not now_utc:  # Vorschau zu einer anderen Tageszeit
+        ort = ort.replace(hour=int(os.environ["PROFIL_STUNDE"]))
+    return ort
 
 
-def figur(x0, y0, art):
+def figur(x0, y0, art, fuesse=True):
     """Pixel-Figur als SVG-Gruppe; wippt, Antenne blinkt, Augen schauen und blinzeln, winkt oder hält Kaffee."""
     out = []
     schlaf = art == "schlaf"
@@ -90,7 +92,7 @@ def figur(x0, y0, art):
 
     def px(x, y, c):
         return f'<rect x="{x * PX}" y="{y * PX}" width="{PX}" height="{PX}" fill="{FARBE[c]}"/>'
-    for y, row in enumerate(SPRITE):
+    for y, row in enumerate(SPRITE if fuesse else SPRITE[:-1]):  # ohne Füße: die zeichnet der Spaziergang selbst
         for x, c in enumerate(row):
             if c == "." or (c == "W" and schlaf) or (winken and (x, y) in ARM_DOWN):
                 continue

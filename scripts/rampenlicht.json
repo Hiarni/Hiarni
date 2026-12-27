@@ -1,0 +1,79 @@
+{
+ "id": "ephyro",
+ "de": {
+  "h": "Im Rampenlicht: Ephyro 1.0",
+  "sub": "Dein Jellyfin am Fernseher, neu gebaut. Nimm die Fernbedienung und schau dich um."
+ },
+ "en": {
+  "h": "In the spotlight: Ephyro 1.0",
+  "sub": "Your Jellyfin on the TV, rebuilt from scratch. Grab the remote and look around."
+ },
+ "szenen": [
+  {
+   "bild": "startseite",
+   "de": [
+    "Startseite",
+    "Weiterschauen und neue Titel sind sofort da, noch bevor der Server antwortet."
+   ],
+   "en": [
+    "Home screen",
+    "Continue watching and new titles are there right away, before the server even answers."
+   ]
+  },
+  {
+   "bild": "player",
+   "de": [
+    "Player",
+    "Die Pause zeigt Beschreibung, Formate und Kapitel. Ein OK spielt weiter."
+   ],
+   "en": [
+    "Player",
+    "Pausing shows the description, formats and chapters. One OK plays on."
+   ]
+  },
+  {
+   "bild": "livetv",
+   "de": [
+    "Live-TV",
+    "Der Programmführer bleibt auch mit über hundert Sendern flüssig."
+   ],
+   "en": [
+    "Live TV",
+    "The TV guide stays smooth even with more than a hundred channels."
+   ]
+  },
+  {
+   "bild": "schoner",
+   "de": [
+    "Bildschirmschoner",
+    "Mit eigener Uhr und Schutz vor Einbrennen."
+   ],
+   "en": [
+    "Screensaver",
+    "With its own clock and burn-in protection."
+   ]
+  },
+  {
+   "bild": "details",
+   "de": [
+    "Details",
+    "Weiterschauen, Kapitel und Ähnliches auf einer Seite."
+   ],
+   "en": [
+    "Details",
+    "Resume, chapters and similar titles on one page."
+   ]
+  },
+  {
+   "bild": "bibliothek",
+   "de": [
+    "Bibliothek",
+    "Alle Filme auf einen Blick. Die Buchstabenleiste springt direkt zum Titel."
+   ],
+   "en": [
+    "Library",
+    "All movies at a glance. The letter rail jumps straight to the title."
+   ]
+  }
+ ]
+}
