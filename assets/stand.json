@@ -1,5 +1,6 @@
 {
  "neueste": [
+  "Gimbo-Auth",
   "Gimbo-Defragger",
   "Gimbo-Covery",
   "Gimbo-Updater",
@@ -15,7 +16,6 @@
   "Gimbo-Home",
   "GUI-for-IPBan",
   "Gimbo-Stats",
-  "Gimbo-Auth",
   "Gimbo-Launcher",
   "Ephyro",
   "Gimbo-Converter",
@@ -105,14 +105,14 @@
   },
   "Gimbo-Auth": {
    "neu": {
-    "tag": "v0.1.9",
-    "date": "2026-12-27",
-    "zeit": "2026-12-27T10:12:18Z",
+    "tag": "v1.0.0",
+    "date": "2026-12-28",
+    "zeit": "2026-12-28T00:05:05Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v0.1.9",
-    "zeit": "2026-12-27T10:12:18Z"
+    "tag": "v1.0.0",
+    "zeit": "2026-12-28T00:05:05Z"
    },
    "commit": "2026-12-27T23:55:34Z"
   },
