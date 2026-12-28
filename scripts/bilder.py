@@ -1,8 +1,8 @@
 # Erzeugt die Bilder im GitHub-Profil (Hiarni/Hiarni) im Look von hiarni.com („Sand“). Jedes Bild trägt beide Fassungen
 # in sich: hell (Sand) und dunkel (warme Nacht) wechseln im SVG selbst per @media (prefers-color-scheme: dark), so bleibt
 # es eine Datei, die auch in einem Link funktioniert (#gh-…-mode-only blendet GitHub im Profil nicht mehr aus).
-# Oben die Szene der Website: Terminal mit Tipp-Effekt über den Dünen, darunter die App-Icons im Sand (Himmel nach der
-# Wiener Uhrzeit). Danach Rampenlicht (Ephyro), Karten, Liste der übrigen Projekte, whoami und Knöpfe. Nur Python-Standardbibliothek, damit
+# Oben drei Knöpfe, dann die Szene der Website: Terminal mit Tipp-Effekt über den Dünen, darunter die App-Icons im Sand (Himmel nach der
+# Wiener Uhrzeit). Danach Rampenlicht (Ephyro), Karten, Liste der übrigen Projekte. Nur Python-Standardbibliothek, damit
 # die GitHub Action im Profil-Repo das neu bauen kann: Versionen, „+ N weitere“ und neue Repos kommen von GitHub.
 # Quelle: profil_bilder.py im Arbeitsordner GitHub-Profil, im Profil-Repo als scripts/bilder.py (Schriften in scripts/fonts).
 # Aufruf: python bilder.py [ZIELORDNER]   (Standard: assets)
@@ -376,7 +376,7 @@ def script_wide(data, shots):
     news = [[("  " + de_date(v["date"]) + "   ", TMUT), (k.ljust(18), TFG), (v["tag"].ljust(10), TMUT)]
             + ([("vorab · pre-release", TMUT2)] if v["pre"] else []) for k, v in newest(data)]
     return [
-        ("gimbo --info", [  # „whoami“ steht als eigener Block darüber
+        ("gimbo --info", [
             [("  ohne Werbung · ohne Konto · ohne Datensammeln · quelloffen und kostenlos", TFG)],
         ]),
         ("cat neu.md", [[("  ## zuletzt veröffentlicht · latest releases", GT)]] + news),
@@ -1028,40 +1028,6 @@ def knoepfe_alle(t, data, ziel):
                "Ein Kaffee über PayPal", sym_herz(t, 50, m, 1.15), False)
 
 
-# ---------- Abschluss wie „whoami“ auf der Website: Gimbo-Mann mit Sprechblase, ein paar Sätze, woran gerade gearbeitet wird ----------
-def whoami(t, data, out, handy=False):
-    W, H = (600, 330) if handy else (TERM_W, 224)
-    x, z = (172, .625) if handy else (232, .75)
-    h1, ps, m = (32, 19, 15.5) if handy else (34, 16.5, 14)
-    platz = W - x - 4
-    jetzt = [label(r) if r.startswith("Gimbo-") else r for r, _ in sorted(data.get("commit", {}).items(), key=lambda kv: kv[1], reverse=True)
-             if r not in SKIP and sichtbar(data, r)][:2]
-    zeilen = umbruch("Eine App, eine Aufgabe, und die ordentlich: ruhig, schnell und ohne Haken. Alles entsteht in Österreich.", platz, ps)
-    en = umbruch("One app, one job, done properly: calm, fast, no strings attached. Made in Austria.", platz, ps - 2.5)
-    y = 34
-    out_ = [f'<text x="{x + 1}" y="{y}" font-family="{MONO}" font-size="{m}" fill="{t["faint"]}"><tspan fill="{t["green"]}">$</tspan> whoami</text>',
-            f'<text x="{x}" y="{y + h1 * 1.25:.0f}" font-size="{h1}" font-weight="700" letter-spacing="-1" fill="{t["text"]}">Servus, ich bin Hiarni.</text>']
-    y += h1 * 1.25 + 6
-    for zl in zeilen:
-        y += ps * 1.5
-        out_.append(f'<text x="{x + 1}" y="{y:.0f}" font-size="{ps}" fill="{t["muted"]}">{esc(zl)}</text>')
-    for zl in en:
-        y += ps * 1.35
-        out_.append(f'<text x="{x + 1}" y="{y:.0f}" font-size="{ps - 2.5}" font-style="italic" fill="{t["faint"]}">{esc(zl)}</text>')
-    if jetzt:
-        y += ps * 2
-        out_.append(f'<text x="{x + 1}" y="{y:.0f}" font-family="{MONO}" font-size="{m - 1}" fill="{t["faint"]}"><tspan fill="{t["green"]}">$</tspan> git status → {"in Arbeit" if handy else "gerade in Arbeit"}: '
-                    f'<tspan font-weight="700" fill="{t["text"]}">{esc(" · ".join(jetzt))}</tspan></text>')
-    px = gimbo_mann.PX * z
-    bx, by, bw = (28, 22, 96) if handy else (56, 8, 96)
-    fx = bx + bw / 2 - 9 * px
-    out_.append(f'<path d="M{bx + bw / 2 - 8} {by + 35}l8 10l8 -10Z" fill="{t["card"]}" stroke="{t["line"]}" stroke-opacity="{t["l2"]}"/>'
-                f'<rect x="{bx}" y="{by}" width="{bw}" height="36" rx="12" fill="{t["card"]}" stroke="{t["line"]}" stroke-opacity="{t["l2"]}"/>'
-                f'<text x="{bx + bw / 2}" y="{by + 23}" text-anchor="middle" font-family="{MONO}" font-size="13" fill="{t["violet"]}">Servus!</text>'
-                f'<g transform="translate({round(fx)} {by + 58}) scale({z})">{gimbo_mann.figur(0, 0, "winken")}</g>')
-    svg_datei(out, W, H, "Servus, ich bin Hiarni · Hi, I'm Hiarni", "".join(out_), schriften("r", "b", "m"))
-
-
 def build(target, cache=None):
     os.makedirs(target, exist_ok=True)
     data = load(cache)
@@ -1078,7 +1044,6 @@ def build(target, cache=None):
             for handy, zusatz in ((False, ""), (True, "-handy")):
                 szene(t, h, data, shots, os.path.join(ziel, f"szene{zusatz}.svg"), handy)
                 trenner(t, os.path.join(ziel, f"trenner{zusatz}.svg"), handy)
-                whoami(t, data, os.path.join(ziel, f"whoami{zusatz}.svg"), handy)
                 for key in ABSCHNITTE:
                     abschnitt(t, key, os.path.join(ziel, f"abschnitt-{key}{zusatz}.svg"), handy)
             rampenlicht(t, data, shots, os.path.join(ziel, "rampenlicht.svg"))  # verlinkt, darum ohne eigene Handy-Fassung

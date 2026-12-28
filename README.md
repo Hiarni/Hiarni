@@ -1,5 +1,3 @@
-<picture><source media="(max-width: 700px)" srcset="assets/whoami-handy.svg"><img src="assets/whoami.svg" width="100%" alt="Servus, ich bin Hiarni. Eine App, eine Aufgabe, und die ordentlich · Hi, I'm Hiarni. One app, one job, done properly"></picture>
-
 <p align="center"><a href="https://hiarni.com"><img src="assets/website.svg" width="32%" alt="Website hiarni.com"></a>
 <a href="https://github.com/Hiarni?tab=repositories"><img src="assets/entdecken.svg" width="32%" alt="Alle Projekte von Hiarni ansehen · All projects and repositories"></a>
 <a href="https://paypal.me/Hiarnix"><img src="assets/spenden.svg" width="32%" alt="Hiarni unterstützen · Support (PayPal)"></a></p>
