@@ -1,9 +1,10 @@
 {
  "neueste": [
+  "Gimbo-Home",
+  "Gimbo-Backup",
   "Gimbo-Calendar",
   "Gimbo-Gallery",
   "Gimbo-Wall",
-  "Gimbo-Backup",
   "Gimbo-Viewer",
   "Gimbo-Defragger",
   "Gimbo-Converter",
@@ -15,7 +16,6 @@
   "Gimbo-Locker",
   "Ephyro",
   "Gimbo-Launcher",
-  "Gimbo-Home",
   "Rainmeter-Sonder",
   "Gimbo-Air",
   "Gimbo-Auth",
@@ -118,16 +118,16 @@
   },
   "Gimbo-Backup": {
    "neu": {
-    "tag": "v3.2.0",
+    "tag": "v3.2.1",
     "date": "2026-12-28",
-    "zeit": "2026-12-28T03:32:04Z",
+    "zeit": "2026-12-28T12:04:12Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v3.2.0",
-    "zeit": "2026-12-28T03:32:04Z"
+    "tag": "v3.2.1",
+    "zeit": "2026-12-28T12:04:12Z"
    },
-   "commit": "2026-12-28T03:06:29Z"
+   "commit": "2026-12-28T11:36:36Z"
   },
   "Gimbo-Calendar": {
    "neu": {
@@ -153,7 +153,7 @@
     "tag": "v4.4.0",
     "zeit": "2026-12-28T02:30:21Z"
    },
-   "commit": "2026-12-28T02:08:03Z"
+   "commit": "2026-12-28T11:54:59Z"
   },
   "Gimbo-Covery": {
    "neu": {
@@ -196,16 +196,16 @@
   },
   "Gimbo-Home": {
    "neu": {
-    "tag": "v1.11.0",
+    "tag": "v1.11.1",
     "date": "2026-12-28",
-    "zeit": "2026-12-28T01:16:14Z",
+    "zeit": "2026-12-28T12:07:37Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.11.0",
-    "zeit": "2026-12-28T01:16:14Z"
+    "tag": "v1.11.1",
+    "zeit": "2026-12-28T12:07:37Z"
    },
-   "commit": "2026-12-28T01:31:51Z"
+   "commit": "2026-12-28T11:54:55Z"
   },
   "Gimbo-Launcher": {
    "neu": {
