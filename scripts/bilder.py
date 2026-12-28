@@ -519,7 +519,11 @@ HIMMEL = {
     "nacht": dict(oben="#ece5d9", h1="#b3a9d0", licht="#fbf6e6", d1="#c3b8cf", d2="#b8abc3", d3="#ada0b8", stern="0"),
     "dunkel": dict(oben="#17141f", h1="#45386a", licht="#f4ecd4", d1="#3d3357", d2="#322a49", d3="#28213b", stern=".7"),
 }
-SPALTEN = 8  # Icons je Reihe
+
+
+def spalten(n):
+    """Icons je Reihe: zwei Reihen, solange die Icons groß genug bleiben."""
+    return 8 if n <= 16 else 9
 
 
 def himmel(name):
@@ -627,7 +631,7 @@ def familie(data):
 ZW, ZH = 106, 100
 
 
-def zelle(t, h, a, shots, out, neu):
+def zelle(t, h, a, shots, out, neu, b=ZW):
     """Ein App-Icon mit Namen im Sand. Am Handy (Bild schmaler als 72 px) wachsen Icon und Schrift per CSS mit."""
     name = label(a["repo"]) if a else ""
     inhalt = f'<rect x="-2" y="-2" width="{ZW + 4}" height="{ZH + 4}" fill="{h["d3"]}"/>'
@@ -639,7 +643,7 @@ def zelle(t, h, a, shots, out, neu):
                    f'<image href="{b64file(os.path.join(shots, "a-" + a["repo"] + ".png"), "image/png")}" x="25" y="6" width="56" height="56"/>'
                    + (f'<circle cx="79" cy="10" r="6.5" fill="{t["green"]}" stroke="{t["card"]}" stroke-width="2"/>' if neu else "")
                    + f'<text x="{ZW / 2}" y="85" text-anchor="middle" font-weight="700" letter-spacing="-.2" fill="{t["text"]}">{esc(name)}</text>')
-    svg_datei(out, ZW, ZH, a["name"] if a else "Sand", inhalt, defs, True)
+    svg_datei(out, b, ZH, a["name"] if a else "Sand", inhalt, defs, True)
 
 
 def saum(h, out):
@@ -652,11 +656,18 @@ def saum(h, out):
 
 def saum_md(liste, prefix):
     """README-Zeilen der Icons: ohne Leerzeichen zwischen den Bildern und mit align=top, sonst entstehen Fugen im Sand."""
-    neu = "".join(f'<a href="{U}{a["repo"]}">{bild_md("duenen/" + a["repo"] + ".svg", a["alt"], ANTEIL, prefix=prefix, oben=True)}</a>' for a in liste)
-    return neu + bild_md("duenen/leer.svg", "", ANTEIL, prefix=prefix, oben=True) * (-len(liste) % SPALTEN)
-
-
-ANTEIL = f"{100 / SPALTEN:g}%"
+    sp = spalten(len(liste))
+    anteil = f"{100 / sp:.4f}".rstrip("0").rstrip(".") + "%"
+    leer = lambda name, breite: bild_md(f"duenen/{name}.svg", "", breite, prefix=prefix, oben=True)
+    teile = [f'<a href="{U}{a["repo"]}">{bild_md("duenen/" + a["repo"] + ".svg", a["alt"], anteil, prefix=prefix, oben=True)}</a>' for a in liste]
+    # letzte Reihe mittig: links und rechts je die halbe Lücke als Sand
+    frei = -len(liste) % sp
+    if frei:
+        voll, halb = divmod(frei, 2)
+        rand = leer("leer", anteil) * voll + (leer("halb", f"{50 / sp:.4f}%") if halb else "")
+        ab = len(liste) - (sp - frei)
+        return "".join(teile[:ab]) + rand + "".join(teile[ab:]) + rand
+    return "".join(teile)
 
 
 # ---------- Abschnittsköpfe wie auf der Website: Befehl in Mono, große Überschrift, Satz ----------
@@ -1050,6 +1061,7 @@ def build(target, cache=None):
             for a in data["apps"]:
                 zelle(t, h, a, shots, os.path.join(ziel, "duenen", a["repo"] + ".svg"), a["repo"] in neu)
             zelle(t, h, None, shots, os.path.join(ziel, "duenen", "leer.svg"), False)
+            zelle(t, h, None, shots, os.path.join(ziel, "duenen", "halb.svg"), False, ZW / 2)
             saum(h, os.path.join(ziel, "duenen", "saum.svg"))
             knoepfe_alle(t, data, ziel)
         einzeln(data, shots, roh)

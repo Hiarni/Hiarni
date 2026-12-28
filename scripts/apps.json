@@ -144,6 +144,15 @@
   "alt": "Gimbo Updater – Hält alle Gimbo-Apps auf dem PC aktuell, still aus dem Infobereich · Keeps every Gimbo app on your PC up to date, quietly from the tray"
  },
  {
+  "repo": "Gimbo-Shot",
+  "name": "Gimbo Shot",
+  "familie": true,
+  "col": "#c8794c",
+  "kurz": "Bildschirm aufnehmen, bearbeiten",
+  "lang": "Bildschirm aufnehmen, bearbeiten und weitergeben, auch einzelne Knöpfe und lange Seiten",
+  "alt": "Gimbo Shot – Bildschirm aufnehmen, bearbeiten und weitergeben, auch einzelne Knöpfe und lange Seiten · Capture, edit and share your screen, even single buttons and long pages"
+ },
+ {
   "repo": "WiFi-Disabler",
   "name": "WiFi Disabler",
   "familie": false,
@@ -203,7 +212,7 @@
   "familie": false,
   "col": "#f2a33a",
   "kurz": "Filament, Modelle und Drucker",
-  "lang": "Filament, Modelle und Bambu-Lab-Drucker an einem Ort, komplett lokal, ohne Konto",
-  "alt": "Materialmanager – Filament, Modelle und Bambu-Lab-Drucker an einem Ort, komplett lokal, ohne Konto · Filament, models and Bambu Lab printers in one place, fully local, no account"
+  "lang": "Filament, Modelle und 3D-Drucker an einem Ort, komplett lokal, ohne Konto",
+  "alt": "Materialmanager – Filament, Modelle und 3D-Drucker an einem Ort, komplett lokal, ohne Konto · Filament, models and 3D printers in one place, fully local, no account"
  }
 ]
