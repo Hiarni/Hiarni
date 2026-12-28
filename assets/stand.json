@@ -1,5 +1,6 @@
 {
  "neueste": [
+  "Gimbo-Backup",
   "Gimbo-Viewer",
   "Gimbo-Defragger",
   "Gimbo-Converter",
@@ -13,7 +14,6 @@
   "Gimbo-Launcher",
   "Gimbo-Gallery",
   "Gimbo-Home",
-  "Gimbo-Backup",
   "Rainmeter-Sonder",
   "Gimbo-Wall",
   "Gimbo-Air",
@@ -118,14 +118,14 @@
   },
   "Gimbo-Backup": {
    "neu": {
-    "tag": "v3.1.0",
+    "tag": "v3.2.0",
     "date": "2026-12-28",
-    "zeit": "2026-12-28T01:15:00Z",
+    "zeit": "2026-12-28T03:32:04Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v3.1.0",
-    "zeit": "2026-12-28T01:15:00Z"
+    "tag": "v3.2.0",
+    "zeit": "2026-12-28T03:32:04Z"
    },
    "commit": "2026-12-28T03:06:29Z"
   },
