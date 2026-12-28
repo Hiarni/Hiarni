@@ -1,5 +1,6 @@
 {
  "neueste": [
+  "Ephyro",
   "Gimbo-Converter",
   "Gimbo-Home",
   "Gimbo-Backup",
@@ -14,7 +15,6 @@
   "Gimbo-Updater",
   "Materialmanager",
   "Gimbo-Locker",
-  "Ephyro",
   "Gimbo-Launcher",
   "Rainmeter-Sonder",
   "Gimbo-Air",
@@ -27,16 +27,16 @@
  "repos": {
   "Ephyro": {
    "neu": {
-    "tag": "v1.1.0",
+    "tag": "v1.2.0",
     "date": "2026-12-28",
-    "zeit": "2026-12-28T01:44:19Z",
+    "zeit": "2026-12-28T21:45:15Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.1.0",
-    "zeit": "2026-12-28T01:44:19Z"
+    "tag": "v1.2.0",
+    "zeit": "2026-12-28T21:45:15Z"
    },
-   "commit": "2026-12-28T01:23:21Z"
+   "commit": "2026-12-28T12:36:53Z"
   },
   "FACommands": {
    "neu": {
@@ -232,6 +232,11 @@
     "zeit": "2026-12-28T02:11:56Z"
    },
    "commit": "2026-12-28T02:00:24Z"
+  },
+  "Gimbo-Shot": {
+   "neu": null,
+   "stabil": null,
+   "commit": "2026-12-28T21:49:33Z"
   },
   "Gimbo-Stats": {
    "neu": {
