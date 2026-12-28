@@ -1,5 +1,6 @@
 {
  "neueste": [
+  "Gimbo-Converter",
   "Gimbo-Home",
   "Gimbo-Backup",
   "Gimbo-Calendar",
@@ -7,7 +8,6 @@
   "Gimbo-Wall",
   "Gimbo-Viewer",
   "Gimbo-Defragger",
-  "Gimbo-Converter",
   "Gimbo-Covery",
   "Gimbo-Audioman",
   "GUI-for-IPBan",
@@ -144,14 +144,14 @@
   },
   "Gimbo-Converter": {
    "neu": {
-    "tag": "v4.4.0",
+    "tag": "v4.4.1",
     "date": "2026-12-28",
-    "zeit": "2026-12-28T02:30:21Z",
+    "zeit": "2026-12-28T12:20:12Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v4.4.0",
-    "zeit": "2026-12-28T02:30:21Z"
+    "tag": "v4.4.1",
+    "zeit": "2026-12-28T12:20:12Z"
    },
    "commit": "2026-12-28T11:54:59Z"
   },
