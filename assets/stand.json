@@ -1,5 +1,6 @@
 {
  "neueste": [
+  "Gimbo-Wall",
   "Gimbo-Backup",
   "Gimbo-Viewer",
   "Gimbo-Defragger",
@@ -15,7 +16,6 @@
   "Gimbo-Gallery",
   "Gimbo-Home",
   "Rainmeter-Sonder",
-  "Gimbo-Wall",
   "Gimbo-Air",
   "Gimbo-Auth",
   "Gimbo-Calendar",
@@ -192,7 +192,7 @@
     "tag": "v2.51.0",
     "zeit": "2026-12-28T01:25:25Z"
    },
-   "commit": "2026-12-28T00:40:17Z"
+   "commit": "2026-12-28T04:21:46Z"
   },
   "Gimbo-Home": {
    "neu": {
@@ -274,16 +274,16 @@
   },
   "Gimbo-Wall": {
    "neu": {
-    "tag": "v3.4.1",
+    "tag": "v3.5.0",
     "date": "2026-12-28",
-    "zeit": "2026-12-28T00:45:55Z",
+    "zeit": "2026-12-28T10:13:54Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v3.4.1",
-    "zeit": "2026-12-28T00:45:55Z"
+    "tag": "v3.5.0",
+    "zeit": "2026-12-28T10:13:54Z"
    },
-   "commit": "2026-12-28T00:37:33Z"
+   "commit": "2026-12-28T10:08:14Z"
   },
   "Materialmanager": {
    "neu": {
