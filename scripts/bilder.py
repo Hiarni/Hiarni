@@ -376,9 +376,8 @@ def script_wide(data, shots):
     news = [[("  " + de_date(v["date"]) + "   ", TMUT), (k.ljust(18), TFG), (v["tag"].ljust(10), TMUT)]
             + ([("vorab · pre-release", TMUT2)] if v["pre"] else []) for k, v in newest(data)]
     return [
-        ("whoami", [
-            [("↳ ", TMUT), ("Hiarni", THI, 700), (" · baut kleine Apps, die einfach funktionieren", TFG)],
-            [("  ohne Werbung · ohne Konto · ohne Datensammeln · quelloffen und kostenlos", TMUT)],
+        ("gimbo --info", [  # „whoami“ steht als eigener Block darüber
+            [("  ohne Werbung · ohne Konto · ohne Datensammeln · quelloffen und kostenlos", TFG)],
         ]),
         ("cat neu.md", [[("  ## zuletzt veröffentlicht · latest releases", GT)]] + news),
         ("cat stack.txt", stack_lines(data, 86)),
@@ -389,10 +388,8 @@ def script_wide(data, shots):
 def script_phone(data, shots):
     news = [[("  " + de_date(v["date"])[:6] + "  ", TMUT), (label(k).ljust(14), TFG), (v["tag"], TMUT)] for k, v in newest(data)]
     return [
-        ("whoami", [
-            [("↳ ", TMUT), ("Hiarni", THI, 700), (" · baut kleine Apps,", TFG)],
-            [("  die einfach funktionieren", TFG)],
-            [("  ohne Werbung · ohne Konto · kostenlos", TMUT)],
+        ("gimbo --info", [
+            [("  ohne Werbung · ohne Konto · kostenlos", TFG)],
         ]),
         ("cat neu.md", news),
         hallo(handy=True),
@@ -718,8 +715,8 @@ def fangarm(punkte, dicke):
 
 
 # ---------- Rampenlicht wie auf hiarni.com: die Ephyro-Qualle trägt die Bildschirme, die Fernbedienung schaltet weiter ----------
-# Ebenen und Bildschirme stammen von der Website (Gimbo-Web/docs/assets/rampe/ephyro, bauen_d.rampe() verkleinert sie nach
-# shots/rampe-*.webp), Texte aus rampenlicht.json (bauen_d.py schreibt sie nach apps-rampe.json neben dieses Skript).
+# Ebenen und Bildschirme stammen von der Website (Gimbo-Web/docs/assets/rampe/ephyro, bauen_d.shots() verkleinert sie nach
+# shots/rampe-*.webp), Texte aus rampenlicht.json (bauen_d.py legt sie neben dieses Skript).
 RAMPE_DATEI = os.path.join(HIER, "rampenlicht.json")
 
 
