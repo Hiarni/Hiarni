@@ -1,5 +1,6 @@
 {
  "neueste": [
+  "Materialmanager",
   "Ephyro",
   "Gimbo-Converter",
   "Gimbo-Home",
@@ -13,7 +14,6 @@
   "Gimbo-Audioman",
   "GUI-for-IPBan",
   "Gimbo-Updater",
-  "Materialmanager",
   "Gimbo-Locker",
   "Gimbo-Launcher",
   "Rainmeter-Sonder",
@@ -292,16 +292,16 @@
   },
   "Materialmanager": {
    "neu": {
-    "tag": "v1.3.0",
+    "tag": "v1.3.1",
     "date": "2026-12-28",
-    "zeit": "2026-12-28T02:19:52Z",
+    "zeit": "2026-12-28T22:56:14Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.3.0",
-    "zeit": "2026-12-28T02:19:52Z"
+    "tag": "v1.3.1",
+    "zeit": "2026-12-28T22:56:14Z"
    },
-   "commit": "2026-12-28T02:14:40Z"
+   "commit": "2026-12-28T22:50:11Z"
   },
   "Rainmeter-Sonder": {
    "neu": {
