@@ -1,5 +1,6 @@
 {
  "neueste": [
+  "Gimbo-Updater",
   "Ephyro",
   "Gimbo-Calendar",
   "Gimbo-Weather",
@@ -16,7 +17,6 @@
   "Gimbo-Covery",
   "Gimbo-Audioman",
   "GUI-for-IPBan",
-  "Gimbo-Updater",
   "Gimbo-Locker",
   "Gimbo-Launcher",
   "Rainmeter-Sonder",
@@ -263,16 +263,16 @@
   },
   "Gimbo-Updater": {
    "neu": {
-    "tag": "v1.4.0",
-    "date": "2026-12-28",
-    "zeit": "2026-12-28T02:22:45Z",
+    "tag": "v1.5.2",
+    "date": "2026-12-29",
+    "zeit": "2026-12-29T12:39:47Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.4.0",
-    "zeit": "2026-12-28T02:22:45Z"
+    "tag": "v1.5.2",
+    "zeit": "2026-12-29T12:39:47Z"
    },
-   "commit": "2026-12-29T12:25:28Z"
+   "commit": "2026-12-29T12:30:03Z"
   },
   "Gimbo-Viewer": {
    "neu": {
