@@ -27,5 +27,6 @@
 <a href="https://github.com/Hiarni/GMod-Server-Sounds"><img src="assets/karten/k-GMod-Server-Sounds.svg" width="49%" alt="ServerSounds für GMod – Spielt Sounddateien vom GMod-Server für alle Spieler gleichzeitig · Plays sound files from a GMod server for all players at once"></a>
 <a href="https://github.com/Hiarni/GUI-for-IPBan"><img src="assets/karten/k-GUI-for-IPBan.svg" width="49%" alt="GUI für IPBan – Oberfläche für IPBan unter Windows, ohne XML von Hand · A Windows front end for IPBan, no hand-edited XML"></a>
 <a href="https://github.com/Hiarni/Materialmanager"><img src="assets/karten/k-Materialmanager.svg" width="49%" alt="Materialmanager – Filament, Modelle und 3D-Drucker an einem Ort, komplett lokal, ohne Konto · Filament, models and 3D printers in one place, fully local, no account"></a>
+<a href="https://github.com/Hiarni/Gimbo-Weather"><img src="assets/karten/k-Gimbo-Weather.svg" width="49%" alt="Gimbo Weather – Wetter-App für Android mit Radar, Satellit, Blitzen, Wirbelstürmen und neun Widgets, ohne Werbung und Konto. · Android weather app with radar, satellite, lightning, cyclones and nine widgets, no ads, no account."></a>
 <!-- /kacheln -->
 </p>

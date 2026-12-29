@@ -1,12 +1,15 @@
 {
  "neueste": [
+  "Gimbo-Weather",
+  "Gimbo-Gallery",
+  "Gimbo-Stats",
+  "Gimbo-Shot",
   "Gimbo-Converter",
   "Materialmanager",
   "Gimbo-Calendar",
   "Gimbo-Home",
   "Ephyro",
   "Gimbo-Backup",
-  "Gimbo-Gallery",
   "Gimbo-Wall",
   "Gimbo-Viewer",
   "Gimbo-Defragger",
@@ -20,7 +23,6 @@
   "Gimbo-Air",
   "Gimbo-Auth",
   "WiFi-Disabler",
-  "Gimbo-Stats",
   "GMod-Server-Sounds",
   "FACommands"
  ],
@@ -183,16 +185,16 @@
   },
   "Gimbo-Gallery": {
    "neu": {
-    "tag": "v2.52.0",
-    "date": "2026-12-28",
-    "zeit": "2026-12-28T10:49:21Z",
+    "tag": "v2.52.1",
+    "date": "2026-12-29",
+    "zeit": "2026-12-29T02:13:41Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v2.52.0",
-    "zeit": "2026-12-28T10:49:21Z"
+    "tag": "v2.52.1",
+    "zeit": "2026-12-29T02:13:41Z"
    },
-   "commit": "2026-12-28T04:21:46Z"
+   "commit": "2026-12-29T01:32:14Z"
   },
   "Gimbo-Home": {
    "neu": {
@@ -234,22 +236,30 @@
    "commit": "2026-12-28T02:00:24Z"
   },
   "Gimbo-Shot": {
-   "neu": null,
-   "stabil": null,
+   "neu": {
+    "tag": "v1.1.0",
+    "date": "2026-12-29",
+    "zeit": "2026-12-29T01:36:51Z",
+    "pre": false
+   },
+   "stabil": {
+    "tag": "v1.1.0",
+    "zeit": "2026-12-29T01:36:51Z"
+   },
    "commit": "2026-12-29T01:18:39Z"
   },
   "Gimbo-Stats": {
    "neu": {
-    "tag": "v3.8.0",
-    "date": "2026-12-27",
-    "zeit": "2026-12-27T11:59:16Z",
+    "tag": "v4.0.0",
+    "date": "2026-12-29",
+    "zeit": "2026-12-29T01:45:25Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v3.8.0",
-    "zeit": "2026-12-27T11:59:16Z"
+    "tag": "v4.0.0",
+    "zeit": "2026-12-29T01:45:25Z"
    },
-   "commit": "2026-12-27T23:47:26Z"
+   "commit": "2026-12-29T01:28:40Z"
   },
   "Gimbo-Updater": {
    "neu": {
@@ -289,6 +299,19 @@
     "zeit": "2026-12-28T10:13:54Z"
    },
    "commit": "2026-12-28T10:08:14Z"
+  },
+  "Gimbo-Weather": {
+   "neu": {
+    "tag": "v0.1.0",
+    "date": "2026-12-29",
+    "zeit": "2026-12-29T02:13:57Z",
+    "pre": false
+   },
+   "stabil": {
+    "tag": "v0.1.0",
+    "zeit": "2026-12-29T02:13:57Z"
+   },
+   "commit": "2026-12-29T01:58:44Z"
   },
   "Materialmanager": {
    "neu": {
