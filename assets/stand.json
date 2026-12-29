@@ -1,9 +1,9 @@
 {
  "neueste": [
+  "Gimbo-Weather",
+  "Gimbo-Calendar",
   "Gimbo-Updater",
   "Ephyro",
-  "Gimbo-Calendar",
-  "Gimbo-Weather",
   "Gimbo-Shot",
   "Gimbo-Gallery",
   "Gimbo-Stats",
@@ -133,14 +133,14 @@
   },
   "Gimbo-Calendar": {
    "neu": {
-    "tag": "v2.53.1",
+    "tag": "v2.53.2",
     "date": "2026-12-29",
-    "zeit": "2026-12-29T04:52:22Z",
+    "zeit": "2026-12-29T13:20:38Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v2.53.1",
-    "zeit": "2026-12-29T04:52:22Z"
+    "tag": "v2.53.2",
+    "zeit": "2026-12-29T13:20:38Z"
    },
    "commit": "2026-12-29T13:02:48Z"
   },
@@ -302,16 +302,16 @@
   },
   "Gimbo-Weather": {
    "neu": {
-    "tag": "v0.1.1",
+    "tag": "v1.0.0",
     "date": "2026-12-29",
-    "zeit": "2026-12-29T03:31:29Z",
+    "zeit": "2026-12-29T13:37:11Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v0.1.1",
-    "zeit": "2026-12-29T03:31:29Z"
+    "tag": "v1.0.0",
+    "zeit": "2026-12-29T13:37:11Z"
    },
-   "commit": "2026-12-29T03:19:53Z"
+   "commit": "2026-12-29T13:26:15Z"
   },
   "Materialmanager": {
    "neu": {
