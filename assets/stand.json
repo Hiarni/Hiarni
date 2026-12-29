@@ -1,10 +1,10 @@
 {
  "neueste": [
+  "Gimbo-Converter",
+  "Materialmanager",
   "Gimbo-Calendar",
   "Gimbo-Home",
-  "Materialmanager",
   "Ephyro",
-  "Gimbo-Converter",
   "Gimbo-Backup",
   "Gimbo-Gallery",
   "Gimbo-Wall",
@@ -144,14 +144,14 @@
   },
   "Gimbo-Converter": {
    "neu": {
-    "tag": "v4.4.1",
-    "date": "2026-12-28",
-    "zeit": "2026-12-28T12:20:12Z",
+    "tag": "v4.5.0",
+    "date": "2026-12-29",
+    "zeit": "2026-12-29T01:24:25Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v4.4.1",
-    "zeit": "2026-12-28T12:20:12Z"
+    "tag": "v4.5.0",
+    "zeit": "2026-12-29T01:24:25Z"
    },
    "commit": "2026-12-29T00:53:54Z"
   },
@@ -236,7 +236,7 @@
   "Gimbo-Shot": {
    "neu": null,
    "stabil": null,
-   "commit": "2026-12-28T21:49:33Z"
+   "commit": "2026-12-29T01:18:39Z"
   },
   "Gimbo-Stats": {
    "neu": {
@@ -292,16 +292,16 @@
   },
   "Materialmanager": {
    "neu": {
-    "tag": "v1.3.1",
-    "date": "2026-12-28",
-    "zeit": "2026-12-28T22:56:14Z",
+    "tag": "v1.4.0",
+    "date": "2026-12-29",
+    "zeit": "2026-12-29T01:16:40Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.3.1",
-    "zeit": "2026-12-28T22:56:14Z"
+    "tag": "v1.4.0",
+    "zeit": "2026-12-29T01:16:40Z"
    },
-   "commit": "2026-12-28T22:50:11Z"
+   "commit": "2026-12-29T01:08:21Z"
   },
   "Rainmeter-Sonder": {
    "neu": {
