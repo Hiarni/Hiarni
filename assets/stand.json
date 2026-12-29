@@ -1,5 +1,6 @@
 {
  "neueste": [
+  "Ephyro",
   "Gimbo-Weather",
   "Gimbo-Gallery",
   "Gimbo-Stats",
@@ -8,7 +9,6 @@
   "Materialmanager",
   "Gimbo-Calendar",
   "Gimbo-Home",
-  "Ephyro",
   "Gimbo-Backup",
   "Gimbo-Wall",
   "Gimbo-Viewer",
@@ -29,16 +29,16 @@
  "repos": {
   "Ephyro": {
    "neu": {
-    "tag": "v1.2.0",
-    "date": "2026-12-28",
-    "zeit": "2026-12-28T21:45:15Z",
+    "tag": "v1.3.0",
+    "date": "2026-12-29",
+    "zeit": "2026-12-29T02:53:23Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.2.0",
-    "zeit": "2026-12-28T21:45:15Z"
+    "tag": "v1.3.0",
+    "zeit": "2026-12-29T02:53:23Z"
    },
-   "commit": "2026-12-28T12:36:53Z"
+   "commit": "2026-12-29T02:43:27Z"
   },
   "FACommands": {
    "neu": {
@@ -194,7 +194,7 @@
     "tag": "v2.52.1",
     "zeit": "2026-12-29T02:13:41Z"
    },
-   "commit": "2026-12-29T01:32:14Z"
+   "commit": "2026-12-29T02:42:05Z"
   },
   "Gimbo-Home": {
    "neu": {
@@ -246,7 +246,7 @@
     "tag": "v1.1.0",
     "zeit": "2026-12-29T01:36:51Z"
    },
-   "commit": "2026-12-29T01:18:39Z"
+   "commit": "2026-12-29T03:05:19Z"
   },
   "Gimbo-Stats": {
    "neu": {
