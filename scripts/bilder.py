@@ -6,7 +6,7 @@
 # die GitHub Action im Profil-Repo das neu bauen kann: Versionen, „+ N weitere“ und neue Repos kommen von GitHub.
 # Quelle: profil_bilder.py im Arbeitsordner GitHub-Profil, im Profil-Repo als scripts/bilder.py (Schriften in scripts/fonts).
 # Aufruf: python bilder.py [ZIELORDNER]   (Standard: assets)
-import concurrent.futures, math, base64, json, os, random, re, shutil, sys, tempfile, urllib.request
+import concurrent.futures, datetime, http.client, math, base64, json, os, random, re, shutil, sys, tempfile, time, urllib.error, urllib.request
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
@@ -193,12 +193,31 @@ def get(path):
     if os.environ.get("GITHUB_TOKEN"):
         headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
     req = urllib.request.Request(API + path, headers=headers)
-    return json.loads(urllib.request.urlopen(req, timeout=30).read().decode("utf-8"))
+    for versuch in (1, 2, 3):  # GitHub antwortet selten einmal mit 5xx oder gar nicht; 403 und 404 sind endgültig
+        try:
+            return json.loads(urllib.request.urlopen(req, timeout=30).read().decode("utf-8"))
+        except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError, ValueError) as e:
+            if versuch == 3 or getattr(e, "code", 500) < 500:
+                raise
+            time.sleep(2 * versuch)
+
+
+def alle_repos():
+    """Alle eigenen Repos, auch über 100. Eine leere Liste ist ein Fehler und kein „es gibt keine“."""
+    liste, seite = [], 1
+    while True:
+        teil = get(f"users/Hiarni/repos?per_page=100&type=owner&page={seite}")
+        liste += teil
+        if len(teil) < 100:
+            break
+        seite += 1
+    if not liste:
+        raise RuntimeError("GitHub liefert eine leere Repo-Liste")
+    return liste
 
 
 def wien_tag(iso):
     """Tag in Wiener Zeit wie auf hiarni.com, nicht in UTC: ein Release um 0:45 Uhr in Wien zählt schon zum neuen Tag."""
-    import datetime
     return gimbo_mann.wien(datetime.datetime.strptime(iso[:19], "%Y-%m-%dT%H:%M:%S")).strftime("%Y-%m-%d")
 
 
@@ -207,17 +226,19 @@ def load(cache=None):
     if cache and os.environ.get("PROFIL_CACHE"):  # beim Gestalten: Daten vom letzten Lauf, ohne GitHub zu fragen
         return json.load(open(cache, encoding="utf-8"))
     try:
-        repos = [r for r in get("users/Hiarni/repos?per_page=100&type=owner")
+        repos = [r for r in alle_repos()
                  if r["name"] not in SKIP and not r.get("archived") and not r.get("private")]
         rel, stabil, commit = {}, {}, {}
 
         def holen(r):
             """Releases und letzter eigener Commit auf dem Hauptzweig (Bots wie Dependabot zählen nicht)."""
-            frei = get(f"repos/Hiarni/{r['name']}/releases?per_page=5")
+            frei = get(f"repos/Hiarni/{r['name']}/releases?per_page=30")
             try:
                 c = get(f"repos/Hiarni/{r['name']}/commits?per_page=1&author=Hiarni")
-            except Exception:
-                c = []  # leeres Repo (409) oder kurz nicht erreichbar: ohne Commit-Zeit
+            except urllib.error.HTTPError as e:
+                if e.code != 409:  # 409 = leeres Repo; alles andere wäre „unbekannt“ und darf nicht als null auf die Website
+                    raise
+                c = []
             return frei, c
         with concurrent.futures.ThreadPoolExecutor(8) as pool:
             antworten = list(pool.map(holen, repos))
@@ -247,6 +268,7 @@ def load(cache=None):
             raise
         print("GitHub nicht erreichbar, nehme Zwischenspeicher:", e)
         data = json.load(open(cache, encoding="utf-8"))
+        data["veraltet"] = True  # nur für die Vorschau; bauen_d.py kopiert so nichts ins Repo
     return data
 
 
