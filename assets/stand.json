@@ -1,9 +1,9 @@
 {
  "neueste": [
+  "Gimbo-Home",
   "Materialmanager",
   "Ephyro",
   "Gimbo-Converter",
-  "Gimbo-Home",
   "Gimbo-Backup",
   "Gimbo-Calendar",
   "Gimbo-Gallery",
@@ -196,16 +196,16 @@
   },
   "Gimbo-Home": {
    "neu": {
-    "tag": "v1.11.1",
-    "date": "2026-12-28",
-    "zeit": "2026-12-28T12:07:37Z",
+    "tag": "v1.11.2",
+    "date": "2026-12-29",
+    "zeit": "2026-12-29T00:01:42Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.11.1",
-    "zeit": "2026-12-28T12:07:37Z"
+    "tag": "v1.11.2",
+    "zeit": "2026-12-29T00:01:42Z"
    },
-   "commit": "2026-12-28T11:54:55Z"
+   "commit": "2026-12-28T23:41:14Z"
   },
   "Gimbo-Launcher": {
    "neu": {
