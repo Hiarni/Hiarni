@@ -1063,6 +1063,7 @@ def knoepfe_alle(t, data, ziel):
 
 def build(target, cache=None):
     os.makedirs(target, exist_ok=True)
+    gimbo_mann.JETZT = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
     data = load(cache)
     shots = os.path.join(target, "shots")  # Screenshots und Icons
     roh = tempfile.mkdtemp()  # je Fassung ein Ordner, danach zu einem SVG je Bild verschmolzen

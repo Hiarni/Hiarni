@@ -69,9 +69,12 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+JETZT = None  # von profil_bilder.build() gesetzt: ein Lauf, ein Zeitpunkt (hell und dunkel müssen denselben Text haben)
+
+
 def wien(now_utc=None):
     """Uhrzeit in Wien ohne Zeitzonen-Datenbank (MEZ/MESZ: letzte Sonntage im März und Oktober um 1 Uhr UTC)."""
-    now = now_utc or datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+    now = now_utc or JETZT or datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
 
     def letzter_sonntag(jahr, monat):
         d = datetime.datetime(jahr, monat + 1, 1) - datetime.timedelta(days=1)
