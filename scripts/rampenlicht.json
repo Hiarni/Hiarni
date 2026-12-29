@@ -1,11 +1,11 @@
 {
  "id": "ephyro",
  "de": {
-  "h": "Im Rampenlicht: Ephyro 1.0",
+  "h": "Im Rampenlicht: Ephyro",
   "sub": "Dein Jellyfin am Fernseher, neu gebaut. Nimm die Fernbedienung und schau dich um."
  },
  "en": {
-  "h": "In the spotlight: Ephyro 1.0",
+  "h": "In the spotlight: Ephyro",
   "sub": "Your Jellyfin on the TV, rebuilt from scratch. Grab the remote and look around."
  },
  "szenen": [

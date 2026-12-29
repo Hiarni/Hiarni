@@ -126,6 +126,15 @@
   "alt": "Gimbo Home – Schlanker Startbildschirm für Android, schnell und sparsam · A lean home screen for Android, fast and frugal"
  },
  {
+  "repo": "Gimbo-Weather",
+  "name": "Gimbo Weather",
+  "familie": true,
+  "col": "#f4a98a",
+  "kurz": "Wetter, Radar und Stürme",
+  "lang": "Wetter für Android mit Radar, Satellit, Stürmen und neun Widgets, ohne Werbung und Konto",
+  "alt": "Gimbo Weather – Wetter für Android mit Radar, Satellit, Stürmen und neun Widgets, ohne Werbung und Konto · Weather for Android with radar, satellite, storms and nine widgets, no ads, no account"
+ },
+ {
   "repo": "Gimbo-Viewer",
   "name": "Gimbo Viewer",
   "familie": true,
@@ -140,8 +149,8 @@
   "familie": true,
   "col": "#c8794c",
   "kurz": "Bildschirm aufnehmen, bearbeiten",
-  "lang": "Bildschirm aufnehmen, bearbeiten und weitergeben, auch einzelne Knöpfe und lange Seiten",
-  "alt": "Gimbo Shot – Bildschirm aufnehmen, bearbeiten und weitergeben, auch einzelne Knöpfe und lange Seiten · Capture, edit and share your screen, even single buttons and long pages"
+  "lang": "Bildschirm als Bild oder Video aufnehmen, bearbeiten und weitergeben, auch einzelne Knöpfe und lange Seiten",
+  "alt": "Gimbo Shot – Bildschirm als Bild oder Video aufnehmen, bearbeiten und weitergeben, auch einzelne Knöpfe und lange Seiten · Capture your screen as image or video, edit and share it, even single buttons and long pages"
  },
  {
   "repo": "Gimbo-Updater",
@@ -151,15 +160,6 @@
   "kurz": "Alle Gimbo-Apps auf einen Blick",
   "lang": "Hält alle Gimbo-Apps auf dem PC aktuell, still aus dem Infobereich",
   "alt": "Gimbo Updater – Hält alle Gimbo-Apps auf dem PC aktuell, still aus dem Infobereich · Keeps every Gimbo app on your PC up to date, quietly from the tray"
- },
- {
-  "repo": "Gimbo-Weather",
-  "name": "Gimbo Weather",
-  "familie": true,
-  "col": "#f4a98a",
-  "kurz": "Wetter, Radar und Stürme",
-  "lang": "Wetter für Android mit Radar, Satellit, Stürmen und neun Widgets, ohne Werbung und Konto",
-  "alt": "Gimbo Weather – Wetter für Android mit Radar, Satellit, Stürmen und neun Widgets, ohne Werbung und Konto · Weather for Android with radar, satellite, storms and nine widgets, no ads, no account"
  },
  {
   "repo": "WiFi-Disabler",

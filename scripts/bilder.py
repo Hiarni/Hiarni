@@ -672,7 +672,7 @@ def saum_md(liste, prefix):
 
 # ---------- Abschnittsköpfe wie auf der Website: Befehl in Mono, große Überschrift, Satz ----------
 ABSCHNITTE = {
-    "rampe": ("gimbo rampenlicht", "Im Rampenlicht: Ephyro 1.0", "Dein Jellyfin am Fernseher, neu gebaut.", "In the spotlight: your Jellyfin on the TV, rebuilt from scratch."),
+    "rampe": ("gimbo rampenlicht", "Im Rampenlicht: Ephyro", "Dein Jellyfin am Fernseher, neu gebaut.", "In the spotlight: your Jellyfin on the TV, rebuilt from scratch."),
     "rest": ("ls ~/projekte --rest", "Außerdem von mir", "Keine Gimbo-Apps, aber genauso offen und kostenlos.", "Not Gimbo apps, but just as open and free."),
 }
 
