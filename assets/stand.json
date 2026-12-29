@@ -1,8 +1,8 @@
 {
  "neueste": [
+  "Gimbo-Weather",
   "Gimbo-Shot",
   "Ephyro",
-  "Gimbo-Weather",
   "Gimbo-Gallery",
   "Gimbo-Stats",
   "Gimbo-Converter",
@@ -302,14 +302,14 @@
   },
   "Gimbo-Weather": {
    "neu": {
-    "tag": "v0.1.0",
+    "tag": "v0.1.1",
     "date": "2026-12-29",
-    "zeit": "2026-12-29T02:13:57Z",
+    "zeit": "2026-12-29T03:31:29Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v0.1.0",
-    "zeit": "2026-12-29T02:13:57Z"
+    "tag": "v0.1.1",
+    "zeit": "2026-12-29T03:31:29Z"
    },
    "commit": "2026-12-29T03:19:53Z"
   },
