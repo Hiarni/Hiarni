@@ -1,7 +1,7 @@
 # Erzeugt die Bilder im GitHub-Profil (Hiarni/Hiarni) im Look von hiarni.com („Sand“). Jedes Bild trägt beide Fassungen
 # in sich: hell (Sand) und dunkel (warme Nacht) wechseln im SVG selbst per @media (prefers-color-scheme: dark), so bleibt
 # es eine Datei, die auch in einem Link funktioniert (#gh-…-mode-only blendet GitHub im Profil nicht mehr aus).
-# Oben drei Knöpfe, dann die Szene der Website: Terminal mit Tipp-Effekt über den Dünen, darunter die App-Icons im Sand (Himmel nach der
+# Oben vier Knöpfe, dann die Szene der Website: Terminal mit Tipp-Effekt über den Dünen, darunter die App-Icons im Sand (Himmel nach der
 # Wiener Uhrzeit). Danach Rampenlicht (Ephyro), Karten, Liste der übrigen Projekte. Nur Python-Standardbibliothek, damit
 # die GitHub Action im Profil-Repo das neu bauen kann: Versionen, „+ N weitere“ und neue Repos kommen von GitHub.
 # Quelle: profil_bilder.py im Arbeitsordner GitHub-Profil, im Profil-Repo als scripts/bilder.py (Schriften in scripts/fonts).
@@ -1009,8 +1009,9 @@ def readme_kacheln(readme, liste, prefix="assets/"):
     return neu != alt
 
 
-# ---------- Drei gleich große Karten am Ende: hiarni.com dunkel, Alle Projekte und Unterstützen hell (User-Wahl 2026-12-21) ----------
+# ---------- Vier gleich große Karten ganz oben, zwei mal zwei: hiarni.com dunkel, der Rest hell (User-Wahl 2026-12-29) ----------
 KNW, KNH = 328, 92
+MAIL = "gimbo@hiarni.com"  # dieselbe Adresse wie auf hiarni.com
 
 
 def sym_globus(cx, cy, col, s=1):
@@ -1037,6 +1038,13 @@ def sym_herz(t, cx, cy, s=1):
             f'<animateTransform attributeName="transform" type="scale" values="1;1.14;1;1" keyTimes="0;.12;.24;1" dur="2.4s" repeatCount="indefinite"/></path></g>')
 
 
+def sym_brief(t, cx, cy, s=1):
+    zu, auf = "M-10 -6 L0 2 L10 -6", "M-10 -6 L0 -1.5 L10 -6"
+    return (f'<g transform="translate({cx} {cy}) scale({s})" fill="none" stroke="{t["text"]}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">'
+            f'<rect x="-11" y="-8" width="22" height="16" rx="3"/><path d="{zu}">'
+            f'<animate attributeName="d" values="{zu};{zu};{auf};{zu}" keyTimes="0;.7;.8;1" dur="4s" repeatCount="indefinite"/></path></g>')
+
+
 def knopfkarte(t, out, label, titel, unter, symbol, voll):
     W, H = KNW, KNH
     grund = (f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="{t["ink"]}"/>' if voll else
@@ -1047,7 +1055,7 @@ def knopfkarte(t, out, label, titel, unter, symbol, voll):
               + f'<text x="92" y="{H / 2 - 4}" font-size="19" font-weight="700" fill="{tc}">{esc(titel)}</text>'
               f'<text x="92" y="{H / 2 + 18}" font-size="13.5" fill="{uc}">{esc(unter)}</text>'
               f'<text x="{W - 24}" y="{H / 2 + 7}" text-anchor="end" font-size="20" fill="{uc}">→</text>')
-    svg_datei(out, W, H, label, inhalt, schriften("r", "b"))
+    svg_datei(out, W, H + 6, label, inhalt, schriften("r", "b"))  # 6 Luft unten: Abstand zwischen den zwei Reihen
 
 
 def knoepfe_alle(t, data, ziel):
@@ -1059,6 +1067,7 @@ def knoepfe_alle(t, data, ziel):
                f"{n} Repos auf GitHub", sym_augen(t, 50, m, 1.15), False)
     knopfkarte(t, os.path.join(ziel, "spenden.svg"), "Unterstützen · Support (PayPal)", "Unterstützen",
                "Ein Kaffee über PayPal", sym_herz(t, 50, m, 1.15), False)
+    knopfkarte(t, os.path.join(ziel, "mail.svg"), f"E-Mail an {MAIL}", "E-Mail", MAIL, sym_brief(t, 50, m, 1.15), False)
 
 
 def build(target, cache=None):
