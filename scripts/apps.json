@@ -135,6 +135,15 @@
   "alt": "Gimbo Viewer – Bilder, Videos und Musik in einem schlanken, sehr schnellen Fenster · Pictures, videos and music in one lean, very fast window"
  },
  {
+  "repo": "Gimbo-Shot",
+  "name": "Gimbo Shot",
+  "familie": true,
+  "col": "#c8794c",
+  "kurz": "Bildschirm aufnehmen, bearbeiten",
+  "lang": "Bildschirm aufnehmen, bearbeiten und weitergeben, auch einzelne Knöpfe und lange Seiten",
+  "alt": "Gimbo Shot – Bildschirm aufnehmen, bearbeiten und weitergeben, auch einzelne Knöpfe und lange Seiten · Capture, edit and share your screen, even single buttons and long pages"
+ },
+ {
   "repo": "Gimbo-Updater",
   "name": "Gimbo Updater",
   "familie": true,
@@ -144,13 +153,13 @@
   "alt": "Gimbo Updater – Hält alle Gimbo-Apps auf dem PC aktuell, still aus dem Infobereich · Keeps every Gimbo app on your PC up to date, quietly from the tray"
  },
  {
-  "repo": "Gimbo-Shot",
-  "name": "Gimbo Shot",
+  "repo": "Gimbo-Weather",
+  "name": "Gimbo Weather",
   "familie": true,
-  "col": "#c8794c",
-  "kurz": "Bildschirm aufnehmen, bearbeiten",
-  "lang": "Bildschirm aufnehmen, bearbeiten und weitergeben, auch einzelne Knöpfe und lange Seiten",
-  "alt": "Gimbo Shot – Bildschirm aufnehmen, bearbeiten und weitergeben, auch einzelne Knöpfe und lange Seiten · Capture, edit and share your screen, even single buttons and long pages"
+  "col": "#f4a98a",
+  "kurz": "Wetter, Radar und Stürme",
+  "lang": "Wetter für Android mit Radar, Satellit, Stürmen und neun Widgets, ohne Werbung und Konto",
+  "alt": "Gimbo Weather – Wetter für Android mit Radar, Satellit, Stürmen und neun Widgets, ohne Werbung und Konto · Weather for Android with radar, satellite, storms and nine widgets, no ads, no account"
  },
  {
   "repo": "WiFi-Disabler",
