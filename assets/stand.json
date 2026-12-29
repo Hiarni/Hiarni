@@ -1,9 +1,9 @@
 {
  "neueste": [
+  "Ephyro",
   "Gimbo-Calendar",
   "Gimbo-Weather",
   "Gimbo-Shot",
-  "Ephyro",
   "Gimbo-Gallery",
   "Gimbo-Stats",
   "Gimbo-Converter",
@@ -29,16 +29,16 @@
  "repos": {
   "Ephyro": {
    "neu": {
-    "tag": "v1.3.0",
+    "tag": "v1.3.1",
     "date": "2026-12-29",
-    "zeit": "2026-12-29T02:53:23Z",
+    "zeit": "2026-12-29T11:38:32Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.3.0",
-    "zeit": "2026-12-29T02:53:23Z"
+    "tag": "v1.3.1",
+    "zeit": "2026-12-29T11:38:32Z"
    },
-   "commit": "2026-12-29T02:43:27Z"
+   "commit": "2026-12-29T11:33:42Z"
   },
   "FACommands": {
    "neu": {
