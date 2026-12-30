@@ -1,5 +1,6 @@
 {
  "neueste": [
+  "Gimbo-Audioman",
   "Gimbo-Converter",
   "Gimbo-Calendar",
   "Gimbo-Stats",
@@ -16,7 +17,6 @@
   "Gimbo-Viewer",
   "Gimbo-Defragger",
   "Gimbo-Covery",
-  "Gimbo-Audioman",
   "GUI-for-IPBan",
   "Gimbo-Locker",
   "Gimbo-Launcher",
@@ -94,14 +94,14 @@
   },
   "Gimbo-Audioman": {
    "neu": {
-    "tag": "v1.5.0",
-    "date": "2026-12-28",
-    "zeit": "2026-12-28T02:27:31Z",
+    "tag": "v1.5.1",
+    "date": "2026-12-30",
+    "zeit": "2026-12-30T22:33:15Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.5.0",
-    "zeit": "2026-12-28T02:27:31Z"
+    "tag": "v1.5.1",
+    "zeit": "2026-12-30T22:33:15Z"
    },
    "commit": "2026-12-30T22:14:19Z"
   },
