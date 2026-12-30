@@ -1,7 +1,7 @@
 {
  "neueste": [
-  "Ephyro",
   "Gimbo-Calendar",
+  "Ephyro",
   "Gimbo-Shot",
   "Gimbo-Home",
   "Gimbo-Gallery",
@@ -133,16 +133,16 @@
   },
   "Gimbo-Calendar": {
    "neu": {
-    "tag": "v2.55.0",
+    "tag": "v2.56.0",
     "date": "2026-12-30",
-    "zeit": "2026-12-30T03:36:28Z",
+    "zeit": "2026-12-30T06:47:06Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v2.55.0",
-    "zeit": "2026-12-30T03:36:28Z"
+    "tag": "v2.56.0",
+    "zeit": "2026-12-30T06:47:06Z"
    },
-   "commit": "2026-12-30T03:20:44Z"
+   "commit": "2026-12-30T06:30:09Z"
   },
   "Gimbo-Converter": {
    "neu": {
