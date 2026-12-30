@@ -1,5 +1,7 @@
 {
  "neueste": [
+  "Gimbo-Stats",
+  "Gimbo-Auth",
   "Gimbo-Calendar",
   "Ephyro",
   "Gimbo-Shot",
@@ -7,7 +9,6 @@
   "Gimbo-Gallery",
   "Gimbo-Weather",
   "Gimbo-Updater",
-  "Gimbo-Stats",
   "Gimbo-Converter",
   "Materialmanager",
   "Gimbo-Backup",
@@ -21,7 +22,6 @@
   "Gimbo-Launcher",
   "Rainmeter-Sonder",
   "Gimbo-Air",
-  "Gimbo-Auth",
   "WiFi-Disabler",
   "GMod-Server-Sounds",
   "FACommands"
@@ -103,20 +103,20 @@
     "tag": "v1.5.0",
     "zeit": "2026-12-28T02:27:31Z"
    },
-   "commit": "2026-12-30T10:26:49Z"
+   "commit": "2026-12-30T10:41:34Z"
   },
   "Gimbo-Auth": {
    "neu": {
-    "tag": "v1.0.0",
-    "date": "2026-12-28",
-    "zeit": "2026-12-28T00:05:05Z",
+    "tag": "v1.0.1",
+    "date": "2026-12-30",
+    "zeit": "2026-12-30T10:45:58Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.0.0",
-    "zeit": "2026-12-28T00:05:05Z"
+    "tag": "v1.0.1",
+    "zeit": "2026-12-30T10:45:58Z"
    },
-   "commit": "2026-12-27T23:55:34Z"
+   "commit": "2026-12-30T10:38:46Z"
   },
   "Gimbo-Backup": {
    "neu": {
@@ -142,7 +142,7 @@
     "tag": "v2.56.0",
     "zeit": "2026-12-30T06:47:06Z"
    },
-   "commit": "2026-12-30T10:14:27Z"
+   "commit": "2026-12-30T10:45:15Z"
   },
   "Gimbo-Converter": {
    "neu": {
@@ -155,7 +155,7 @@
     "tag": "v4.5.0",
     "zeit": "2026-12-29T01:24:25Z"
    },
-   "commit": "2026-12-30T10:28:04Z"
+   "commit": "2026-12-30T10:41:39Z"
   },
   "Gimbo-Covery": {
    "neu": {
@@ -168,7 +168,7 @@
     "tag": "v1.4.0",
     "zeit": "2026-12-28T02:29:34Z"
    },
-   "commit": "2026-12-30T10:25:47Z"
+   "commit": "2026-12-30T10:41:44Z"
   },
   "Gimbo-Defragger": {
    "neu": {
@@ -181,7 +181,7 @@
     "tag": "v3.27.0",
     "zeit": "2026-12-28T02:36:21Z"
    },
-   "commit": "2026-12-30T10:28:36Z"
+   "commit": "2026-12-30T10:41:50Z"
   },
   "Gimbo-Gallery": {
    "neu": {
@@ -250,16 +250,16 @@
   },
   "Gimbo-Stats": {
    "neu": {
-    "tag": "v4.0.0",
-    "date": "2026-12-29",
-    "zeit": "2026-12-29T01:45:25Z",
+    "tag": "v4.0.1",
+    "date": "2026-12-30",
+    "zeit": "2026-12-30T11:02:22Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v4.0.0",
-    "zeit": "2026-12-29T01:45:25Z"
+    "tag": "v4.0.1",
+    "zeit": "2026-12-30T11:02:22Z"
    },
-   "commit": "2026-12-29T01:28:40Z"
+   "commit": "2026-12-30T10:52:39Z"
   },
   "Gimbo-Updater": {
    "neu": {
