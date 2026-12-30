@@ -1,5 +1,6 @@
 {
  "neueste": [
+  "Gimbo-Home",
   "Gimbo-Shot",
   "Gimbo-Weather",
   "Gimbo-Calendar",
@@ -9,7 +10,6 @@
   "Gimbo-Stats",
   "Gimbo-Converter",
   "Materialmanager",
-  "Gimbo-Home",
   "Gimbo-Backup",
   "Gimbo-Wall",
   "Gimbo-Viewer",
@@ -194,20 +194,20 @@
     "tag": "v2.52.1",
     "zeit": "2026-12-29T02:13:41Z"
    },
-   "commit": "2026-12-29T02:42:05Z"
+   "commit": "2026-12-29T23:45:42Z"
   },
   "Gimbo-Home": {
    "neu": {
-    "tag": "v1.11.2",
-    "date": "2026-12-29",
-    "zeit": "2026-12-29T00:01:42Z",
+    "tag": "v1.11.3",
+    "date": "2026-12-30",
+    "zeit": "2026-12-29T23:35:59Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.11.2",
-    "zeit": "2026-12-29T00:01:42Z"
+    "tag": "v1.11.3",
+    "zeit": "2026-12-29T23:35:59Z"
    },
-   "commit": "2026-12-28T23:41:14Z"
+   "commit": "2026-12-29T23:23:12Z"
   },
   "Gimbo-Launcher": {
    "neu": {
@@ -246,7 +246,7 @@
     "tag": "v1.2.0",
     "zeit": "2026-12-29T14:59:07Z"
    },
-   "commit": "2026-12-29T14:37:16Z"
+   "commit": "2026-12-29T23:38:28Z"
   },
   "Gimbo-Stats": {
    "neu": {
@@ -311,7 +311,7 @@
     "tag": "v1.0.0",
     "zeit": "2026-12-29T13:37:11Z"
    },
-   "commit": "2026-12-29T13:26:15Z"
+   "commit": "2026-12-30T00:09:42Z"
   },
   "Materialmanager": {
    "neu": {
