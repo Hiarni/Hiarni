@@ -1,8 +1,8 @@
 {
  "neueste": [
   "Gimbo-Home",
-  "Gimbo-Shot",
   "Gimbo-Weather",
+  "Gimbo-Shot",
   "Gimbo-Calendar",
   "Gimbo-Updater",
   "Ephyro",
@@ -194,20 +194,20 @@
     "tag": "v2.52.1",
     "zeit": "2026-12-29T02:13:41Z"
    },
-   "commit": "2026-12-29T23:45:42Z"
+   "commit": "2026-12-30T00:58:38Z"
   },
   "Gimbo-Home": {
    "neu": {
-    "tag": "v1.11.3",
+    "tag": "v1.11.4",
     "date": "2026-12-30",
-    "zeit": "2026-12-29T23:35:59Z",
+    "zeit": "2026-12-30T00:47:47Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.11.3",
-    "zeit": "2026-12-29T23:35:59Z"
+    "tag": "v1.11.4",
+    "zeit": "2026-12-30T00:47:47Z"
    },
-   "commit": "2026-12-29T23:23:12Z"
+   "commit": "2026-12-30T00:36:36Z"
   },
   "Gimbo-Launcher": {
    "neu": {
@@ -302,14 +302,14 @@
   },
   "Gimbo-Weather": {
    "neu": {
-    "tag": "v1.0.0",
-    "date": "2026-12-29",
-    "zeit": "2026-12-29T13:37:11Z",
+    "tag": "v1.1.0",
+    "date": "2026-12-30",
+    "zeit": "2026-12-30T00:22:28Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.0.0",
-    "zeit": "2026-12-29T13:37:11Z"
+    "tag": "v1.1.0",
+    "zeit": "2026-12-30T00:22:28Z"
    },
    "commit": "2026-12-30T00:09:42Z"
   },
