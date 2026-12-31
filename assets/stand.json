@@ -1,8 +1,9 @@
 {
  "neueste": [
+  "Gimbo-Gallery",
+  "Gimbo-Updater",
   "Steam-Art-Manager",
   "Gimbo-Start",
-  "Gimbo-Gallery",
   "Gimbo-Calendar",
   "Gimbo-Backup",
   "Gimbo-Wall",
@@ -17,7 +18,6 @@
   "Gimbo-Auth",
   "Ephyro",
   "Gimbo-Shot",
-  "Gimbo-Updater",
   "Gimbo-Viewer",
   "Gimbo-Defragger",
   "Gimbo-Covery",
@@ -202,16 +202,16 @@
   },
   "Gimbo-Gallery": {
    "neu": {
-    "tag": "v2.54.0",
+    "tag": "v2.54.1",
     "date": "2026-12-31",
-    "zeit": "2026-12-31T02:51:52Z",
+    "zeit": "2026-12-31T03:41:03Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v2.54.0",
-    "zeit": "2026-12-31T02:51:52Z"
+    "tag": "v2.54.1",
+    "zeit": "2026-12-31T03:41:03Z"
    },
-   "commit": "2026-12-31T02:22:22Z"
+   "commit": "2026-12-31T03:22:55Z"
   },
   "Gimbo-Home": {
    "neu": {
@@ -293,14 +293,14 @@
   },
   "Gimbo-Updater": {
    "neu": {
-    "tag": "v1.5.2",
-    "date": "2026-12-29",
-    "zeit": "2026-12-29T12:39:47Z",
+    "tag": "v1.6.0",
+    "date": "2026-12-31",
+    "zeit": "2026-12-31T03:25:09Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.5.2",
-    "zeit": "2026-12-29T12:39:47Z"
+    "tag": "v1.6.0",
+    "zeit": "2026-12-31T03:25:09Z"
    },
    "commit": "2026-12-31T03:08:07Z"
   },
@@ -354,7 +354,7 @@
     "tag": "0.34.0",
     "zeit": "2026-12-21T10:54:26Z"
    },
-   "commit": "2026-12-31T03:02:07Z"
+   "commit": "2026-12-31T03:18:54Z"
   },
   "Materialmanager": {
    "neu": {
