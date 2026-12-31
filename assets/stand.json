@@ -1,5 +1,6 @@
 {
  "neueste": [
+  "Green-Curve",
   "Gimbo-Gallery",
   "Gimbo-Updater",
   "Steam-Art-Manager",
@@ -26,7 +27,6 @@
   "Gimbo-Launcher",
   "Gimbo-Air",
   "WiFi-Disabler",
-  "Green-Curve",
   "GMod-Server-Sounds",
   "FACommands"
  ],
@@ -345,16 +345,16 @@
   },
   "Green-Curve": {
    "neu": {
-    "tag": "0.34.0",
-    "date": "2026-12-21",
-    "zeit": "2026-12-21T10:54:26Z",
+    "tag": "0.35.0",
+    "date": "2026-12-31",
+    "zeit": "2026-12-31T03:55:35Z",
     "pre": false
    },
    "stabil": {
-    "tag": "0.34.0",
-    "zeit": "2026-12-21T10:54:26Z"
+    "tag": "0.35.0",
+    "zeit": "2026-12-31T03:55:35Z"
    },
-   "commit": "2026-12-31T03:18:54Z"
+   "commit": "2026-12-31T03:56:45Z"
   },
   "Materialmanager": {
    "neu": {
