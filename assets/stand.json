@@ -1,5 +1,6 @@
 {
  "neueste": [
+  "Gimbo-Viewer",
   "Gimbo-Gallery",
   "Gimbo-Backup",
   "Gimbo-Calendar",
@@ -19,7 +20,6 @@
   "Gimbo-Stats",
   "Gimbo-Auth",
   "Gimbo-Shot",
-  "Gimbo-Viewer",
   "Gimbo-Defragger",
   "Gimbo-Covery",
   "GUI-for-IPBan",
@@ -306,14 +306,14 @@
   },
   "Gimbo-Viewer": {
    "neu": {
-    "tag": "v1.7.0",
-    "date": "2026-12-28",
-    "zeit": "2026-12-28T03:12:01Z",
+    "tag": "v1.7.1",
+    "date": "2026-12-31",
+    "zeit": "2026-12-31T20:19:27Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.7.0",
-    "zeit": "2026-12-28T03:12:01Z"
+    "tag": "v1.7.1",
+    "zeit": "2026-12-31T20:19:27Z"
    },
    "commit": "2026-12-31T20:07:24Z"
   },
