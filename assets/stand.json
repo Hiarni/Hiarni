@@ -1,11 +1,11 @@
 {
  "neueste": [
-  "Gimbo-Weather",
   "Gimbo-Home",
+  "Gimbo-Weather",
+  "Gimbo-Start",
   "Rainmeter-Sonder",
   "Ephyro",
   "Steam-Art-Manager",
-  "Gimbo-Start",
   "Green-Curve",
   "Gimbo-Gallery",
   "Gimbo-Updater",
@@ -215,16 +215,16 @@
   },
   "Gimbo-Home": {
    "neu": {
-    "tag": "v1.14.0",
+    "tag": "v1.14.1",
     "date": "2026-12-31",
-    "zeit": "2026-12-31T06:18:18Z",
+    "zeit": "2026-12-31T09:15:29Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.14.0",
-    "zeit": "2026-12-31T06:18:18Z"
+    "tag": "v1.14.1",
+    "zeit": "2026-12-31T09:15:29Z"
    },
-   "commit": "2026-12-31T06:02:14Z"
+   "commit": "2026-12-31T09:03:58Z"
   },
   "Gimbo-Launcher": {
    "neu": {
@@ -267,16 +267,16 @@
   },
   "Gimbo-Start": {
    "neu": {
-    "tag": "v1.1.0",
+    "tag": "v1.2.0",
     "date": "2026-12-31",
-    "zeit": "2026-12-31T04:29:17Z",
+    "zeit": "2026-12-31T09:03:22Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.1.0",
-    "zeit": "2026-12-31T04:29:17Z"
+    "tag": "v1.2.0",
+    "zeit": "2026-12-31T09:03:22Z"
    },
-   "commit": "2026-12-31T04:23:03Z"
+   "commit": "2026-12-31T08:58:00Z"
   },
   "Gimbo-Stats": {
    "neu": {
@@ -332,16 +332,16 @@
   },
   "Gimbo-Weather": {
    "neu": {
-    "tag": "v1.1.2",
+    "tag": "v1.2.0",
     "date": "2026-12-31",
-    "zeit": "2026-12-31T06:50:50Z",
+    "zeit": "2026-12-31T09:07:18Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.1.2",
-    "zeit": "2026-12-31T06:50:50Z"
+    "tag": "v1.2.0",
+    "zeit": "2026-12-31T09:07:18Z"
    },
-   "commit": "2026-12-31T06:34:05Z"
+   "commit": "2026-12-31T08:56:50Z"
   },
   "Green-Curve": {
    "neu": {
