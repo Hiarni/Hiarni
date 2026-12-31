@@ -28,7 +28,9 @@
 <a href="https://github.com/Hiarni/GMod-Server-Sounds"><img src="assets/karten/k-GMod-Server-Sounds.svg" width="49%" alt="ServerSounds für GMod – Spielt Sounddateien vom GMod-Server für alle Spieler gleichzeitig · Plays sound files from a GMod server for all players at once"></a>
 <a href="https://github.com/Hiarni/GUI-for-IPBan"><img src="assets/karten/k-GUI-for-IPBan.svg" width="49%" alt="GUI für IPBan – Oberfläche für IPBan unter Windows, ohne XML von Hand · A Windows front end for IPBan, no hand-edited XML"></a>
 <a href="https://github.com/Hiarni/Materialmanager"><img src="assets/karten/k-Materialmanager.svg" width="49%" alt="Materialmanager – Filament, Modelle und 3D-Drucker an einem Ort, komplett lokal, ohne Konto · Filament, models and 3D printers in one place, fully local, no account"></a>
+<a href="https://github.com/Hiarni/Steam-Art-Manager"><img src="assets/karten/k-Steam-Art-Manager.svg" width="49%" alt="Steam Art Manager – Cover, Hintergründe, Logos und Symbole für die Steam-Bibliothek aussuchen, auch für Nicht-Steam-Spiele · Pick covers, heroes, logos and icons for your Steam library, including non-Steam games"></a>
 <a href="https://github.com/Hiarni/FluentBird"><img src="assets/karten/k-FluentBird.svg" width="49%" alt="FluentBird – Thunderbird im Windows-11-Look: farbige Fluent-Icons, Mica, hell und dunkel · Windows 11 look for Thunderbird: colourful Fluent icons, Mica, light and dark"></a>
+<a href="https://github.com/Hiarni/Gimbo-Start"><img src="assets/karten/k-Gimbo-Start.svg" width="49%" alt="Gimbo Start – Eigenes Startmenü für Windows 11 mit eigenem Symbol auf der Taskleiste · Your own Start menu for Windows 11 with your own taskbar symbol"></a>
 <a href="https://github.com/Hiarni/Green-Curve"><img src="assets/karten/k-Green-Curve.svg" width="49%" alt="Green Curve – 🚫 nVidia Curve Editor"></a>
 <!-- /kacheln -->
 </p>

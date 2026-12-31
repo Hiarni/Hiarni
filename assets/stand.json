@@ -1,5 +1,9 @@
 {
  "neueste": [
+  "Steam-Art-Manager",
+  "Gimbo-Start",
+  "Gimbo-Gallery",
+  "Gimbo-Calendar",
   "Gimbo-Backup",
   "Gimbo-Wall",
   "Gimbo-Weather",
@@ -9,12 +13,10 @@
   "Materialmanager",
   "Gimbo-Audioman",
   "Gimbo-Converter",
-  "Gimbo-Calendar",
   "Gimbo-Stats",
   "Gimbo-Auth",
   "Ephyro",
   "Gimbo-Shot",
-  "Gimbo-Gallery",
   "Gimbo-Updater",
   "Gimbo-Viewer",
   "Gimbo-Defragger",
@@ -148,16 +150,16 @@
   },
   "Gimbo-Calendar": {
    "neu": {
-    "tag": "v2.56.1",
-    "date": "2026-12-30",
-    "zeit": "2026-12-30T12:50:00Z",
+    "tag": "v2.57.0",
+    "date": "2026-12-31",
+    "zeit": "2026-12-31T02:39:06Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v2.56.1",
-    "zeit": "2026-12-30T12:50:00Z"
+    "tag": "v2.57.0",
+    "zeit": "2026-12-31T02:39:06Z"
    },
-   "commit": "2026-12-31T02:00:57Z"
+   "commit": "2026-12-31T02:21:00Z"
   },
   "Gimbo-Converter": {
    "neu": {
@@ -200,16 +202,16 @@
   },
   "Gimbo-Gallery": {
    "neu": {
-    "tag": "v2.53.0",
-    "date": "2026-12-30",
-    "zeit": "2026-12-30T01:32:03Z",
+    "tag": "v2.54.0",
+    "date": "2026-12-31",
+    "zeit": "2026-12-31T02:51:52Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v2.53.0",
-    "zeit": "2026-12-30T01:32:03Z"
+    "tag": "v2.54.0",
+    "zeit": "2026-12-31T02:51:52Z"
    },
-   "commit": "2026-12-31T02:07:49Z"
+   "commit": "2026-12-31T02:22:22Z"
   },
   "Gimbo-Home": {
    "neu": {
@@ -263,6 +265,19 @@
    },
    "commit": "2026-12-31T00:32:56Z"
   },
+  "Gimbo-Start": {
+   "neu": {
+    "tag": "v1.0.0",
+    "date": "2026-12-31",
+    "zeit": "2026-12-31T03:07:33Z",
+    "pre": false
+   },
+   "stabil": {
+    "tag": "v1.0.0",
+    "zeit": "2026-12-31T03:07:33Z"
+   },
+   "commit": "2026-12-31T03:01:08Z"
+  },
   "Gimbo-Stats": {
    "neu": {
     "tag": "v4.0.1",
@@ -287,7 +302,7 @@
     "tag": "v1.5.2",
     "zeit": "2026-12-29T12:39:47Z"
    },
-   "commit": "2026-12-30T10:28:15Z"
+   "commit": "2026-12-31T03:08:07Z"
   },
   "Gimbo-Viewer": {
    "neu": {
@@ -339,7 +354,7 @@
     "tag": "0.34.0",
     "zeit": "2026-12-21T10:54:26Z"
    },
-   "commit": "2026-12-31T00:38:35Z"
+   "commit": "2026-12-31T03:02:07Z"
   },
   "Materialmanager": {
    "neu": {
@@ -366,6 +381,19 @@
     "zeit": "2026-12-31T01:01:33Z"
    },
    "commit": "2026-12-31T00:50:36Z"
+  },
+  "Steam-Art-Manager": {
+   "neu": {
+    "tag": "v3.34.0",
+    "date": "2026-12-31",
+    "zeit": "2026-12-31T03:14:26Z",
+    "pre": false
+   },
+   "stabil": {
+    "tag": "v3.34.0",
+    "zeit": "2026-12-31T03:14:26Z"
+   },
+   "commit": "2026-12-31T03:03:08Z"
   },
   "WiFi-Disabler": {
    "neu": {
