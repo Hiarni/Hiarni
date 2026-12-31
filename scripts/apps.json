@@ -162,6 +162,15 @@
   "alt": "Gimbo Updater – Hält alle Gimbo-Apps auf dem PC aktuell, still aus dem Infobereich · Keeps every Gimbo app on your PC up to date, quietly from the tray"
  },
  {
+  "repo": "Gimbo-Start",
+  "name": "Gimbo Start",
+  "familie": true,
+  "col": "#c8963c",
+  "kurz": "Eigenes Startmenü",
+  "lang": "Ein eigenes Startmenü für Windows 11, mit eigenem Symbol auf der Taskleiste",
+  "alt": "Gimbo Start – Ein eigenes Startmenü für Windows 11, mit eigenem Symbol auf der Taskleiste · Your own Start menu for Windows 11, with its own symbol on the taskbar"
+ },
+ {
   "repo": "WiFi-Disabler",
   "name": "WiFi Disabler",
   "familie": false,
@@ -223,5 +232,32 @@
   "kurz": "Filament, Modelle und Drucker",
   "lang": "Filament, Modelle und 3D-Drucker an einem Ort, komplett lokal, ohne Konto",
   "alt": "Materialmanager – Filament, Modelle und 3D-Drucker an einem Ort, komplett lokal, ohne Konto · Filament, models and 3D printers in one place, fully local, no account"
+ },
+ {
+  "repo": "Steam-Art-Manager",
+  "name": "Steam Art Manager",
+  "familie": false,
+  "col": "#3fb950",
+  "kurz": "Bilder für die Steam-Bibliothek",
+  "lang": "Cover, Hintergründe, Logos und Icons für die Steam-Bibliothek, auch für Nicht-Steam-Spiele",
+  "alt": "Steam Art Manager – Cover, Hintergründe, Logos und Icons für die Steam-Bibliothek, auch für Nicht-Steam-Spiele · Covers, heroes, logos and icons for your Steam library, including non-Steam games"
+ },
+ {
+  "repo": "Green-Curve",
+  "name": "Green Curve",
+  "familie": false,
+  "col": "#2fa56f",
+  "kurz": "Taktkurve für NVIDIA-Karten",
+  "lang": "Spannungs- und Taktkurve von NVIDIA-Grafikkarten live anpassen",
+  "alt": "Green Curve – Spannungs- und Taktkurve von NVIDIA-Grafikkarten live anpassen · Tune the voltage and clock curve of NVIDIA graphics cards live"
+ },
+ {
+  "repo": "FluentBird",
+  "name": "FluentBird",
+  "familie": false,
+  "col": "#367af2",
+  "kurz": "Thunderbird wie Windows 11",
+  "lang": "Thunderbird im Look von Windows 11, mit farbigen Icons und Mica, hell und dunkel",
+  "alt": "FluentBird – Thunderbird im Look von Windows 11, mit farbigen Icons und Mica, hell und dunkel · Thunderbird with the Windows 11 look: colourful icons and Mica, light and dark"
  }
 ]

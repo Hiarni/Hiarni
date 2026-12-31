@@ -545,7 +545,7 @@ HIMMEL = {
 
 def spalten(n):
     """Icons je Reihe: zwei Reihen, solange die Icons groß genug bleiben."""
-    return 8 if n <= 16 else 9
+    return 8 if n <= 16 else 9 if n <= 18 else 10
 
 
 def himmel(name):
