@@ -1,23 +1,23 @@
 {
  "neueste": [
+  "Rainmeter-Sonder",
+  "Ephyro",
+  "Steam-Art-Manager",
   "Gimbo-Start",
   "Green-Curve",
   "Gimbo-Gallery",
   "Gimbo-Updater",
-  "Steam-Art-Manager",
   "Gimbo-Calendar",
   "Gimbo-Backup",
   "Gimbo-Wall",
   "Gimbo-Weather",
   "FluentBird",
-  "Rainmeter-Sonder",
   "Gimbo-Home",
   "Materialmanager",
   "Gimbo-Audioman",
   "Gimbo-Converter",
   "Gimbo-Stats",
   "Gimbo-Auth",
-  "Ephyro",
   "Gimbo-Shot",
   "Gimbo-Viewer",
   "Gimbo-Defragger",
@@ -33,16 +33,16 @@
  "repos": {
   "Ephyro": {
    "neu": {
-    "tag": "v1.4.0",
-    "date": "2026-12-30",
-    "zeit": "2026-12-30T04:50:55Z",
+    "tag": "v1.5.0",
+    "date": "2026-12-31",
+    "zeit": "2026-12-31T06:00:19Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.4.0",
-    "zeit": "2026-12-30T04:50:55Z"
+    "tag": "v1.5.0",
+    "zeit": "2026-12-31T06:00:19Z"
    },
-   "commit": "2026-12-30T10:27:45Z"
+   "commit": "2026-12-31T05:50:48Z"
   },
   "FACommands": {
    "neu": {
@@ -224,7 +224,7 @@
     "tag": "v1.13.0",
     "zeit": "2026-12-31T00:58:48Z"
    },
-   "commit": "2026-12-31T00:42:28Z"
+   "commit": "2026-12-31T06:02:14Z"
   },
   "Gimbo-Launcher": {
    "neu": {
@@ -371,29 +371,29 @@
   },
   "Rainmeter-Sonder": {
    "neu": {
-    "tag": "v26.12.29",
+    "tag": "v26.12.31",
     "date": "2026-12-31",
-    "zeit": "2026-12-31T01:01:33Z",
+    "zeit": "2026-12-31T06:05:44Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v26.12.29",
-    "zeit": "2026-12-31T01:01:33Z"
+    "tag": "v26.12.31",
+    "zeit": "2026-12-31T06:05:44Z"
    },
-   "commit": "2026-12-31T00:50:36Z"
+   "commit": "2026-12-31T05:58:22Z"
   },
   "Steam-Art-Manager": {
    "neu": {
-    "tag": "v3.34.0",
+    "tag": "v3.34.1",
     "date": "2026-12-31",
-    "zeit": "2026-12-31T03:14:26Z",
+    "zeit": "2026-12-31T05:38:24Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v3.34.0",
-    "zeit": "2026-12-31T03:14:26Z"
+    "tag": "v3.34.1",
+    "zeit": "2026-12-31T05:38:24Z"
    },
-   "commit": "2026-12-31T03:21:52Z"
+   "commit": "2026-12-31T05:18:45Z"
   },
   "WiFi-Disabler": {
    "neu": {
