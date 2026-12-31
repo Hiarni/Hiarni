@@ -1,5 +1,6 @@
 {
  "neueste": [
+  "Gimbo-Backup",
   "Gimbo-Calendar",
   "Gimbo-Start",
   "Green-Curve",
@@ -10,7 +11,6 @@
   "Ephyro",
   "Gimbo-Gallery",
   "Gimbo-Updater",
-  "Gimbo-Backup",
   "Gimbo-Wall",
   "FluentBird",
   "Materialmanager",
@@ -137,14 +137,14 @@
   },
   "Gimbo-Backup": {
    "neu": {
-    "tag": "v3.2.2",
+    "tag": "v3.3.0",
     "date": "2026-12-31",
-    "zeit": "2026-12-31T01:24:06Z",
+    "zeit": "2026-12-31T19:42:37Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v3.2.2",
-    "zeit": "2026-12-31T01:24:06Z"
+    "tag": "v3.3.0",
+    "zeit": "2026-12-31T19:42:37Z"
    },
    "commit": "2026-12-31T19:12:46Z"
   },
