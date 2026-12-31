@@ -1,12 +1,12 @@
 {
  "neueste": [
+  "Green-Curve",
   "Rainmeter-Sonder",
   "Gimbo-Start",
   "Steam-Art-Manager",
   "Gimbo-Weather",
   "Gimbo-Home",
   "Ephyro",
-  "Green-Curve",
   "Gimbo-Gallery",
   "Gimbo-Updater",
   "Gimbo-Calendar",
@@ -345,16 +345,16 @@
   },
   "Green-Curve": {
    "neu": {
-    "tag": "0.35.0",
+    "tag": "1.0.0",
     "date": "2026-12-31",
-    "zeit": "2026-12-31T03:55:35Z",
+    "zeit": "2026-12-31T13:22:49Z",
     "pre": false
    },
    "stabil": {
-    "tag": "0.35.0",
-    "zeit": "2026-12-31T03:55:35Z"
+    "tag": "1.0.0",
+    "zeit": "2026-12-31T13:22:49Z"
    },
-   "commit": "2026-12-31T12:50:45Z"
+   "commit": "2026-12-31T13:24:36Z"
   },
   "Materialmanager": {
    "neu": {
