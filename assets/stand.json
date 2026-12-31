@@ -1,10 +1,10 @@
 {
  "neueste": [
+  "Gimbo-Start",
   "Gimbo-Viewer",
   "Gimbo-Gallery",
   "Gimbo-Backup",
   "Gimbo-Calendar",
-  "Gimbo-Start",
   "Green-Curve",
   "Rainmeter-Sonder",
   "Steam-Art-Manager",
@@ -267,14 +267,14 @@
   },
   "Gimbo-Start": {
    "neu": {
-    "tag": "v1.3.0",
+    "tag": "v1.3.1",
     "date": "2026-12-31",
-    "zeit": "2026-12-31T18:03:46Z",
+    "zeit": "2026-12-31T21:18:26Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.3.0",
-    "zeit": "2026-12-31T18:03:46Z"
+    "tag": "v1.3.1",
+    "zeit": "2026-12-31T21:18:26Z"
    },
    "commit": "2026-12-31T21:12:21Z"
   },
