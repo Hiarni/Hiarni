@@ -1,8 +1,8 @@
 {
  "neueste": [
+  "Gimbo-Start",
   "Green-Curve",
   "Rainmeter-Sonder",
-  "Gimbo-Start",
   "Steam-Art-Manager",
   "Gimbo-Weather",
   "Gimbo-Home",
@@ -267,16 +267,16 @@
   },
   "Gimbo-Start": {
    "neu": {
-    "tag": "v1.2.1",
+    "tag": "v1.3.0",
     "date": "2026-12-31",
-    "zeit": "2026-12-31T11:42:02Z",
+    "zeit": "2026-12-31T18:03:46Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.2.1",
-    "zeit": "2026-12-31T11:42:02Z"
+    "tag": "v1.3.0",
+    "zeit": "2026-12-31T18:03:46Z"
    },
-   "commit": "2026-12-31T11:31:28Z"
+   "commit": "2026-12-31T17:59:03Z"
   },
   "Gimbo-Stats": {
    "neu": {
