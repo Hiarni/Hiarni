@@ -1,5 +1,6 @@
 {
  "neueste": [
+  "Gimbo-Calendar",
   "Gimbo-Start",
   "Green-Curve",
   "Rainmeter-Sonder",
@@ -9,7 +10,6 @@
   "Ephyro",
   "Gimbo-Gallery",
   "Gimbo-Updater",
-  "Gimbo-Calendar",
   "Gimbo-Backup",
   "Gimbo-Wall",
   "FluentBird",
@@ -146,20 +146,20 @@
     "tag": "v3.2.2",
     "zeit": "2026-12-31T01:24:06Z"
    },
-   "commit": "2026-12-31T00:50:07Z"
+   "commit": "2026-12-31T19:12:46Z"
   },
   "Gimbo-Calendar": {
    "neu": {
-    "tag": "v2.57.0",
+    "tag": "v2.58.0",
     "date": "2026-12-31",
-    "zeit": "2026-12-31T02:39:06Z",
+    "zeit": "2026-12-31T18:59:17Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v2.57.0",
-    "zeit": "2026-12-31T02:39:06Z"
+    "tag": "v2.58.0",
+    "zeit": "2026-12-31T18:59:17Z"
    },
-   "commit": "2026-12-31T02:21:00Z"
+   "commit": "2026-12-31T18:40:38Z"
   },
   "Gimbo-Converter": {
    "neu": {
