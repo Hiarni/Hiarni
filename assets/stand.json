@@ -1,5 +1,11 @@
 {
  "neueste": [
+  "Gimbo-Wall",
+  "Gimbo-Weather",
+  "FluentBird",
+  "Rainmeter-Sonder",
+  "Gimbo-Home",
+  "Materialmanager",
   "Gimbo-Audioman",
   "Gimbo-Converter",
   "Gimbo-Calendar",
@@ -7,22 +13,19 @@
   "Gimbo-Auth",
   "Ephyro",
   "Gimbo-Shot",
-  "Gimbo-Home",
   "Gimbo-Gallery",
-  "Gimbo-Weather",
   "Gimbo-Updater",
-  "Materialmanager",
   "Gimbo-Backup",
-  "Gimbo-Wall",
   "Gimbo-Viewer",
   "Gimbo-Defragger",
   "Gimbo-Covery",
   "GUI-for-IPBan",
   "Gimbo-Locker",
   "Gimbo-Launcher",
-  "Rainmeter-Sonder",
   "Gimbo-Air",
   "WiFi-Disabler",
+  "Steam-Art-Manager",
+  "Green-Curve",
   "GMod-Server-Sounds",
   "FACommands"
  ],
@@ -52,6 +55,19 @@
     "zeit": "2026-10-12T12:59:12Z"
    },
    "commit": "2026-12-20T14:46:17Z"
+  },
+  "FluentBird": {
+   "neu": {
+    "tag": "v1.3.2",
+    "date": "2026-12-31",
+    "zeit": "2026-12-31T01:04:37Z",
+    "pre": false
+   },
+   "stabil": {
+    "tag": "v1.3.2",
+    "zeit": "2026-12-31T01:04:37Z"
+   },
+   "commit": "2026-12-31T01:03:41Z"
   },
   "GMod-Server-Sounds": {
    "neu": {
@@ -90,7 +106,7 @@
     "tag": "v1.5.1",
     "zeit": "2026-12-28T00:44:29Z"
    },
-   "commit": "2026-12-30T10:27:21Z"
+   "commit": "2026-12-31T00:24:45Z"
   },
   "Gimbo-Audioman": {
    "neu": {
@@ -103,7 +119,7 @@
     "tag": "v1.5.1",
     "zeit": "2026-12-30T22:33:15Z"
    },
-   "commit": "2026-12-30T22:14:19Z"
+   "commit": "2026-12-31T00:16:21Z"
   },
   "Gimbo-Auth": {
    "neu": {
@@ -116,7 +132,7 @@
     "tag": "v1.0.1",
     "zeit": "2026-12-30T10:45:58Z"
    },
-   "commit": "2026-12-30T10:38:46Z"
+   "commit": "2026-12-31T00:19:26Z"
   },
   "Gimbo-Backup": {
    "neu": {
@@ -129,7 +145,7 @@
     "tag": "v3.2.1",
     "zeit": "2026-12-28T12:04:12Z"
    },
-   "commit": "2026-12-30T10:29:13Z"
+   "commit": "2026-12-31T00:50:07Z"
   },
   "Gimbo-Calendar": {
    "neu": {
@@ -155,7 +171,7 @@
     "tag": "v4.5.1",
     "zeit": "2026-12-30T13:54:17Z"
    },
-   "commit": "2026-12-30T13:31:02Z"
+   "commit": "2026-12-31T00:22:07Z"
   },
   "Gimbo-Covery": {
    "neu": {
@@ -168,7 +184,7 @@
     "tag": "v1.4.0",
     "zeit": "2026-12-28T02:29:34Z"
    },
-   "commit": "2026-12-30T10:41:44Z"
+   "commit": "2026-12-31T00:18:01Z"
   },
   "Gimbo-Defragger": {
    "neu": {
@@ -181,7 +197,7 @@
     "tag": "v3.27.0",
     "zeit": "2026-12-28T02:36:21Z"
    },
-   "commit": "2026-12-30T10:41:50Z"
+   "commit": "2026-12-31T00:41:12Z"
   },
   "Gimbo-Gallery": {
    "neu": {
@@ -198,16 +214,16 @@
   },
   "Gimbo-Home": {
    "neu": {
-    "tag": "v1.12.0",
-    "date": "2026-12-30",
-    "zeit": "2026-12-30T02:16:10Z",
+    "tag": "v1.13.0",
+    "date": "2026-12-31",
+    "zeit": "2026-12-31T00:58:48Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.12.0",
-    "zeit": "2026-12-30T02:16:10Z"
+    "tag": "v1.13.0",
+    "zeit": "2026-12-31T00:58:48Z"
    },
-   "commit": "2026-12-30T10:27:56Z"
+   "commit": "2026-12-31T00:42:28Z"
   },
   "Gimbo-Launcher": {
    "neu": {
@@ -220,7 +236,7 @@
     "tag": "v2.4.2",
     "zeit": "2026-12-28T01:36:13Z"
    },
-   "commit": "2026-12-30T10:25:38Z"
+   "commit": "2026-12-31T00:29:43Z"
   },
   "Gimbo-Locker": {
    "neu": {
@@ -246,7 +262,7 @@
     "tag": "v1.3.0",
     "zeit": "2026-12-30T02:25:55Z"
    },
-   "commit": "2026-12-30T10:30:56Z"
+   "commit": "2026-12-31T00:32:56Z"
   },
   "Gimbo-Stats": {
    "neu": {
@@ -259,7 +275,7 @@
     "tag": "v4.0.1",
     "zeit": "2026-12-30T11:02:22Z"
    },
-   "commit": "2026-12-30T10:52:39Z"
+   "commit": "2026-12-31T00:44:24Z"
   },
   "Gimbo-Updater": {
    "neu": {
@@ -285,59 +301,85 @@
     "tag": "v1.7.0",
     "zeit": "2026-12-28T03:12:01Z"
    },
-   "commit": "2026-12-30T10:27:41Z"
+   "commit": "2026-12-31T00:18:13Z"
   },
   "Gimbo-Wall": {
    "neu": {
-    "tag": "v3.5.0",
-    "date": "2026-12-28",
-    "zeit": "2026-12-28T10:13:54Z",
+    "tag": "v3.5.1",
+    "date": "2026-12-31",
+    "zeit": "2026-12-31T01:17:36Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v3.5.0",
-    "zeit": "2026-12-28T10:13:54Z"
+    "tag": "v3.5.1",
+    "zeit": "2026-12-31T01:17:36Z"
    },
-   "commit": "2026-12-28T10:08:14Z"
+   "commit": "2026-12-31T01:09:02Z"
   },
   "Gimbo-Weather": {
    "neu": {
-    "tag": "v1.1.0",
-    "date": "2026-12-30",
-    "zeit": "2026-12-30T00:22:28Z",
+    "tag": "v1.1.1",
+    "date": "2026-12-31",
+    "zeit": "2026-12-31T01:16:35Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.1.0",
-    "zeit": "2026-12-30T00:22:28Z"
+    "tag": "v1.1.1",
+    "zeit": "2026-12-31T01:16:35Z"
    },
-   "commit": "2026-12-30T10:26:23Z"
+   "commit": "2026-12-31T01:01:36Z"
+  },
+  "Green-Curve": {
+   "neu": {
+    "tag": "0.34.0",
+    "date": "2026-12-21",
+    "zeit": "2026-12-21T10:54:26Z",
+    "pre": false
+   },
+   "stabil": {
+    "tag": "0.34.0",
+    "zeit": "2026-12-21T10:54:26Z"
+   },
+   "commit": "2026-12-31T00:38:35Z"
   },
   "Materialmanager": {
    "neu": {
-    "tag": "v1.4.0",
-    "date": "2026-12-29",
-    "zeit": "2026-12-29T01:16:40Z",
+    "tag": "v1.4.1",
+    "date": "2026-12-31",
+    "zeit": "2026-12-31T00:42:51Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.4.0",
-    "zeit": "2026-12-29T01:16:40Z"
+    "tag": "v1.4.1",
+    "zeit": "2026-12-31T00:42:51Z"
    },
-   "commit": "2026-12-30T12:46:35Z"
+   "commit": "2026-12-31T00:35:20Z"
   },
   "Rainmeter-Sonder": {
    "neu": {
-    "tag": "v26.12.28",
-    "date": "2026-12-28",
-    "zeit": "2026-12-28T00:48:25Z",
+    "tag": "v26.12.29",
+    "date": "2026-12-31",
+    "zeit": "2026-12-31T01:01:33Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v26.12.28",
-    "zeit": "2026-12-28T00:48:25Z"
+    "tag": "v26.12.29",
+    "zeit": "2026-12-31T01:01:33Z"
    },
-   "commit": "2026-12-30T10:26:18Z"
+   "commit": "2026-12-31T00:50:36Z"
+  },
+  "Steam-Art-Manager": {
+   "neu": {
+    "tag": "v3.32.0",
+    "date": "2026-12-21",
+    "zeit": "2026-12-21T11:01:27Z",
+    "pre": false
+   },
+   "stabil": {
+    "tag": "v3.32.0",
+    "zeit": "2026-12-21T11:01:27Z"
+   },
+   "commit": "2026-12-31T00:40:34Z"
   },
   "WiFi-Disabler": {
    "neu": {
@@ -350,7 +392,7 @@
     "tag": "v1.2.1",
     "zeit": "2026-12-27T12:20:36Z"
    },
-   "commit": "2026-12-30T10:26:28Z"
+   "commit": "2026-12-31T00:15:51Z"
   }
  }
 }
