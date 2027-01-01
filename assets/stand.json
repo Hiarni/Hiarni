@@ -1,5 +1,7 @@
 {
  "neueste": [
+  "Gimbo-Air",
+  "Gimbo-Weather",
   "Gimbo-Start",
   "Gimbo-Viewer",
   "Gimbo-Gallery",
@@ -8,7 +10,6 @@
   "Green-Curve",
   "Rainmeter-Sonder",
   "Steam-Art-Manager",
-  "Gimbo-Weather",
   "Gimbo-Home",
   "Ephyro",
   "Gimbo-Updater",
@@ -25,7 +26,6 @@
   "GUI-for-IPBan",
   "Gimbo-Locker",
   "Gimbo-Launcher",
-  "Gimbo-Air",
   "WiFi-Disabler",
   "GMod-Server-Sounds",
   "FACommands"
@@ -98,16 +98,16 @@
   },
   "Gimbo-Air": {
    "neu": {
-    "tag": "v1.5.1",
-    "date": "2026-12-28",
-    "zeit": "2026-12-28T00:44:29Z",
+    "tag": "v1.5.2",
+    "date": "2027-01-01",
+    "zeit": "2027-01-01T06:51:38Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.5.1",
-    "zeit": "2026-12-28T00:44:29Z"
+    "tag": "v1.5.2",
+    "zeit": "2027-01-01T06:51:38Z"
    },
-   "commit": "2026-12-31T00:24:45Z"
+   "commit": "2027-01-01T06:46:15Z"
   },
   "Gimbo-Audioman": {
    "neu": {
@@ -159,7 +159,7 @@
     "tag": "v2.58.0",
     "zeit": "2026-12-31T18:59:17Z"
    },
-   "commit": "2026-12-31T18:40:38Z"
+   "commit": "2027-01-01T07:11:24Z"
   },
   "Gimbo-Converter": {
    "neu": {
@@ -332,16 +332,16 @@
   },
   "Gimbo-Weather": {
    "neu": {
-    "tag": "v1.2.1",
-    "date": "2026-12-31",
-    "zeit": "2026-12-31T10:03:32Z",
+    "tag": "v1.3.0",
+    "date": "2027-01-01",
+    "zeit": "2027-01-01T06:42:24Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.2.1",
-    "zeit": "2026-12-31T10:03:32Z"
+    "tag": "v1.3.0",
+    "zeit": "2027-01-01T06:42:24Z"
    },
-   "commit": "2026-12-31T09:54:31Z"
+   "commit": "2027-01-01T06:31:07Z"
   },
   "Green-Curve": {
    "neu": {
