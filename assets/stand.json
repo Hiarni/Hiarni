@@ -1,12 +1,12 @@
 {
  "neueste": [
+  "Gimbo-Start",
+  "Gimbo-Calendar",
   "Gimbo-Air",
   "Gimbo-Weather",
-  "Gimbo-Start",
   "Gimbo-Viewer",
   "Gimbo-Gallery",
   "Gimbo-Backup",
-  "Gimbo-Calendar",
   "Green-Curve",
   "Rainmeter-Sonder",
   "Steam-Art-Manager",
@@ -150,14 +150,14 @@
   },
   "Gimbo-Calendar": {
    "neu": {
-    "tag": "v2.58.0",
-    "date": "2026-12-31",
-    "zeit": "2026-12-31T18:59:17Z",
+    "tag": "v2.59.0",
+    "date": "2027-01-01",
+    "zeit": "2027-01-01T07:28:52Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v2.58.0",
-    "zeit": "2026-12-31T18:59:17Z"
+    "tag": "v2.59.0",
+    "zeit": "2027-01-01T07:28:52Z"
    },
    "commit": "2027-01-01T07:11:24Z"
   },
@@ -267,16 +267,16 @@
   },
   "Gimbo-Start": {
    "neu": {
-    "tag": "v1.3.1",
-    "date": "2026-12-31",
-    "zeit": "2026-12-31T21:18:26Z",
+    "tag": "v1.3.2",
+    "date": "2027-01-01",
+    "zeit": "2027-01-01T07:33:05Z",
     "pre": false
    },
    "stabil": {
-    "tag": "v1.3.1",
-    "zeit": "2026-12-31T21:18:26Z"
+    "tag": "v1.3.2",
+    "zeit": "2027-01-01T07:33:05Z"
    },
-   "commit": "2026-12-31T21:12:21Z"
+   "commit": "2027-01-01T07:27:38Z"
   },
   "Gimbo-Stats": {
    "neu": {
