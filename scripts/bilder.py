@@ -50,7 +50,7 @@ def setze_terminal(name):
     PROMPT = [("hiarni@austria", TGRUEN), (":~$ ", TMUT2)]
     PLAT_T = THEMEN[f["plat"]]["plat"]
 
-FEATURED = ["Ephyro", "Gimbo-Converter", "Gimbo-Backup", "Gimbo-Defragger", "Gimbo-Stats", "Gimbo-Air", "Gimbo-Launcher"]  # Karten "Im Fokus"
+FEATURED = ["Ephyro", "Gimbo-Start", "Gimbo-Converter", "Gimbo-Backup", "Gimbo-Defragger", "Gimbo-Stats", "Gimbo-Air"]  # Karten "Im Fokus"
 NUMMER1 = "Ephyro"  # steht ganz oben im Fokus als breite Karte über den anderen
 SKIP = {"Hiarni", "winget-pkgs", ".github", "Gimbo-Bench", "Gimbo-Bench-Results"}  # Profil-Repo, Spezial-Repos, reine Beitrags-Forks; Gimbo Bench ist raus (User-Wunsch 2026-12-27)
 # Private Repos fehlen in den GitHub-Daten: ihre Karte und Terminalzeile erscheinen von selbst, sobald das Repo öffentlich
@@ -364,6 +364,8 @@ KARTEN = {  # Reihenfolge = Reihenfolge im Profil: NUMMER1 breit, danach immer z
                    en="Smooth, fast and set up your way", plat="Android TV · Fire TV",
                    feats=["Filme, Serien, Musik und Live-TV", "Ohne Werbung, Konto und Tracking"],
                    titel="Dein Jellyfin am Fernseher", titel_en="Your Jellyfin on the TV"),
+    "Gimbo-Start": dict(farbe="#c8963c", key="gimbo-start", name="Gimbo Start", de="Ein eigenes Startmenü für Windows 11",
+                        en="Your own Start menu for Windows 11", plat="Windows"),
     "Gimbo-Converter": dict(farbe="#f05c60", key="converter", name="Gimbo Converter", de="Macht Mediatheken deutlich kleiner",
                             en="Shrinks movie and TV libraries", plat="Windows"),
     "Gimbo-Backup": dict(farbe="#468cf5", key="gimbo-backup", name="Gimbo Backup", de="Sichert Windows und deine Ordner",
@@ -374,8 +376,6 @@ KARTEN = {  # Reihenfolge = Reihenfolge im Profil: NUMMER1 breit, danach immer z
                         en="Lean system monitor right in the taskbar", plat="Windows"),
     "Gimbo-Air": dict(farbe="#3cb0d2", key="gimbo-air", name="Gimbo Air", de="Ein Ordner am PC und am Handy, gleich",
                       en="One folder, the same on PC and phone", plat="Windows · Android"),
-    "Gimbo-Launcher": dict(farbe="#966ef0", key="launcher", name="Gimbo Launcher", de="Ruhige Startseite für Fire TV",
-                           en="A calm home screen for Fire TV", plat="Fire TV"),
 }
 
 
